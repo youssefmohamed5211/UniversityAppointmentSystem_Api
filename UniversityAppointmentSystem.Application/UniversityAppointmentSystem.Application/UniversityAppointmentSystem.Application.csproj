@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\UniversityAppointmentSystem.Domain\UniversityAppointmentSystem.Domain.csproj" />
+    <ProjectReference Include="..\..\UniversityAppointmentSystem.infrastructure\UniversityAppointmentSystem.infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

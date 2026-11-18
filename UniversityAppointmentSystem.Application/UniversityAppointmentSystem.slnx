@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../UniversityAppointmentSystem.Api/UniversityAppointmentSystem.Api.csproj" />
+  <Project Path="../UniversityAppointmentSystem.Domain/UniversityAppointmentSystem.Domain.csproj" />
+  <Project Path="../UniversityAppointmentSystem.infrastructure/UniversityAppointmentSystem.infrastructure.csproj" />
+  <Project Path="UniversityAppointmentSystem.Application/UniversityAppointmentSystem.Application.csproj" />
+</Solution>
