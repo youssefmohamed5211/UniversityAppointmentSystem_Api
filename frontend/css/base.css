@@ -1,0 +1,138 @@
+/* =========================================================
+   base.css — shared by EVERY page
+   Colors, fonts, spacing, reset, reveal animation utility
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  /* ---- Colors ---- */
+  --ink: #0e1024;          /* main text / dark backgrounds */
+  --ink-2: #2b2f4a;
+  --muted: #6b7090;        /* secondary text */
+  --line: #e6e7f0;         /* borders */
+  --surface: #ffffff;      /* cards, inputs */
+  --bg: #f6f6fb;           /* page background */
+
+  --primary: #5b5bf7;
+  --primary-600: #4846e0;
+  --primary-50: #eeeeff;
+  --accent: #ffb547;
+  --pink: #ff5ca8;
+
+  --success: #16a34a;
+  --success-50: #e8f8ee;
+  --danger: #e5484d;
+  --danger-50: #fdecec;
+  --warning: #f59e0b;
+  --warning-50: #fef5e6;
+
+  /* ---- Shape ---- */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(14, 16, 36, 0.06);
+  --shadow: 0 12px 32px -14px rgba(14, 16, 36, 0.2);
+  --shadow-lg: 0 30px 60px -22px rgba(14, 16, 36, 0.4);
+
+  /* ---- Fonts ---- */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(91, 91, 247, 0.45);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Reveal-on-load animation ----------
+   Add  data-reveal  to any element.
+   The page script adds .is-visible with a stagger delay. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect users who turn off animations in their OS */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
