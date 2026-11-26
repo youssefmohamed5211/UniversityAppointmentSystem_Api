@@ -1,4 +1,5 @@
 import { getName, getRole, logout } from "../auth.js";
+import { escapeHtml, initials, avatarColor } from "../utils.js";
 
 // Links shown in the navbar for each role
 const LINKS = {
@@ -8,6 +9,7 @@ const LINKS = {
     { text: "My Appointments", href: "/pages/student/my-appointments.html" },
     { text: "Meetings", href: "/pages/student/meetings.html" },
     { text: "Submissions", href: "/pages/student/submissions.html" },
+    { text: "Feedback", href: "/pages/student/feedback.html" },
   ],
   Staff: [
     { text: "Dashboard", href: "/pages/staff/dashboard.html" },
@@ -28,31 +30,72 @@ const LINKS = {
 
 export function renderNavbar() {
   const role = getRole();
+  const name = getName() ?? "";
   const links = LINKS[role] ?? [];
   const current = window.location.pathname;
 
   const nav = document.createElement("nav");
   nav.className = "navbar";
   nav.innerHTML = `
-    <a href="${links[0]?.href ?? "/index.html"}" class="navbar__brand">University Appointments</a>
+    <button class="navbar__icon navbar__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+
+    <a href="${links[0]?.href ?? "/index.html"}" class="navbar__brand">
+      <span class="navbar__mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+          <path d="M6 12v5c3 2 9 2 12 0v-5" />
+        </svg>
+      </span>
+      UniAppoint
+    </a>
 
     <ul class="navbar__links">
-      ${links.map(l => `
+      ${links
+        .map(
+          (l) => `
         <li>
-          <a href="${l.href}" class="navbar__link ${current === l.href ? "navbar__link--active" : ""}">
-            ${l.text}
-          </a>
-        </li>
-      `).join("")}
+          <a href="${l.href}" class="navbar__link ${current === l.href ? "navbar__link--active" : ""}">${l.text}</a>
+        </li>`
+        )
+        .join("")}
     </ul>
 
     <div class="navbar__user">
-      <a href="/pages/shared/notifications.html" class="navbar__icon" title="Notifications">🔔</a>
-      <span class="navbar__name">${getName() ?? ""}</span>
-      <button id="logout-btn" class="btn btn--secondary">Logout</button>
+      <a href="/pages/shared/notifications.html" class="navbar__icon" title="Notifications" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+        </svg>
+        <span class="navbar__icon-dot"></span>
+      </a>
+
+      <span class="avatar ${avatarColor(name)}">${escapeHtml(initials(name) || "?")}</span>
+      <div class="navbar__who">
+        <div class="navbar__name">${escapeHtml(name)}</div>
+        <div class="navbar__role">${escapeHtml(role ?? "")}</div>
+      </div>
+
+      <button id="logout-btn" class="navbar__icon" title="Log out" aria-label="Log out">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <path d="m16 17 5-5-5-5M21 12H9" />
+        </svg>
+      </button>
     </div>
   `;
 
   document.body.prepend(nav);
+
   nav.querySelector("#logout-btn").addEventListener("click", logout);
+
+  // Mobile menu
+  const toggle = nav.querySelector("#nav-toggle");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
 }

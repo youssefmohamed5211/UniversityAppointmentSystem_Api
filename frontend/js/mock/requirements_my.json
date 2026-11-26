@@ -1,0 +1,73 @@
+[
+  {
+    "id": 21,
+    "title": "Project proposal",
+    "description": "2-page proposal: problem, objectives, tools and a rough timeline.",
+    "dueDate": "2026-11-28T23:59:00",
+    "meetingTitle": "Graduation project kickoff",
+    "courseName": "Graduation Project",
+    "staffName": "Dr. Sara Ali",
+    "submission": null
+  },
+  {
+    "id": 22,
+    "title": "Team members form",
+    "description": "Names and IDs of all team members, plus the team leader.",
+    "dueDate": "2026-12-04T23:59:00",
+    "meetingTitle": "Graduation project kickoff",
+    "courseName": "Graduation Project",
+    "staffName": "Dr. Sara Ali",
+    "submission": null
+  },
+  {
+    "id": 23,
+    "title": "Observer pattern example",
+    "description": "Implement the Observer pattern in C# with a short README explaining it.",
+    "dueDate": "2026-12-01T23:59:00",
+    "meetingTitle": "Design patterns Q&A",
+    "courseName": "Software Engineering",
+    "staffName": "Dr. Omar Hassan",
+    "submission": {
+      "id": 301,
+      "status": "Submitted",
+      "submissionDate": "2026-11-25T20:14:00",
+      "filePath": "https://drive.google.com/file/d/observer-example",
+      "grade": null,
+      "feedback": null
+    }
+  },
+  {
+    "id": 19,
+    "title": "Final ERD",
+    "description": "Updated ERD after the review meeting.",
+    "dueDate": "2026-11-21T23:59:00",
+    "meetingTitle": "Database schema review",
+    "courseName": "Database Systems",
+    "staffName": "Dr. Sara Ali",
+    "submission": {
+      "id": 280,
+      "status": "Approved",
+      "submissionDate": "2026-11-20T18:40:00",
+      "filePath": "https://drive.google.com/file/d/final-erd",
+      "grade": 92,
+      "feedback": "Clean relationships. Add an index on Email and you're done."
+    }
+  },
+  {
+    "id": 17,
+    "title": "Normalization exercise",
+    "description": "Normalize the given table to 3NF and explain each step.",
+    "dueDate": "2026-11-16T23:59:00",
+    "meetingTitle": "Database schema review",
+    "courseName": "Database Systems",
+    "staffName": "Dr. Sara Ali",
+    "submission": {
+      "id": 265,
+      "status": "Late",
+      "submissionDate": "2026-11-17T09:05:00",
+      "filePath": "https://drive.google.com/file/d/normalization",
+      "grade": 70,
+      "feedback": "Correct, but submitted one day late."
+    }
+  }
+]

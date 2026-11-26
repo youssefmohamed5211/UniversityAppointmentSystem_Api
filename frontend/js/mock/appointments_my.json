@@ -1,0 +1,68 @@
+[
+  {
+    "id": 101,
+    "appointmentDate": "2026-11-29T10:00:00",
+    "startTime": "10:00:00",
+    "endTime": "10:30:00",
+    "status": "Approved",
+    "staffId": 1,
+    "staffName": "Dr. Sara Ali",
+    "officeNumber": "B-204",
+    "officeLocation": "Building B, 2nd floor"
+  },
+  {
+    "id": 102,
+    "appointmentDate": "2026-12-01T12:00:00",
+    "startTime": "12:00:00",
+    "endTime": "12:30:00",
+    "status": "Pending",
+    "staffId": 2,
+    "staffName": "Dr. Omar Hassan",
+    "officeNumber": "A-110",
+    "officeLocation": "Building A, ground floor"
+  },
+  {
+    "id": 103,
+    "appointmentDate": "2026-12-03T14:00:00",
+    "startTime": "14:00:00",
+    "endTime": "14:30:00",
+    "status": "Pending",
+    "staffId": 4,
+    "staffName": "Eng. Mona Farid",
+    "officeNumber": "C-015",
+    "officeLocation": "Building C, basement lab"
+  },
+  {
+    "id": 98,
+    "appointmentDate": "2026-11-19T11:00:00",
+    "startTime": "11:00:00",
+    "endTime": "11:30:00",
+    "status": "Approved",
+    "staffId": 1,
+    "staffName": "Dr. Sara Ali",
+    "officeNumber": "B-204",
+    "officeLocation": "Building B, 2nd floor"
+  },
+  {
+    "id": 95,
+    "appointmentDate": "2026-11-12T09:00:00",
+    "startTime": "09:00:00",
+    "endTime": "09:30:00",
+    "status": "Approved",
+    "staffId": 3,
+    "staffName": "Prof. Khaled Nabil",
+    "officeNumber": "B-301",
+    "officeLocation": "Building B, 3rd floor"
+  },
+  {
+    "id": 97,
+    "appointmentDate": "2026-11-24T13:00:00",
+    "startTime": "13:00:00",
+    "endTime": "13:30:00",
+    "status": "Cancelled",
+    "staffId": 2,
+    "staffName": "Dr. Omar Hassan",
+    "officeNumber": "A-110",
+    "officeLocation": "Building A, ground floor"
+  }
+]

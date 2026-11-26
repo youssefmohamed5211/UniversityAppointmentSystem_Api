@@ -9,16 +9,22 @@ import { getToken, logout } from "../auth.js";
  *   api("/appointments", { method: "POST", body: { timeSlotId: 3 } })
  */
 export async function api(path, { method = "GET", body } = {}) {
-  // ---------- Mock mode (GET only) ----------
-  if (USE_MOCK && method === "GET") {
-    // "/meetings/my?x=1"  ->  "meetings_my.json"
-    const fileName = path.split("?")[0].replace(/^\//, "").replaceAll("/", "_");
-    const res = await fetch(`/js/mock/${fileName}.json`);
+  // ---------- Mock mode ----------
+  if (USE_MOCK) {
+    // GET: read a fake JSON file.  "/meetings/my?x=1"  ->  "meetings_my.json"
+    if (method === "GET") {
+      const fileName = path.split("?")[0].replace(/^\//, "").replaceAll("/", "_");
+      const res = await fetch(`/js/mock/${fileName}.json`);
 
-    if (!res.ok) {
-      throw new Error(`Mock file not found: js/mock/${fileName}.json`);
+      if (!res.ok) {
+        throw new Error(`Mock file not found: js/mock/${fileName}.json`);
+      }
+      return res.json();
     }
-    return res.json();
+
+    // POST / PUT / DELETE: pretend it worked after a short delay
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    return { id: Date.now(), ...(body ?? {}) };
   }
 
   // ---------- Real backend ----------

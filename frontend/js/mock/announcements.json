@@ -1,0 +1,26 @@
+[
+  {
+    "id": 5,
+    "title": "Office hours moved this Tuesday",
+    "content": "Dr. Sara Ali's Tuesday office hours move to 1:00 PM in room B-204 this week only.",
+    "publishedAt": "2026-11-25T09:00:00",
+    "departmentName": "Computer Science",
+    "publisherName": "Dr. Sara Ali"
+  },
+  {
+    "id": 4,
+    "title": "Graduation project teams deadline",
+    "content": "All teams must be registered by December 4. Unregistered students will be assigned randomly.",
+    "publishedAt": "2026-11-23T10:30:00",
+    "departmentName": "Computer Science",
+    "publisherName": "Admin Office"
+  },
+  {
+    "id": 3,
+    "title": "New lab hours",
+    "content": "Lab C-015 is now open until 6:00 PM on Mondays and Wednesdays.",
+    "publishedAt": "2026-11-20T14:00:00",
+    "departmentName": "Software Engineering",
+    "publisherName": "Eng. Mona Farid"
+  }
+]

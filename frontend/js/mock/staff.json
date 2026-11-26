@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. Sara Ali",
+    "role": "Professor",
+    "departmentName": "Computer Science",
+    "officeNumber": "B-204",
+    "bio": "Databases and information systems. Ask me about your graduation project or SQL."
+  },
+  {
+    "id": 2,
+    "name": "Dr. Omar Hassan",
+    "role": "Professor",
+    "departmentName": "Software Engineering",
+    "officeNumber": "A-110",
+    "bio": "Software architecture, design patterns and clean code reviews."
+  },
+  {
+    "id": 3,
+    "name": "Prof. Khaled Nabil",
+    "role": "Advisor",
+    "departmentName": "Computer Science",
+    "officeNumber": "B-301",
+    "bio": "Academic advising: course registration, credit hours and study plans."
+  },
+  {
+    "id": 4,
+    "name": "Eng. Mona Farid",
+    "role": "TeachingAssistant",
+    "departmentName": "Software Engineering",
+    "officeNumber": "C-015",
+    "bio": "Lab sessions for Web Development and Mobile Apps. Bring your code."
+  },
+  {
+    "id": 5,
+    "name": "Dr. Youssef Adel",
+    "role": "Professor",
+    "departmentName": "Information Systems",
+    "officeNumber": "A-208",
+    "bio": "Data mining and machine learning. Office hours for project ideas."
+  },
+  {
+    "id": 6,
+    "name": "Eng. Nour Samir",
+    "role": "TeachingAssistant",
+    "departmentName": "Information Systems",
+    "officeNumber": "C-022",
+    "bio": "Help with assignments and lab tasks for Data Structures."
+  }
+]

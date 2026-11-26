@@ -3,33 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Students Submission </title>                    
+  <title>Submissions · UniAppoint</title>
 
-  <!-- Shared styles: same on every page -->
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/components.css" />
   <link rel="stylesheet" href="/css/layout.css" />
-
-  <!-- This page's own styles (only if it needs any) -->
-  <link rel="stylesheet" href="/css/pages/my-appointments.css" />  <!-- CHANGE -->
 </head>
 <body>
-  <!-- The navbar is added here automatically by renderNavbar() -->
-
   <main class="container">
     <header class="page-header" data-reveal>
-      <h1>My Appointments</h1>                                      <!-- CHANGE -->
-      <p class="page-header__subtitle">All your booked office hours</p>  <!-- CHANGE -->
+      <div>
+        <h1>Submissions</h1>
+        <p class="page-header__subtitle">Requirements from your meetings: submit your work and see your grades.</p>
+      </div>
     </header>
 
-    <!-- ===== Page content goes here ===== -->
+    <div class="toolbar" data-reveal>
+      <div class="tabs" id="tabs">
+        <button class="tab is-active" data-tab="todo">To do<span class="tab__count" id="count-todo"></span></button>
+        <button class="tab" data-tab="submitted">Submitted<span class="tab__count" id="count-submitted"></span></button>
+        <button class="tab" data-tab="graded">Graded<span class="tab__count" id="count-graded"></span></button>
+      </div>
 
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="search" id="search" placeholder="Search by title or course…" />
+      </div>
+    </div>
+
+    <div class="list" id="list"></div>
   </main>
 
-  <!-- Shared animations: same on every page -->
   <script src="/js/ui.js"></script>
-
-  <!-- This page's logic -->
-  <script type="module" src="/js/pages/student-my-appointments.js"></script>  <!-- CHANGE -->
+  <script type="module" src="/js/pages/student-submissions.js"></script>
 </body>
 </html>
