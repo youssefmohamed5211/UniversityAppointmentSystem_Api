@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment · UniAppoint</title>
+
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header" data-reveal>
+      <div>
+        <h1>Book an appointment</h1>
+        <p class="page-header__subtitle">Choose who you want to meet, then pick one of their office-hour slots.</p>
+      </div>
+    </header>
+
+    <!-- Progress -->
+    <div class="steps" data-reveal>
+      <div class="step is-active" id="step-1"><span class="step__num">1</span> Choose staff</div>
+      <span class="step__line"></span>
+      <div class="step" id="step-2"><span class="step__num">2</span> Pick a time</div>
+      <span class="step__line"></span>
+      <div class="step" id="step-3"><span class="step__num">3</span> Confirm</div>
+    </div>
+
+    <!-- Step 1: staff -->
+    <section class="section">
+      <div class="toolbar" data-reveal>
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="search" placeholder="Search by name or department…" />
+        </div>
+        <select class="select" id="department">
+          <option value="">All departments</option>
+        </select>
+      </div>
+
+      <div class="grid grid--3" id="staff-grid"></div>
+    </section>
+
+    <!-- Step 2: time slots (hidden until a staff member is chosen) -->
+    <section class="section" id="slots-section" hidden>
+      <div class="section__head">
+        <h2 class="section__title" id="slots-title">Available times</h2>
+      </div>
+      <div class="panel" id="slots"></div>
+    </section>
+
+    <!-- Step 3: sticky confirm bar -->
+    <div class="summary" id="summary">
+      <div style="display: flex; gap: 28px; flex-wrap: wrap">
+        <div>
+          <div class="summary__label">With</div>
+          <div class="summary__value" id="summary-staff">-</div>
+        </div>
+        <div>
+          <div class="summary__label">When</div>
+          <div class="summary__value" id="summary-when">-</div>
+        </div>
+        <div>
+          <div class="summary__label">Where</div>
+          <div class="summary__value" id="summary-where">-</div>
+        </div>
+      </div>
+      <button class="btn btn--primary" id="confirm-btn">Confirm booking</button>
+    </div>
+  </main>
+
+  <script src="/js/ui.js"></script>
+  <script type="module" src="/js/pages/student-book-appointment.js"></script>
+</body>
+</html>

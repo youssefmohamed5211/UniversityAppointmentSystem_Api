@@ -1,0 +1,355 @@
+/* =========================================================
+   components.css — reusable UI pieces for EVERY page
+   Buttons, form fields, cards, badges, toasts, spinner
+   ========================================================= */
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;              /* keeps the ripple inside */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), #7b5cf7);
+  box-shadow: 0 10px 24px -10px rgba(91, 91, 247, 0.7);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 14px 30px -10px rgba(91, 91, 247, 0.85);
+  transform: translateY(-1px);
+}
+
+.btn--secondary {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+}
+
+.btn--secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--primary);
+}
+
+.btn--ghost:hover {
+  background: var(--primary-50);
+}
+
+.btn--danger {
+  color: #fff;
+  background: var(--danger);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading state: add .is-loading to a button */
+.btn .btn__spinner {
+  display: none;
+}
+
+.btn.is-loading .btn__spinner {
+  display: inline-block;
+}
+
+.btn.is-loading .btn__text {
+  opacity: 0.8;
+}
+
+/* Ripple (created by JS on click) */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: ripple 0.6s var(--ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Spinner ---------- */
+.spinner,
+.btn__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.spinner--dark {
+  border-color: var(--line);
+  border-top-color: var(--primary);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Form field with floating label ----------
+   <div class="field">
+     <span class="field__icon">svg</span>
+     <input class="field__input" placeholder=" ">
+     <label class="field__label">Email</label>
+     <small class="field__error"></small>
+   </div>
+   (placeholder=" " is required for the floating effect) */
+.field {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.field__input {
+  width: 100%;
+  height: 58px;
+  padding: 22px 48px 8px 46px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.field__input:hover {
+  border-color: #cfd1e3;
+}
+
+.field__input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-50);
+}
+
+.field__label {
+  position: absolute;
+  left: 46px;
+  top: 29px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  transition: all 0.2s var(--ease);
+}
+
+.field__input:focus ~ .field__label,
+.field__input:not(:placeholder-shown) ~ .field__label {
+  top: 17px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.field__input:focus ~ .field__label {
+  color: var(--primary);
+}
+
+.field__icon {
+  position: absolute;
+  left: 15px;
+  top: 29px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  transition: color 0.2s var(--ease);
+}
+
+.field:focus-within .field__icon {
+  color: var(--primary);
+}
+
+.field__action {
+  position: absolute;
+  right: 8px;
+  top: 29px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.field__action:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.field__error {
+  display: block;
+  min-height: 0;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.field--error .field__input {
+  border-color: var(--danger);
+}
+
+.field--error .field__input:focus {
+  box-shadow: 0 0 0 4px var(--danger-50);
+}
+
+.field--error .field__icon,
+.field--error .field__label {
+  color: var(--danger);
+}
+
+/* ---------- Checkbox ---------- */
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.card--hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--ink-2);
+}
+
+.badge--pending   { background: var(--warning-50); color: #b45309; }
+.badge--approved,
+.badge--scheduled,
+.badge--completed { background: var(--success-50); color: var(--success); }
+.badge--cancelled,
+.badge--rejected  { background: var(--danger-50);  color: var(--danger); }
+
+/* ---------- Alert box ---------- */
+.alert {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+.alert.is-shown {
+  display: flex;
+}
+
+.alert--error {
+  background: var(--danger-50);
+  color: var(--danger);
+}
+
+/* ---------- Toasts (created by js/components/toast.js) ---------- */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.92rem;
+  animation: toast-in 0.45s var(--ease);
+}
+
+.toast--success { border-left: 4px solid #4ade80; }
+.toast--error   { border-left: 4px solid var(--danger); }
+
+.toast.is-leaving {
+  animation: toast-out 0.35s var(--ease) forwards;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(30px); }
+}
+
+@keyframes toast-out {
+  to { opacity: 0; transform: translateX(30px); }
+}
+
+/* ---------- Shake (wrong password, invalid form) ---------- */
+.shake {
+  animation: shake 0.45s var(--ease);
+}
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}

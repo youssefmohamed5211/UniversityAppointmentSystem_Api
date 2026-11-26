@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback · UniAppoint</title>
+
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header" data-reveal>
+      <div>
+        <h1>Feedback</h1>
+        <p class="page-header__subtitle">Tell your professors and TAs how your appointments went.</p>
+      </div>
+    </header>
+
+    <div class="dash">
+      <!-- Form -->
+      <section class="panel" data-reveal>
+        <h2 class="section__title" style="margin-bottom: 18px">Rate a staff member</h2>
+
+        <form id="feedback-form" novalidate>
+          <div class="form-group">
+            <label class="label" for="staff">Who are you rating?</label>
+            <select class="select" id="staff" style="width: 100%; border-radius: var(--radius)">
+              <option value="">Loading…</option>
+            </select>
+            <p class="hint">Only people you've had an appointment with are listed.</p>
+          </div>
+
+          <div class="form-group">
+            <span class="label">Your rating</span>
+            <div class="stars" id="stars" role="radiogroup" aria-label="Rating">
+              <button type="button" class="star" data-value="1" aria-label="1 star">★</button>
+              <button type="button" class="star" data-value="2" aria-label="2 stars">★</button>
+              <button type="button" class="star" data-value="3" aria-label="3 stars">★</button>
+              <button type="button" class="star" data-value="4" aria-label="4 stars">★</button>
+              <button type="button" class="star" data-value="5" aria-label="5 stars">★</button>
+            </div>
+            <p class="hint" id="rating-text">Click a star</p>
+          </div>
+
+          <div class="form-group">
+            <label class="label" for="comments">Comments <span style="color: var(--muted); font-weight: 500">(optional)</span></label>
+            <textarea class="textarea" id="comments" maxlength="1000" placeholder="What went well? What could be better?"></textarea>
+            <p class="hint"><span id="char-count">0</span> / 1000</p>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block" id="send-btn">
+            <span class="btn__spinner"></span>
+            <span class="btn__text">Send feedback</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- History -->
+      <aside>
+        <div class="section__head" data-reveal>
+          <h2 class="section__title">Your previous feedback</h2>
+        </div>
+        <div class="list" id="history"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/js/ui.js"></script>
+  <script type="module" src="/js/pages/student-feedback.js"></script>
+</body>
+</html>
