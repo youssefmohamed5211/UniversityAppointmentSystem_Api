@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Slots · UniAppoint</title>
+
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header" data-reveal>
+      <div>
+        <h1>Office hours</h1>
+        <p class="page-header__subtitle">Your weekly time slots. Students book appointments inside these.</p>
+      </div>
+      <button class="btn btn--primary" id="add-slot">+ Add time slot</button>
+    </header>
+
+    <div class="week" id="week" data-reveal></div>
+    <div class="legend" data-reveal>
+      <span>Open</span>
+      <span class="legend--full">Fully booked</span>
+      <span class="legend--inactive">Turned off</span>
+    </div>
+  </main>
+
+  <script src="/js/ui.js"></script>
+  <script type="module" src="/js/pages/staff-time-slots.js"></script>
+</body>
+</html>

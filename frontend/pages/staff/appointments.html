@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments · UniAppoint</title>
+
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header" data-reveal>
+      <div>
+        <h1>Appointments</h1>
+        <p class="page-header__subtitle">Approve or decline students' booking requests, and see who's coming.</p>
+      </div>
+    </header>
+    <div class="toolbar" data-reveal>
+      <div class="tabs" id="tabs">
+        <button class="tab is-active" data-tab="pending">Pending<span class="tab__count" id="count-pending"></span></button>
+        <button class="tab" data-tab="upcoming">Upcoming<span class="tab__count" id="count-upcoming"></span></button>
+        <button class="tab" data-tab="past">Past<span class="tab__count" id="count-past"></span></button>
+        <button class="tab" data-tab="cancelled">Cancelled<span class="tab__count" id="count-cancelled"></span></button>
+      </div>
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+        <input type="search" id="search" placeholder="Search by student name…" />
+      </div>
+    </div>
+
+    <div class="list" id="list"></div>
+  </main>
+
+  <script src="/js/ui.js"></script>
+  <script type="module" src="/js/pages/staff-appointments.js"></script>
+</body>
+</html>

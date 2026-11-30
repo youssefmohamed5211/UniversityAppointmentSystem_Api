@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard · UniAppoint</title>
+
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+</head>
+<body>
+  <main class="container">
+
+    <section class="hero" data-reveal>
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div>
+        <h1 id="hello">Welcome back</h1>
+        <p>An overview of the whole system: people, departments, courses and offices.</p>
+        <div class="hero__actions">
+          <a href="/pages/admin/users.html" class="btn btn--primary">Manage users</a>
+          <a href="/pages/admin/announcements.html" class="btn btn--secondary">Post announcement</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid--4 section">
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon ">🎓</div>
+        <div>
+          <div class="stat-card__value" id="stat-students">0</div>
+          <div class="stat-card__label">Students</div>
+        </div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon stat-card__icon--pink">👩‍🏫</div>
+        <div>
+          <div class="stat-card__value" id="stat-staff">0</div>
+          <div class="stat-card__label">Staff members</div>
+        </div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon stat-card__icon--amber">🏛️</div>
+        <div>
+          <div class="stat-card__value" id="stat-departments">0</div>
+          <div class="stat-card__label">Departments</div>
+        </div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon stat-card__icon--green">📘</div>
+        <div>
+          <div class="stat-card__value" id="stat-courses">0</div>
+          <div class="stat-card__label">Active courses</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dash">
+      <div>
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Departments overview</h2>
+            <a href="/pages/admin/departments.html" class="section__link">Manage →</a>
+          </div>
+          <div class="" id="dept-table"></div>
+        </section>
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Latest announcements</h2>
+            <a href="/pages/admin/announcements.html" class="section__link">All →</a>
+          </div>
+          <div class="list" id="news"></div>
+        </section>
+      </div>
+      <aside>
+        <section class="section">
+          <div class="section__head"><h2 class="section__title">Users by role</h2></div>
+          <div class="panel" id="roles"></div>
+        </section>
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Newest accounts</h2>
+            <a href="/pages/admin/users.html" class="section__link">All →</a>
+          </div>
+          <div class="list" id="recent-users"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/js/ui.js"></script>
+  <script type="module" src="/js/pages/admin-dashboard.js"></script>
+</body>
+</html>

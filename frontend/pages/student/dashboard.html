@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · UniAppoint</title>
+
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+</head>
+<body>
+  <main class="container">
+
+    <!-- Greeting + next appointment -->
+    <section class="hero" data-reveal>
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+
+      <div>
+        <h1 id="hello">Welcome back</h1>
+        <p>Here's what's coming up this week: your appointments, meetings and anything that's due soon.</p>
+        <div class="hero__actions">
+          <a href="/pages/student/book-appointment.html" class="btn btn--primary">+ Book appointment</a>
+          <a href="/pages/student/my-appointments.html" class="btn btn--secondary">View all</a>
+        </div>
+      </div>
+
+      <div class="hero__next" id="next-appointment">
+        <div>
+          <div class="hero__next-label">Next appointment</div>
+          <div class="hero__next-title">Loading…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="grid grid--4 section">
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon">📅</div>
+        <div>
+          <div class="stat-card__value" id="stat-appointments">0</div>
+          <div class="stat-card__label">Upcoming appointments</div>
+        </div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon stat-card__icon--pink">👥</div>
+        <div>
+          <div class="stat-card__value" id="stat-meetings">0</div>
+          <div class="stat-card__label">Upcoming meetings</div>
+        </div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon stat-card__icon--amber">📝</div>
+        <div>
+          <div class="stat-card__value" id="stat-todo">0</div>
+          <div class="stat-card__label">Requirements to submit</div>
+        </div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon stat-card__icon--green">✅</div>
+        <div>
+          <div class="stat-card__value" id="stat-graded">0</div>
+          <div class="stat-card__label">Graded submissions</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dash">
+      <!-- Left column -->
+      <div>
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Upcoming appointments</h2>
+            <a href="/pages/student/my-appointments.html" class="section__link">See all →</a>
+          </div>
+          <div class="list" id="appointments-list"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Upcoming meetings</h2>
+            <a href="/pages/student/meetings.html" class="section__link">See all →</a>
+          </div>
+          <div class="list" id="meetings-list"></div>
+        </section>
+      </div>
+
+      <!-- Right column -->
+      <aside>
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Due soon</h2>
+            <a href="/pages/student/submissions.html" class="section__link">All →</a>
+          </div>
+          <div class="list" id="due-list"></div>
+        </section>
+
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Announcements</h2>
+            <a href="/pages/shared/announcements.html" class="section__link">All →</a>
+          </div>
+          <div class="list" id="news-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/js/ui.js"></script>
+  <script type="module" src="/js/pages/student-dashboard.js"></script>
+</body>
+</html>
