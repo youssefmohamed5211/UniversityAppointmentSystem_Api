@@ -127,3 +127,18 @@ export function setupTabs(container, onChange) {
     onChange(tab.dataset.tab);
   });
 }
+
+// "2026-11-30T10:00:00" -> "2026-11-30T10:00" (for <input type="datetime-local">)
+export function toInputDateTime(value) {
+  return value ? String(value).slice(0, 16) : "";
+}
+
+// "10:00:00" -> "10:00" (for <input type="time">)
+export function toInputTime(value) {
+  return value ? String(value).slice(0, 5) : "";
+}
+
+// Date-only text for tables: "Nov 30, 2026"
+export function shortDate(value) {
+  return value ? formatDate(value, { month: "short", day: "numeric", year: "numeric" }) : "-";
+}

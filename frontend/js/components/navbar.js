@@ -1,5 +1,6 @@
 import { getName, getRole, logout } from "../auth.js";
 import { escapeHtml, initials, avatarColor } from "../utils.js";
+import { getMyNotifications } from "../api/notifications.js";
 
 // Links shown in the navbar for each role
 const LINKS = {
@@ -16,7 +17,8 @@ const LINKS = {
     { text: "Time Slots", href: "/pages/staff/time-slots.html" },
     { text: "Appointments", href: "/pages/staff/appointments.html" },
     { text: "Meetings", href: "/pages/staff/meetings.html" },
-    { text: "Review Submissions", href: "/pages/staff/review-submissions.html" },
+    { text: "Submissions", href: "/pages/staff/review-submissions.html" },
+    { text: "Announcements", href: "/pages/shared/announcements.html" },
   ],
   Administrator: [
     { text: "Dashboard", href: "/pages/admin/dashboard.html" },
@@ -27,6 +29,8 @@ const LINKS = {
     { text: "Announcements", href: "/pages/admin/announcements.html" },
   ],
 };
+
+const ROLE_LABELS = { Student: "Student", Staff: "Staff", Administrator: "Admin" };
 
 export function renderNavbar() {
   const role = getRole();
@@ -70,14 +74,16 @@ export function renderNavbar() {
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
-        <span class="navbar__icon-dot"></span>
+        <span class="navbar__icon-dot" id="nav-dot" hidden></span>
       </a>
 
-      <span class="avatar ${avatarColor(name)}">${escapeHtml(initials(name) || "?")}</span>
-      <div class="navbar__who">
-        <div class="navbar__name">${escapeHtml(name)}</div>
-        <div class="navbar__role">${escapeHtml(role ?? "")}</div>
-      </div>
+      <a href="/pages/shared/profile.html" class="navbar__avatar-link" title="My profile">
+        <span class="avatar ${avatarColor(name)}">${escapeHtml(initials(name) || "?")}</span>
+        <div class="navbar__who">
+          <div class="navbar__name">${escapeHtml(name)}</div>
+          <div class="navbar__role">${escapeHtml(ROLE_LABELS[role] ?? role ?? "")}</div>
+        </div>
+      </a>
 
       <button id="logout-btn" class="navbar__icon" title="Log out" aria-label="Log out">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -98,4 +104,18 @@ export function renderNavbar() {
     const open = nav.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(open));
   });
+
+  refreshUnreadDot();
+}
+
+// Pink dot on the bell when there are unread notifications
+export async function refreshUnreadDot() {
+  const dot = document.getElementById("nav-dot");
+  if (!dot) return;
+  try {
+    const list = await getMyNotifications();
+    dot.hidden = !list.some((n) => !n.isRead);
+  } catch {
+    dot.hidden = true; // endpoint not ready yet: just hide the dot
+  }
 }

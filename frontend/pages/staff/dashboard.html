@@ -3,33 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Appointments · UniAppoint</title>                    <!-- CHANGE -->
+  <title>Staff Dashboard · UniAppoint</title>
 
-  <!-- Shared styles: same on every page -->
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/components.css" />
   <link rel="stylesheet" href="/css/layout.css" />
-
-  <!-- This page's own styles (only if it needs any) -->
-  <link rel="stylesheet" href="/css/pages/my-appointments.css" />  <!-- CHANGE -->
 </head>
 <body>
-  <!-- The navbar is added here automatically by renderNavbar() -->
-
   <main class="container">
-    <header class="page-header" data-reveal>
-      <h1>My Appointments</h1>                                      <!-- CHANGE -->
-      <p class="page-header__subtitle">All your booked office hours</p>  <!-- CHANGE -->
-    </header>
 
-    <!-- ===== Page content goes here ===== -->
+    <section class="hero" data-reveal>
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div>
+        <h1 id="hello">Welcome back</h1>
+        <p>Your requests, today's schedule and work waiting for a grade.</p>
+        <div class="hero__actions">
+          <a href="/pages/staff/appointments.html" class="btn btn--primary">Review requests</a>
+          <a href="/pages/staff/meetings.html" class="btn btn--secondary">New meeting</a>
+        </div>
+      </div>
+      <div class="hero__next" id="rating-box">
+        <div>
+          <div class="hero__next-label">Student rating</div>
+          <div class="hero__next-title">Loading…</div>
+        </div>
+      </div>
+    </section>
 
+    <section class="grid grid--4 section">
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon stat-card__icon--amber">⏳</div>
+        <div>
+          <div class="stat-card__value" id="stat-pending">0</div>
+          <div class="stat-card__label">Requests to review</div>
+        </div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon ">📅</div>
+        <div>
+          <div class="stat-card__value" id="stat-today">0</div>
+          <div class="stat-card__label">Appointments today</div>
+        </div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon stat-card__icon--pink">👥</div>
+        <div>
+          <div class="stat-card__value" id="stat-meetings">0</div>
+          <div class="stat-card__label">Upcoming meetings</div>
+        </div>
+      </div>
+      <div class="stat-card" data-reveal>
+        <div class="stat-card__icon stat-card__icon--green">📝</div>
+        <div>
+          <div class="stat-card__value" id="stat-grading">0</div>
+          <div class="stat-card__label">Submissions to grade</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dash">
+      <div>
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Pending requests</h2>
+            <a href="/pages/staff/appointments.html" class="section__link">All →</a>
+          </div>
+          <div class="list" id="pending-list"></div>
+        </section>
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Today's schedule</h2>
+          </div>
+          <div class="list" id="today-list"></div>
+        </section>
+      </div>
+      <aside>
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Waiting for a grade</h2>
+            <a href="/pages/staff/review-submissions.html" class="section__link">All →</a>
+          </div>
+          <div class="list" id="grading-list"></div>
+        </section>
+        <section class="section">
+          <div class="section__head">
+            <h2 class="section__title">Latest feedback</h2>
+          </div>
+          <div class="list" id="feedback-list"></div>
+        </section>
+      </aside>
+    </div>
   </main>
 
-  <!-- Shared animations: same on every page -->
   <script src="/js/ui.js"></script>
-
-  <!-- This page's logic -->
-  <script type="module" src="/js/pages/student-my-appointments.js"></script>  <!-- CHANGE -->
+  <script type="module" src="/js/pages/staff-dashboard.js"></script>
 </body>
 </html>

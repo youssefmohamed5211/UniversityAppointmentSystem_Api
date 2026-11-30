@@ -1,7 +1,6 @@
 // Login page logic: validation, calling the backend, saving the login, redirecting.
 
-import { api } from "../api/client.js";
-import { USE_MOCK } from "../config.js";
+import { api, isMocked } from "../api/client.js";
 import { saveLogin, isLoggedIn, getRole, homePageFor } from "../auth.js";
 import { showToast } from "../components/toast.js";
 
@@ -27,7 +26,15 @@ document.querySelector("#toggle-password").addEventListener("click", (e) => {
   e.currentTarget.textContent = showing ? "👁" : "🙈";
 });
 
-// ---------- Demo role buttons (only useful while USE_MOCK = true) ----------
+// Is login still fake? (see USE_MOCK / REAL_ENDPOINTS in config.js)
+const FAKE_LOGIN = isMocked("/auth/login");
+
+// ---------- Demo role buttons (only shown while login is fake) ----------
+if (!FAKE_LOGIN) {
+  document.querySelectorAll("[data-demo], .divider").forEach((el) => el.remove());
+  document.querySelector(".roles")?.remove();
+}
+
 document.querySelectorAll("[data-demo]").forEach((chip) => {
   chip.addEventListener("click", () => {
     emailField.value = chip.dataset.demo;
@@ -90,8 +97,12 @@ function mockLogin(email) {
     ? "Staff"
     : "Student";
 
+  // The demo accounts get the names used in js/mock/data.js
+  const demoNames = { "student@uni.edu": "Karim Mohamed", "staff@uni.edu": "Dr. Sara Ali", "admin@uni.edu": "Admin Office" };
+  const name = demoNames[email] ?? email.split("@")[0];
+
   return new Promise((resolve) =>
-    setTimeout(() => resolve({ token: "mock-token", role, name: email.split("@")[0] }), 900)
+    setTimeout(() => resolve({ token: "mock-token", role, name }), 900)
   );
 }
 
@@ -112,7 +123,7 @@ form.addEventListener("submit", async (e) => {
     const email = emailField.value.trim();
     const password = passwordField.value;
 
-    const data = USE_MOCK
+    const data = FAKE_LOGIN
       ? await mockLogin(email)
       : await api("/auth/login", { method: "POST", body: { email, password } });
 
