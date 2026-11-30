@@ -12,8 +12,11 @@ namespace UniversityAppointmentSystem.Application.Specification
     {
         public OfficeWithDepartmentSpecification(OfficeQueryParam p)
         {
-            AddCondition(o => (!p.DepartmentId.HasValue || o.DepartmentId == p.DepartmentId) 
-            && ((!p.IsActive.HasValue) || o.IsActive==p.IsActive ));
+            AddCondition(o =>(!p.DepartmentId.HasValue || o.DepartmentId == p.DepartmentId) &&
+         (!p.IsActive.HasValue || o.IsActive == p.IsActive)&&
+            (string.IsNullOrWhiteSpace(p.Search) ||
+             o.Number.Contains(p.Search) ||
+             o.Location.Contains(p.Search)));
             Addinclude(o => o.Department);
             Orderby(o => o.Number);
         }

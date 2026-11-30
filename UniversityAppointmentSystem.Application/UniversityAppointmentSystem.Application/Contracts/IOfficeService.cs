@@ -12,8 +12,7 @@ namespace UniversityAppointmentSystem.Application.Contracts
     {
         Task<Result<IReadOnlyList<OfficeDto>>> GetAllOfficesAsync(OfficeQueryParam param);
         Task<Result<bool>> CreateOfficeAsync(CreateOfficeDto model);
-
-
-
+        Task<Result<bool>> UpdateOfficeAsync(int id, UpdateOfficeDto model);
+        Task<Result<bool>> DeleteOfficeAsync(int Id);
     }
 }

@@ -49,5 +49,50 @@ namespace UniversityAppointmentSystem.Application.Service
             var mappedOffices = _mapper.Map<IReadOnlyList<OfficeDto>>(offices);
             return Result<IReadOnlyList<OfficeDto>>.Ok(mappedOffices);
         }
+
+
+        public async Task<Result<bool>> DeleteOfficeAsync(int id)
+        {
+            var office = await _unitOfWork.GetRepository<Office, int>().GetById(id);
+            if (office is null)
+                return Result<bool>.Fail(Error.NotFound("Office.NotFound", $"Office with id {id} not found"));
+
+            var hasStaff = await _unitOfWork.GetRepository<Staff, int>().AnyAsync(s => s.OfficeId == id);
+            var hasSlots = await _unitOfWork.GetRepository<TimeSlots, int>().AnyAsync(t => t.OfficeId == id);
+            var hasMeetings = await _unitOfWork.GetRepository<Meeting, int>().AnyAsync(m => m.OfficeId == id);
+
+            if (hasStaff || hasSlots || hasMeetings)
+                return Result<bool>.Fail(Error.Conflict("Office.InUse", "Office has related staff, time slots or meetings. Deactivate it instead."));
+
+            _unitOfWork.GetRepository<Office, int>().delete(office);
+            var result = await _unitOfWork.SaveChangesAsync();
+
+            return result > 0
+                ? Result<bool>.Ok(true)
+                : Result<bool>.Fail(Error.Failure("Office.DeleteFailed", "Failed to delete office"));
+        }
+
+        public async Task<Result<bool>> UpdateOfficeAsync(int id, UpdateOfficeDto model)
+        {
+   
+            var office = await _unitOfWork.GetRepository<Office, int>().GetById(id);
+            if (office is null)
+                return Result<bool>.Fail(Error.NotFound("Office.NotFound", $"Office with id {id} not found"));
+
+            var department = await _unitOfWork.GetRepository<Department, int>().GetById(model.DepartmentId);
+            if (department is null)
+                return Result<bool>.Fail(Error.NotFound("Department.NotFound", $"Department {model.DepartmentId} not found"));
+
+            var isDuplicate = await _unitOfWork.GetRepository<Office, int>()
+                .AnyAsync(o => o.Number == model.Number && o.Id != id);
+            if (isDuplicate)
+                return Result<bool>.Fail(Error.Conflict("Office.DuplicateNumber", $"Office number {model.Number} already exists"));
+
+            _mapper.Map(model, office);
+
+            await _unitOfWork.SaveChangesAsync();
+            return Result<bool>.Ok(true);
+
+        }
     }
 }
