@@ -3,33 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Appointments · UniAppoint</title>                    <!-- CHANGE -->
+  <title>Time Slots · UniAppoint</title>
 
-  <!-- Shared styles: same on every page -->
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/components.css" />
   <link rel="stylesheet" href="/css/layout.css" />
-
-  <!-- This page's own styles (only if it needs any) -->
-  <link rel="stylesheet" href="/css/pages/my-appointments.css" />  <!-- CHANGE -->
 </head>
 <body>
-  <!-- The navbar is added here automatically by renderNavbar() -->
-
   <main class="container">
     <header class="page-header" data-reveal>
-      <h1>My Appointments</h1>                                      <!-- CHANGE -->
-      <p class="page-header__subtitle">All your booked office hours</p>  <!-- CHANGE -->
+      <div>
+        <h1>Office hours</h1>
+        <p class="page-header__subtitle">Your weekly time slots. Students book appointments inside these.</p>
+      </div>
+      <button class="btn btn--primary" id="add-slot">+ Add time slot</button>
     </header>
 
-    <!-- ===== Page content goes here ===== -->
-
+    <div class="week" id="week" data-reveal></div>
+    <div class="legend" data-reveal>
+      <span>Open</span>
+      <span class="legend--full">Fully booked</span>
+      <span class="legend--inactive">Turned off</span>
+    </div>
   </main>
 
-  <!-- Shared animations: same on every page -->
   <script src="/js/ui.js"></script>
-
-  <!-- This page's logic -->
-  <script type="module" src="/js/pages/student-my-appointments.js"></script>  <!-- CHANGE -->
+  <script type="module" src="/js/pages/staff-time-slots.js"></script>
 </body>
 </html>

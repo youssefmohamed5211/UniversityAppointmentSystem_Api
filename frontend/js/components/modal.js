@@ -5,6 +5,7 @@
 //     body: "<p>This can't be undone.</p>",      // HTML
 //     confirmText: "Yes, cancel",
 //     danger: true,
+//     wide: true,                                 // wider popup for forms
 //     onConfirm: async (modalEl) => { ... }      // return false to keep the modal open
 //   });
 
@@ -16,12 +17,13 @@ export function openModal({
   confirmText = "Confirm",
   cancelText = "Cancel",
   danger = false,
+  wide = false,
   onConfirm,
 }) {
   const backdrop = document.createElement("div");
   backdrop.className = "modal-backdrop";
   backdrop.innerHTML = `
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal ${wide ? "modal--wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <h3 class="modal__title" id="modal-title">${escapeHtml(title)}</h3>
       <div class="modal__body">${body}</div>
       <div class="modal__actions">

@@ -13,6 +13,9 @@ export const getName  = () => localStorage.getItem("name");
 
 export const isLoggedIn = () => !!getToken();
 
+// After the user edits their name on the profile page
+export const updateName = (name) => localStorage.setItem("name", name);
+
 export function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("role");
