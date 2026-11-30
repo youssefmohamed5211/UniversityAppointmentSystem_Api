@@ -249,15 +249,24 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Migrations
 
             modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.MeetingAttendee", b =>
                 {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
                     b.Property<int>("MeetingId")
                         .HasColumnType("int");
 
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
 
-                    b.HasKey("MeetingId", "StudentId");
+                    b.HasKey("Id");
 
                     b.HasIndex("StudentId");
+
+                    b.HasIndex("MeetingId", "StudentId")
+                        .IsUnique();
 
                     b.ToTable("MeetingAttendees");
                 });
@@ -534,7 +543,6 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("PasswordHash")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 

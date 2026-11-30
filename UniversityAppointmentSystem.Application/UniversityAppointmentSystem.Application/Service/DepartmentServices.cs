@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection.Metadata.Ecma335;
+using System.Text;
+using System.Threading.Tasks;
+using AutoMapper;
+using UniversityAppointmentSystem.Application.Common;
+using UniversityAppointmentSystem.Application.Contracts;
+using UniversityAppointmentSystem.Application.DTOs;
+using UniversityAppointmentSystem.Domain.Contracts;
+using UniversityAppointmentSystem.Domain.Entities;
+using UniversityAppointmentSystem.infrastructure.Data.Contexts;
+
+namespace UniversityAppointmentSystem.Application.Service
+{
+    public class DepartmentServices : IDepartmentService
+    {
+        private readonly UniversityAppointmentDbContext _dbcontext;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper mapper;
+
+
+        public DepartmentServices(UniversityAppointmentDbContext dbcontext, IUnitOfWork unitOfWork, IMapper mapper)
+        {
+            _dbcontext = dbcontext;
+            _unitOfWork = unitOfWork;
+            this.mapper = mapper;
+        }
+
+        public async Task<Result> CreateDepartmentAsync(CreateDepartmentDto model)
+        {
+            var exists =await _unitOfWork.GetRepository<Department, int>().AnyAsync(c => c.Code == model.Code);
+            if (exists)
+            {
+                return Result.fail(Error.Conflict());
+            }            
+            var map = mapper.Map<Department>(model);            
+            _unitOfWork.GetRepository<Department, int>().add(map);
+            var rows = await _unitOfWork.SaveChangesAsync();
+            return rows > 0 ? Result.Ok() : Result.fail(Error.Failure("Failureoccurs"));            
+        }
+
+        public async Task<Result> DeleteDepartmentAsync(int Departmentid)
+        {
+            var department = await _unitOfWork.GetRepository<Department, int>().GetById(Departmentid);
+            if(department == null)
+            {
+                return Result.fail(Error.NotFound("NotFound.Failure","Department is not found"));
+            }
+             _unitOfWork.GetRepository<Department, int>().delete(department!);
+            var rows =await _unitOfWork.SaveChangesAsync();
+            return rows < 0 ? Result.fail(Error.Failure()) : Result.Ok();
+        }
+
+        public async Task<Result<IEnumerable<DepartmentDto>>> GetAllDepartmentsAsync()
+        {
+            var departments = await _unitOfWork.GetRepository<Department, int>().GetAllAsync();
+            var MappedResult = mapper.Map<IEnumerable<DepartmentDto>>(departments);
+            return Result<IEnumerable<DepartmentDto>>.Ok(MappedResult);
+        }
+    }
+}

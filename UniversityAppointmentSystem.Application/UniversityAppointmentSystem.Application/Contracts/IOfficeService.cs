@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UniversityAppointmentSystem.Application.Common;
+using UniversityAppointmentSystem.Application.DTOs.OfficesDTOs;
+
+namespace UniversityAppointmentSystem.Application.Contracts
+{
+    public interface IOfficeService
+    {
+        Task<Result<IReadOnlyList<OfficeDto>>> GetAllOfficesAsync(OfficeQueryParam param);
+    }
+}

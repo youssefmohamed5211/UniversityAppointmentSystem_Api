@@ -1,12 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using UniversityAppointmentSystem.Domain.Contracts;
 using UniversityAppointmentSystem.Domain.Entities.Common;
 using UniversityAppointmentSystem.infrastructure.Data.Contexts;
+using UniversityAppointmentSystem.infrastructure.Specifications;
 
 namespace UniversityAppointmentSystem.infrastructure.Repository
 {
@@ -43,5 +45,28 @@ namespace UniversityAppointmentSystem.infrastructure.Repository
             return await _dbContext.Set<TEntity>().FindAsync(id);
         }
 
+        public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate)
+        {
+            return await _dbContext.Set<TEntity>().AnyAsync(predicate);
+        }
+
+        public async Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecification<TEntity, Tkey> spec)
+        {
+            return await ApplySpecification(spec).ToListAsync();
+        }
+
+        public async Task<TEntity?> GetByIdAsync(ISpecification<TEntity, Tkey> spec)
+        {
+            return await ApplySpecification(spec).FirstOrDefaultAsync();
+        }
+
+
+
+
+
+        private IQueryable<TEntity> ApplySpecification(ISpecification<TEntity, Tkey> spec)
+        {
+            return SpecificationEvaluator.CreateQuery<TEntity, Tkey>(_dbContext.Set<TEntity>(), spec);
+        }
     }
 }

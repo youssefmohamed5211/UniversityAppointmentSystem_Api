@@ -30,7 +30,7 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Configurations
             builder.Property(u => u.Email).IsRequired().HasMaxLength(150);
             builder.HasIndex(u => u.Email).IsUnique();
 
-            builder.Property(u => u.PasswordHash).IsRequired().HasMaxLength(500);
+            builder.Property(u => u.PasswordHash).HasMaxLength(500);
             builder.Property(u => u.Photo).HasMaxLength(500);
         }
     }

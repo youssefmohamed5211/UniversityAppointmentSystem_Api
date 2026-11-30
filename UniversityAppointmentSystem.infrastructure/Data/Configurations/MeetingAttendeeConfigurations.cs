@@ -13,7 +13,8 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<MeetingAttendee> builder)
         {
-            builder.HasKey(x => new { x.MeetingId, x.StudentId });
+            builder.HasIndex(x => new { x.MeetingId, x.StudentId })
+            .IsUnique();
             builder.HasOne(x => x.Meeting)
                .WithMany(m => m.Attendees)
                .HasForeignKey(x => x.MeetingId)

@@ -12,8 +12,8 @@ using UniversityAppointmentSystem.infrastructure.Data.Contexts;
 namespace UniversityAppointmentSystem.infrastructure.Data.Migrations
 {
     [DbContext(typeof(UniversityAppointmentDbContext))]
-    [Migration("20261118005010_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261120165537_Initial migrations")]
+    partial class Initialmigrations
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -252,15 +252,24 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Migrations
 
             modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.MeetingAttendee", b =>
                 {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
                     b.Property<int>("MeetingId")
                         .HasColumnType("int");
 
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
 
-                    b.HasKey("MeetingId", "StudentId");
+                    b.HasKey("Id");
 
                     b.HasIndex("StudentId");
+
+                    b.HasIndex("MeetingId", "StudentId")
+                        .IsUnique();
 
                     b.ToTable("MeetingAttendees");
                 });
@@ -537,7 +546,6 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("PasswordHash")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 

@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection;
+using UniversityAppointmentSystem.Application.Contracts;
+using UniversityAppointmentSystem.Application.Contracts.CacheContracts;
+using UniversityAppointmentSystem.Application.Service;
+using UniversityAppointmentSystem.Application.Service.CacheServices;
+
+namespace UniversityAppointmentSystem.Application.Extenstions
+{
+    public static class ApplicationServiceRegistiration
+    {
+        public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+        {
+            services.AddAutoMapper(c => { }, typeof(ApplicationServiceRegistiration).Assembly);
+            services.AddScoped<IDepartmentService, DepartmentServices>();
+            services.AddScoped<ISlotReservationService, SlotReservationService>();
+            services.AddScoped<IOfficeService, OfficeService>();
+            return services;
+        }
+    }
+}

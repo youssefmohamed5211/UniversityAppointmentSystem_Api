@@ -14,7 +14,7 @@ namespace UniversityAppointmentSystem.Domain.Entities
         public string Email { get; set; } = default!;
         public bool IsActive { get; set; } = true;
         public string? Photo { get; set; }
-        public string PasswordHash { get; set; } = default!;
+        public string? PasswordHash { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public ICollection<Notification> Notifications { get; set; } = new List<Notification>();

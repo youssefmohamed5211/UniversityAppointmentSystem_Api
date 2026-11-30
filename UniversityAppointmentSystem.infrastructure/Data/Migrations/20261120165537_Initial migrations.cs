@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace UniversityAppointmentSystem.infrastructure.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class Initialmigrations : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -89,7 +89,7 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Migrations
                     Email = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     Photo = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    PasswordHash = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    PasswordHash = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UserType = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     LastLoginAt = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -284,12 +284,14 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Migrations
                 name: "MeetingAttendees",
                 columns: table => new
                 {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     MeetingId = table.Column<int>(type: "int", nullable: false),
                     StudentId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MeetingAttendees", x => new { x.MeetingId, x.StudentId });
+                    table.PrimaryKey("PK_MeetingAttendees", x => x.Id);
                     table.ForeignKey(
                         name: "FK_MeetingAttendees_Meetings_MeetingId",
                         column: x => x.MeetingId,
@@ -450,6 +452,12 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Migrations
                 name: "IX_Feedbacks_StudentId",
                 table: "Feedbacks",
                 column: "StudentId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_MeetingAttendees_MeetingId_StudentId",
+                table: "MeetingAttendees",
+                columns: new[] { "MeetingId", "StudentId" },
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_MeetingAttendees_StudentId",
