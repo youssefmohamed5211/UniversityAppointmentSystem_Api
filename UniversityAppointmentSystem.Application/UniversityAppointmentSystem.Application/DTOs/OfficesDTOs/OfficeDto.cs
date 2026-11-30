@@ -12,6 +12,7 @@ namespace UniversityAppointmentSystem.Application.DTOs.OfficesDTOs
         public string Number { get; set; } = default!;
         public string Location { get; set; } = default!;
         public int Capacity { get; set; }
+        public string Description { get; set; } = default!;
         public bool IsActive { get; set; }
         public int DepartmentId { get; set; }
         public string DepartmentName { get; set; } = default!;

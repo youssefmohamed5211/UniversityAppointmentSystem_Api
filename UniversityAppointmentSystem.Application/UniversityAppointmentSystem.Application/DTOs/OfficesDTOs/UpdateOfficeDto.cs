@@ -19,9 +19,11 @@ namespace UniversityAppointmentSystem.Application.DTOs.OfficesDTOs
         public int Capacity { get; set; }
 
         [MaxLength(500)]
-        public string Description { get; set; } = default!;
+        public string? Description { get; set; }
 
         [Range(1, int.MaxValue, ErrorMessage = "DepartmentId is required")]
         public int DepartmentId { get; set; }
+
+        public bool IsActive { get; set; } = true;
     }
 }

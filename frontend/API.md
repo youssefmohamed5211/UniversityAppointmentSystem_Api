@@ -43,10 +43,13 @@ How the real backend answers today (differs from the general rules above):
 ### Offices · `js/api/offices.js`
 | Method | Endpoint | Body |
 |---|---|---|
-| GET | `/offices` | |
-| POST | `/offices` | `{ number, location, capacity, description, isActive, departmentId }` |
-| PUT | `/offices/{id}` | same + `id` |
-| DELETE | `/offices/{id}` | |
+| GET | `/office` | optional query: `departmentId`, `isActive`, `search` |
+| POST | `/office` | `{ number, location, capacity, description, isActive, departmentId }` |
+| PUT | `/office/{id}` | same as POST |
+| DELETE | `/office/{id}` | |
+
+How the real backend answers: GET returns the plain list. Add, edit and delete return no object.
+A failed request returns `[{ code, message, errorType }]`: 404 not found, 409 duplicate number or office in use.
 
 Item: `{ id, number, location, capacity, description, isActive, departmentId, departmentName }`
 

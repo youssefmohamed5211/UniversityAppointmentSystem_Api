@@ -14,8 +14,13 @@ namespace UniversityAppointmentSystem.Application.Profiles
     {
         public OfficeProfile()
         {
-            CreateMap<Office, OfficeDto>();
-            CreateMap<CreateOfficeDto, Office>();
+            CreateMap<Office, OfficeDto>()
+                .ForMember(d => d.DepartmentName, o => o.MapFrom(s => s.Department.DeptName));
+            // Description is optional in the request but required in the database
+            CreateMap<CreateOfficeDto, Office>()
+                .ForMember(d => d.Description, o => o.MapFrom(s => s.Description ?? string.Empty));
+            CreateMap<UpdateOfficeDto, Office>()
+                .ForMember(d => d.Description, o => o.MapFrom(s => s.Description ?? string.Empty));
         }
     }
 }
