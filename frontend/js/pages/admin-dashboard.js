@@ -95,8 +95,8 @@ if (departments) {
            <tbody>
              ${departments
                .map((d) => {
-                 const c = courses ? courses.filter((x) => x.departmentId === d.id && x.isActive).length : d.coursesCount;
-                 const o = offices ? offices.filter((x) => x.departmentId === d.id).length : d.officesCount;
+                 const c = courses ? courses.filter((x) => x.departmentId === d.id && x.isActive).length : d.coursesCount ?? "—";
+                 const o = offices ? offices.filter((x) => x.departmentId === d.id).length : d.officesCount ?? "—";
                  return `<tr><td><div class="cell-main">${escapeHtml(d.name)}</div><div class="cell-sub mono">${escapeHtml(d.code)}</div></td><td>${c}</td><td>${o}</td></tr>`;
                })
                .join("")}

@@ -1,6 +1,7 @@
 // Login page logic: validation, calling the backend, saving the login, redirecting.
 
-import { api, isMocked } from "../api/client.js";
+import { api } from "../api/client.js";
+import { AUTH_READY } from "../config.js";
 import { saveLogin, isLoggedIn, getRole, homePageFor } from "../auth.js";
 import { showToast } from "../components/toast.js";
 
@@ -26,11 +27,8 @@ document.querySelector("#toggle-password").addEventListener("click", (e) => {
   e.currentTarget.textContent = showing ? "👁" : "🙈";
 });
 
-// Is login still fake? (see USE_MOCK / REAL_ENDPOINTS in config.js)
-const FAKE_LOGIN = isMocked("/auth/login");
-
-// ---------- Demo role buttons (only shown while login is fake) ----------
-if (!FAKE_LOGIN) {
+// ---------- Demo role buttons (only shown while there is no real login) ----------
+if (AUTH_READY) {
   document.querySelectorAll("[data-demo], .divider").forEach((el) => el.remove());
   document.querySelector(".roles")?.remove();
 }
@@ -89,21 +87,15 @@ function shakeCard() {
   card.classList.add("shake");
 }
 
-// ---------- Fake login while the backend isn't ready ----------
-function mockLogin(email) {
+// ---------- Temporary sign-in until the backend has POST /auth/login ----------
+function temporaryLogin(email) {
   const role = email.includes("admin")
     ? "Administrator"
     : email.includes("staff") || email.startsWith("dr")
     ? "Staff"
     : "Student";
 
-  // The demo accounts get the names used in js/mock/data.js
-  const demoNames = { "student@uni.edu": "Karim Mohamed", "staff@uni.edu": "Dr. Sara Ali", "admin@uni.edu": "Admin Office" };
-  const name = demoNames[email] ?? email.split("@")[0];
-
-  return new Promise((resolve) =>
-    setTimeout(() => resolve({ token: "mock-token", role, name }), 900)
-  );
+  return { token: "temp-token", role, name: email.split("@")[0] };
 }
 
 // ---------- Submit ----------
@@ -123,9 +115,9 @@ form.addEventListener("submit", async (e) => {
     const email = emailField.value.trim();
     const password = passwordField.value;
 
-    const data = FAKE_LOGIN
-      ? await mockLogin(email)
-      : await api("/auth/login", { method: "POST", body: { email, password } });
+    const data = AUTH_READY
+      ? await api("/auth/login", { method: "POST", body: { email, password } })
+      : temporaryLogin(email);
 
     saveLogin(data);
     showToast(`Welcome back, ${data.name}!`);

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using UniversityAppointmentSystem.Application.Common;
 using UniversityAppointmentSystem.Application.Contracts;
 using UniversityAppointmentSystem.Application.DTOs;
 using UniversityAppointmentSystem.Application.Service;
@@ -34,7 +35,7 @@ namespace UniversityAppointmentSystem.Api.Controllers
             var result = await departmentService.CreateDepartmentAsync(dto);
             if (result.IsSuccess)
                 return Ok(result);
-            return NotFound(result.Errors);
+            return Failed(result.Errors);
         }
 
         [HttpDelete("{id}")]
@@ -43,11 +44,17 @@ namespace UniversityAppointmentSystem.Api.Controllers
             var result=await departmentService.DeleteDepartmentAsync(id);
             if (result.IsSuccess)
                 return Ok(result);
-            return NotFound(result.Errors);
+            return Failed(result.Errors);
 
         }
 
-
+        // Picks the HTTP status that matches the kind of error
+        private ActionResult Failed(IReadOnlyList<Error> errors) => errors[0].ErrorType switch
+        {
+            ErrorType.NotFound => NotFound(errors),
+            ErrorType.Conflict => Conflict(errors),
+            _ => BadRequest(errors)
+        };
 
 
 
