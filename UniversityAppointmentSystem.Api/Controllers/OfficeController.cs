@@ -25,5 +25,36 @@ namespace UniversityAppointmentSystem.Api.Controllers
                 return Ok(result.data);
             return NotFound(result.Errors);
         }
+
+        [HttpPost]
+        public async Task<ActionResult<bool>>CreateOfficeAsync(CreateOfficeDto model)
+        {
+            var result =await  _officeService.CreateOfficeAsync(model);
+            if (result.IsSuccess)
+                return Ok(result);
+            return NotFound(result.Errors);
+        }
+
+        [HttpDelete("{id:int}")]
+        public async Task<ActionResult<bool>> Delete(int id)
+        {
+            var result = await _officeService.DeleteOfficeAsync(id);
+            if (!result.IsSuccess)
+                return BadRequest(result.Errors);
+
+            return Ok(result.data);
+        }
+
+
+        // PUT api/Office/5
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult<bool>> UpdateOfficeAsync(int id, UpdateOfficeDto model)
+        {
+            var result =await  _officeService.UpdateOfficeAsync(id, model);
+            if (!result.IsSuccess)
+                return BadRequest(result.Errors);
+
+            return Ok(result.data);
+        }
     }
 }
