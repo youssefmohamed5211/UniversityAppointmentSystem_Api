@@ -26,7 +26,7 @@ namespace UniversityAppointmentSystem.Application.Service
 
         public async Task<Result<bool>> CreateOfficeAsync(CreateOfficeDto model)
         {
-            var department = await _unitOfWork.GetRepository<Department, int>().GetByIdAsync(model.DepartmentId);
+            var department = await _unitOfWork.GetRepository<Department, int>().GetById(model.DepartmentId);
             if (department is null)
                 return Result<bool>.Fail(Error.NotFound("Department.NotFound", $"Department {model.DepartmentId} not found"));
             var isDuplicate = await  _unitOfWork.GetRepository<Office, int>().AnyAsync(x => x.Number == model.Number);
