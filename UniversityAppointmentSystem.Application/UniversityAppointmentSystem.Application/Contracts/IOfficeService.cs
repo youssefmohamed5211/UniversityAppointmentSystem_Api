@@ -11,5 +11,9 @@ namespace UniversityAppointmentSystem.Application.Contracts
     public interface IOfficeService
     {
         Task<Result<IReadOnlyList<OfficeDto>>> GetAllOfficesAsync(OfficeQueryParam param);
+        Task<Result<bool>> CreateOfficeAsync(CreateOfficeDto model);
+
+
+
     }
 }

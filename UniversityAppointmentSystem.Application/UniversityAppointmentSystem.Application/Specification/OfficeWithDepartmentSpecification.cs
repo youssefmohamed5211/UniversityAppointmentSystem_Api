@@ -12,8 +12,8 @@ namespace UniversityAppointmentSystem.Application.Specification
     {
         public OfficeWithDepartmentSpecification(OfficeQueryParam p)
         {
-            AddCondition(o => (!p.DepartmentId.HasValue) || o.DepartmentId == p.DepartmentId 
-            && (!p.IsActive.HasValue) || o.IsActive==p.IsActive );
+            AddCondition(o => (!p.DepartmentId.HasValue || o.DepartmentId == p.DepartmentId) 
+            && ((!p.IsActive.HasValue) || o.IsActive==p.IsActive ));
             Addinclude(o => o.Department);
             Orderby(o => o.Number);
         }

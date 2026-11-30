@@ -24,6 +24,24 @@ namespace UniversityAppointmentSystem.Application.Service
             _mapper = mapper;
         }
 
+        public async Task<Result<bool>> CreateOfficeAsync(CreateOfficeDto model)
+        {
+            var department = await _unitOfWork.GetRepository<Department, int>().GetByIdAsync(model.DepartmentId);
+            if (department is null)
+                return Result<bool>.Fail(Error.NotFound("Department.NotFound", $"Department {model.DepartmentId} not found"));
+            var isDuplicate = await  _unitOfWork.GetRepository<Office, int>().AnyAsync(x => x.Number == model.Number);
+            if (isDuplicate)
+                return Result<bool>.Fail(Error.Conflict("Office.DuplicateNumber", $"Office number {model.Number} already exists"));
+
+            var mappedOffice = _mapper.Map<Office>(model);
+            _unitOfWork.GetRepository<Office, int>().add(mappedOffice);
+            var save=await _unitOfWork.SaveChangesAsync();
+            if (save > 0)
+                return Result<bool>.Ok(true);
+            return Result<bool>.Fail(Error.Failure("Office.CreateFailed", $"Office number {model.Number} failed to be added"));
+
+        }
+
         public async Task<Result<IReadOnlyList<OfficeDto>>> GetAllOfficesAsync(OfficeQueryParam param)
         {
             var spec = new OfficeWithDepartmentSpecification(param);

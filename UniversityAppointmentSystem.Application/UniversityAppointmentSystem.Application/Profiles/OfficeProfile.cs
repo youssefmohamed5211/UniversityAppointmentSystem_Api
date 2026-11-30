@@ -15,6 +15,7 @@ namespace UniversityAppointmentSystem.Application.Profiles
         public OfficeProfile()
         {
             CreateMap<Office, OfficeDto>();
+            CreateMap<CreateOfficeDto, Office>();
         }
     }
 }
