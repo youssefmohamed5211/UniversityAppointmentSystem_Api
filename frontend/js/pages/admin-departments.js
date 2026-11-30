@@ -1,7 +1,7 @@
 import { requireRole } from "../auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { createCrudPage } from "../components/crud.js";
-import { getDepartments, createDepartment, updateDepartment, deleteDepartment } from "../api/departments.js";
+import { getDepartments, createDepartment, updateDepartment, deleteDepartment, canEditDepartments } from "../api/departments.js";
 import { escapeHtml } from "../utils.js";
 
 requireRole("Administrator");
@@ -14,7 +14,7 @@ createCrudPage({
 
   load: getDepartments,
   create: createDepartment,
-  update: updateDepartment,
+  update: canEditDepartments ? updateDepartment : undefined, // hides the edit button
   remove: deleteDepartment,
 
   searchText: (d) => `${d.name} ${d.code} ${d.description}`,
@@ -27,8 +27,8 @@ createCrudPage({
         <div class="cell-sub">${escapeHtml(d.description || "No description")}</div>`,
     },
     { label: "Code", render: (d) => `<span class="badge mono">${escapeHtml(d.code)}</span>` },
-    { label: "Courses", render: (d) => `<span class="cell-main">${d.coursesCount}</span>` },
-    { label: "Offices", render: (d) => `<span class="cell-main">${d.officesCount}</span>` },
+    { label: "Courses", render: (d) => `<span class="cell-main">${d.coursesCount ?? "—"}</span>` },
+    { label: "Offices", render: (d) => `<span class="cell-main">${d.officesCount ?? "—"}</span>` },
   ],
 
   fields: () => [

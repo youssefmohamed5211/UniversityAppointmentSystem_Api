@@ -61,9 +61,10 @@ namespace UniversityAppointmentSystem.infrastructure.DataSeeder
                 return;
             }
             var filepath = Path.Combine(RootPath, fileName);
+            // No seed file for this table: leave it empty instead of stopping the app
             if (!File.Exists(filepath))
             {
-                throw new FileNotFoundException($"Seed file not found: {filepath}");
+                return;
             }
             using var stream = new FileStream(filepath, FileMode.Open, FileAccess.Read);
             var options = new JsonSerializerOptions

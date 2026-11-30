@@ -1,25 +1,13 @@
 // =====================================================================
-//  config.js: the ONLY file you edit to switch between fake and real data
+//  config.js: settings for connecting to the backend
 //  Full instructions: HOW-TO-CONNECT.md
 // =====================================================================
 
-// Backend address: ask your teammate for the exact port
+// Backend address
 // (UniversityAppointmentSystem.Api/Properties/launchSettings.json → "https" → applicationUrl)
-export const API_BASE_URL = "https://localhost:7001/api";
+export const API_BASE_URL = "https://localhost:7189/api";
 
-// Master switch
-//   true  = endpoints use the fake data in js/mock/data.js,
-//           EXCEPT the ones listed in REAL_ENDPOINTS below
-//   false = every endpoint uses the real backend (mock data is ignored)
-export const USE_MOCK = true;
-
-// Endpoints that are finished on the backend.
-// While USE_MOCK is true, anything starting with one of these goes to the real backend.
-//   "/departments"  →  covers /departments, /departments/5, ...
-//   "/auth"         →  real login (also hides the demo buttons on the login page)
-// Remove an entry to go back to fake data for that endpoint.
-export const REAL_ENDPOINTS = [
-  // "/auth",
-  // "/departments",
-  // "/offices",
-];
+// Is POST /auth/login finished on the backend?
+//   false = temporary sign-in: any email + password works, and the role is picked from the email
+//   true  = real accounts only (the demo buttons disappear)
+export const AUTH_READY = false;

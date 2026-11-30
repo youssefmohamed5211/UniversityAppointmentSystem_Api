@@ -14,7 +14,9 @@ namespace UniversityAppointmentSystem.Application.Profiles
         public DepartmentProfile()
         {
             CreateMap<Department, DepartmentDto>();
-            CreateMap<CreateDepartmentDto, Department>();
+            // Description is optional in the request but required in the database
+            CreateMap<CreateDepartmentDto, Department>()
+                .ForMember(d => d.Description, o => o.MapFrom(s => s.Description ?? string.Empty));
         }
     }
 }
