@@ -9,7 +9,7 @@ Pages ──► js/api/*.js (one function per endpoint + a "mapper")
           js/api/client.js ──► the ASP.NET backend (address in js/config.js)
 ```
 
-Only the **department** endpoints are finished so far. Other pages show an error until their endpoints exist.
+Only the **department** and **office** endpoints are finished so far. Other pages show an error until their endpoints exist.
 
 ---
 

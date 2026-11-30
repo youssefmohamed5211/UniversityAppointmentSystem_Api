@@ -32,7 +32,7 @@ namespace UniversityAppointmentSystem.Api.Controllers
             var result =await  _officeService.CreateOfficeAsync(model);
             if (result.IsSuccess)
                 return Ok(result);
-            return NotFound(result.Errors);
+            return Failed(result.Errors);
         }
 
         [HttpDelete("{id:int}")]
@@ -40,7 +40,7 @@ namespace UniversityAppointmentSystem.Api.Controllers
         {
             var result = await _officeService.DeleteOfficeAsync(id);
             if (!result.IsSuccess)
-                return BadRequest(result.Errors);
+                return Failed(result.Errors);
 
             return Ok(result.data);
         }
@@ -52,9 +52,17 @@ namespace UniversityAppointmentSystem.Api.Controllers
         {
             var result =await  _officeService.UpdateOfficeAsync(id, model);
             if (!result.IsSuccess)
-                return BadRequest(result.Errors);
+                return Failed(result.Errors);
 
             return Ok(result.data);
         }
+
+        // Picks the HTTP status that matches the kind of error
+        private ActionResult Failed(IReadOnlyList<Error> errors) => errors[0].ErrorType switch
+        {
+            ErrorType.NotFound => NotFound(errors),
+            ErrorType.Conflict => Conflict(errors),
+            _ => BadRequest(errors)
+        };
     }
 }
