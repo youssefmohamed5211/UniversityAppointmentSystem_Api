@@ -9,12 +9,12 @@ namespace UniversityAppointmentSystem.Domain.Entities
 {
     public abstract class User : BaseEntity<int>
     {
+        public string IdentityUserId { get; set; } = default!;   
+
         public string? FirstName { get; set; }
         public string? LastName { get; set; }
-        public string Email { get; set; } = default!;
         public bool IsActive { get; set; } = true;
         public string? Photo { get; set; }
-        public string? PasswordHash { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public ICollection<Notification> Notifications { get; set; } = new List<Notification>();

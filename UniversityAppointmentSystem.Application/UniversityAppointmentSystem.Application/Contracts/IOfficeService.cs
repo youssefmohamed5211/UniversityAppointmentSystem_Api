@@ -14,5 +14,6 @@ namespace UniversityAppointmentSystem.Application.Contracts
         Task<Result<bool>> CreateOfficeAsync(CreateOfficeDto model);
         Task<Result<bool>> UpdateOfficeAsync(int id, UpdateOfficeDto model);
         Task<Result<bool>> DeleteOfficeAsync(int Id);
+        Task<Result<bool>> UpdateOfficeStatusAsync(int id);
     }
 }

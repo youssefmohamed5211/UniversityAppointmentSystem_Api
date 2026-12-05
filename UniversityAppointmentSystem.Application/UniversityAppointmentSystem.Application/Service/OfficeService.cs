@@ -94,5 +94,13 @@ namespace UniversityAppointmentSystem.Application.Service
             return Result<bool>.Ok(true);
 
         }
+
+        public async Task<Result<bool>> UpdateOfficeStatusAsync(int id )
+        {
+            var office =await _unitOfWork.GetRepository<Office, int>().GetById(id);
+            office.IsActive = !office.IsActive;   // اقلب الحالة
+            await _unitOfWork.SaveChangesAsync();
+            return Result<bool>.Ok(office.IsActive);
+        }
     }
 }

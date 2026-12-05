@@ -4,6 +4,7 @@ using UniversityAppointmentSystem.Application.Extenstions;
 using UniversityAppointmentSystem.Domain.Contracts;
 using UniversityAppointmentSystem.infrastructure.Data.Contexts;
 using UniversityAppointmentSystem.infrastructure.Extentions;
+using UniversityAppointmentSystem.infrastructure.Services;
 
 namespace UniversityAppointmentSystem.Api
 {
@@ -20,7 +21,14 @@ namespace UniversityAppointmentSystem.Api
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            // Allow the frontend (VS Code Live Server) to call the API
+            builder.Services.AddCors(o => o.AddPolicy("Frontend", p =>
+                p.WithOrigins("http://127.0.0.1:5500", "http://localhost:5500")
+                 .AllowAnyHeader()
+                 .AllowAnyMethod()));
+
             builder.Services.AddApplicationServices();
+            builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
             builder.Services.AddInfrastructure(builder.Configuration);
 
             var app = builder.Build();
@@ -39,6 +47,8 @@ namespace UniversityAppointmentSystem.Api
             }
 
             app.UseHttpsRedirection();
+
+            app.UseCors("Frontend");
 
             app.UseAuthorization();
 

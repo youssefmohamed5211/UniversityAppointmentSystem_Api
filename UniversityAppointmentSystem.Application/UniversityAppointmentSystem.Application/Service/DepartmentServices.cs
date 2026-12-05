@@ -10,20 +10,19 @@ using UniversityAppointmentSystem.Application.Contracts;
 using UniversityAppointmentSystem.Application.DTOs;
 using UniversityAppointmentSystem.Domain.Contracts;
 using UniversityAppointmentSystem.Domain.Entities;
-using UniversityAppointmentSystem.infrastructure.Data.Contexts;
+
 
 namespace UniversityAppointmentSystem.Application.Service
 {
     public class DepartmentServices : IDepartmentService
     {
-        private readonly UniversityAppointmentDbContext _dbcontext;
+
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper mapper;
 
 
-        public DepartmentServices(UniversityAppointmentDbContext dbcontext, IUnitOfWork unitOfWork, IMapper mapper)
+        public DepartmentServices( IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _dbcontext = dbcontext;
             _unitOfWork = unitOfWork;
             this.mapper = mapper;
         }
@@ -33,7 +32,7 @@ namespace UniversityAppointmentSystem.Application.Service
             var exists =await _unitOfWork.GetRepository<Department, int>().AnyAsync(c => c.Code == model.Code);
             if (exists)
             {
-                return Result.fail(Error.Conflict());
+                return Result.fail(Error.Conflict("Department.DuplicateCode", $"A department with the code '{model.Code}' already exists"));
             }            
             var map = mapper.Map<Department>(model);            
             _unitOfWork.GetRepository<Department, int>().add(map);
@@ -47,6 +46,14 @@ namespace UniversityAppointmentSystem.Application.Service
             if(department == null)
             {
                 return Result.fail(Error.NotFound("NotFound.Failure","Department is not found"));
+            }
+            // The database refuses to delete a department that other rows still point to
+            var inUse = await _unitOfWork.GetRepository<Courses, int>().AnyAsync(c => c.DepartmentId == Departmentid)
+                || await _unitOfWork.GetRepository<Office, int>().AnyAsync(o => o.DepartmentId == Departmentid)
+                || await _unitOfWork.GetRepository<Announcement, int>().AnyAsync(a => a.DepartmentId == Departmentid);
+            if (inUse)
+            {
+                return Result.fail(Error.Conflict("Department.InUse", "This department still has courses, offices or announcements, so it can't be deleted"));
             }
              _unitOfWork.GetRepository<Department, int>().delete(department!);
             var rows =await _unitOfWork.SaveChangesAsync();

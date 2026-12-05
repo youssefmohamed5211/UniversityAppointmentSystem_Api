@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
+﻿using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using UniversityAppointmentSystem.Domain.Contracts;
 using UniversityAppointmentSystem.Domain.Entities;
 using UniversityAppointmentSystem.Domain.Entities.Common;
@@ -15,81 +9,62 @@ namespace UniversityAppointmentSystem.infrastructure.DataSeeder
 {
     public class CatalogDataSeeder : IDataSeeder
     {
-        private readonly UniversityAppointmentDbContext _dbContext;
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true
+        };
 
-        public CatalogDataSeeder(UniversityAppointmentDbContext dbContext)
+        private readonly UniversityAppointmentDbContext _dbContext;
+        private readonly IdentityDataSeeder _identitySeeder;
+
+        public CatalogDataSeeder(UniversityAppointmentDbContext dbContext, IdentityDataSeeder identitySeeder)
         {
             _dbContext = dbContext;
+            _identitySeeder = identitySeeder;
         }
-
-
 
         public async Task SeedDataAsync()
         {
-            var pendingmigrations = _dbContext.Database.GetPendingMigrations();
-            if (pendingmigrations.Any())
-            {
-                await _dbContext.Database.GetAppliedMigrationsAsync();
-            }
-            var seedRoot=Path.Combine(AppContext.BaseDirectory, "SeedData");
+            if ((await _dbContext.Database.GetPendingMigrationsAsync()).Any())
+                await _dbContext.Database.MigrateAsync();
 
-            
+            var seedRoot = Path.Combine(AppContext.BaseDirectory, "SeedData");
+
+            // 1. من غير users
             await SeedIfEmpty<Department, int>(seedRoot, "departments.json");
-            await SeedIfEmpty<Office,int>(seedRoot, "offices.json");
-            await SeedIfEmpty<Student,int>(seedRoot, "students.json");
-            await SeedIfEmpty<Staff, int>(seedRoot, "staff.json");
+            await SeedIfEmpty<Office, int>(seedRoot, "offices.json");
+
+            // 2. Identity: Roles + Admin/Staff/Students
+            await _identitySeeder.SeedAsync(seedRoot);
+
+            // 3. الباقي (معتمد على اللي فوق)
             await SeedIfEmpty<Courses, int>(seedRoot, "courses.json");
-            await SeedIfEmpty<Meeting, int>(seedRoot, "meetings.json");
             await SeedIfEmpty<TimeSlots, int>(seedRoot, "timeslots.json");
+            await SeedIfEmpty<Meeting, int>(seedRoot, "meetings.json");
             await SeedIfEmpty<StaffStudentAppointment, int>(seedRoot, "appointments.json");
-            await SeedIfEmpty<Adminstrator, int>(seedRoot, "administrators.json");
             await SeedIfEmpty<Requirment, int>(seedRoot, "requirements.json");
             await SeedIfEmpty<StudentSubmission, int>(seedRoot, "submissions.json");
-            await SeedIfEmpty<MeetingAttendee,int>(seedRoot, "meetingAttendees.json");
+            await SeedIfEmpty<MeetingAttendee, int>(seedRoot, "meetingAttendees.json");
             await SeedIfEmpty<FeedBack, int>(seedRoot, "feedbacks.json");
             await SeedIfEmpty<Announcement, int>(seedRoot, "announcements.json");
             await SeedIfEmpty<Notification, int>(seedRoot, "notifications.json");
-
-
         }
 
-
-        private async Task SeedIfEmpty<T, TKey>(string RootPath, string fileName) where T:BaseEntity<TKey>
+        private async Task SeedIfEmpty<T, TKey>(string rootPath, string fileName) where T : BaseEntity<TKey>
         {
             if (await _dbContext.Set<T>().AnyAsync())
-            {
                 return;
-            }
-            var filepath = Path.Combine(RootPath, fileName);
-            if (!File.Exists(filepath))
-            {
-                throw new FileNotFoundException($"Seed file not found: {filepath}");
-            }
-            using var stream = new FileStream(filepath, FileMode.Open, FileAccess.Read);
-            var options = new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true,
-            };
-            var items = await JsonSerializer.DeserializeAsync<List<T>>(stream,options);
-            var table = _dbContext.Model.FindEntityType(typeof(T))!.GetTableName();
-            if (items is not null && items.Any())
-            {
-                try
-                {
-                    await _dbContext.Database.OpenConnectionAsync();
-                    await _dbContext.Database.ExecuteSqlRawAsync($"SET IDENTITY_INSERT [{table}] ON");
-                    _dbContext.Set<T>().AddRange(items);
-                    await _dbContext.SaveChangesAsync();
-                    await _dbContext.Database.ExecuteSqlRawAsync($"SET IDENTITY_INSERT [{table}] OFF");
-                }
-                finally
-                {
-                    await _dbContext.Database.CloseConnectionAsync();
-                }
 
-            }
-        }
+            var filePath = Path.Combine(rootPath, fileName);
+            if (!File.Exists(filePath))
+                return;
 
+            using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
+            var items = await JsonSerializer.DeserializeAsync<List<T>>(stream, JsonOptions);
+            if (items is null || items.Count == 0)
+                return;
 
+            await _dbContext.InsertWithIdentityAsync(items);
         }
     }
+}

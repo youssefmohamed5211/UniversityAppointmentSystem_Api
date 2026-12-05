@@ -1,9 +1,8 @@
 # API contract
 
-Every endpoint the frontend calls, and the JSON it expects. The fake data in
-`js/mock/data.js` has exactly these shapes. If the backend returns different
-property names, that's fine: fix the mapper in the matching `js/api/*.js` file
-(see HOW-TO-CONNECT.md).
+Every endpoint the frontend calls, and the JSON it expects. If the backend
+returns different property names, that's fine: fix the mapper in the matching
+`js/api/*.js` file (see HOW-TO-CONNECT.md).
 
 **Rules for all endpoints**
 - Base URL: `https://localhost:<port>/api`
@@ -29,12 +28,17 @@ property names, that's fine: fix the mapper in the matching `js/api/*.js` file
 ### Departments · `js/api/departments.js`
 | Method | Endpoint | Body |
 |---|---|---|
-| GET | `/departments` | |
-| POST | `/departments` | `{ deptName, code, description }` |
-| PUT | `/departments/{id}` | `{ id, deptName, code, description }` |
-| DELETE | `/departments/{id}` | |
+| GET | `/department` | |
+| POST | `/department` | `{ deptName, code, description }` |
+| PUT | `/department/{id}` | `{ id, deptName, code, description }` (**not in the backend yet**) |
+| DELETE | `/department/{id}` | |
 
-Item: `{ id, deptName, code, description, coursesCount, officesCount }`
+Item: `{ id, deptName, code, description }`, plus optional `coursesCount`, `officesCount` (not sent yet)
+
+How the real backend answers today (differs from the general rules above):
+- GET returns `{ isSuccess, errors, value, data }` with the list in `data`.
+- POST and DELETE return `{ isSuccess, errors }` and no object.
+- A failed request returns `[{ code, message, errorType }]`: 404 not found, 409 duplicate code or department in use.
 
 ### Offices · `js/api/offices.js`
 | Method | Endpoint | Body |

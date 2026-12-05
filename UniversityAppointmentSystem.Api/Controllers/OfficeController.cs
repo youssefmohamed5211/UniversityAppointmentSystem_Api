@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UniversityAppointmentSystem.Application.Common;
 using UniversityAppointmentSystem.Application.Contracts;
@@ -26,6 +27,8 @@ namespace UniversityAppointmentSystem.Api.Controllers
             return NotFound(result.Errors);
         }
 
+
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<bool>>CreateOfficeAsync(CreateOfficeDto model)
         {
@@ -35,6 +38,7 @@ namespace UniversityAppointmentSystem.Api.Controllers
             return NotFound(result.Errors);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]
         public async Task<ActionResult<bool>> Delete(int id)
         {
@@ -47,12 +51,26 @@ namespace UniversityAppointmentSystem.Api.Controllers
 
 
         // PUT api/Office/5
+
+
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id:int}")]
         public async Task<ActionResult<bool>> UpdateOfficeAsync(int id, UpdateOfficeDto model)
         {
             var result =await  _officeService.UpdateOfficeAsync(id, model);
             if (!result.IsSuccess)
                 return BadRequest(result.Errors);
+
+            return Ok(result.data);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPatch("{id:int}/status")]
+        public async Task<ActionResult<bool>> ToggleStatus(int id)
+        {
+            var result = await _officeService.UpdateOfficeStatusAsync(id);
+            if (!result.IsSuccess)
+                return NotFound(result.Errors);
 
             return Ok(result.data);
         }

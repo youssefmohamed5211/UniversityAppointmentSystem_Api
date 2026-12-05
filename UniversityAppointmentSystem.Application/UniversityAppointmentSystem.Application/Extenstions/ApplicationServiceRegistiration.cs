@@ -19,6 +19,8 @@ namespace UniversityAppointmentSystem.Application.Extenstions
             services.AddScoped<IDepartmentService, DepartmentServices>();
             services.AddScoped<ISlotReservationService, SlotReservationService>();
             services.AddScoped<IOfficeService, OfficeService>();
+            services.AddScoped<ICourseService, CourseService>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
             return services;
         }
     }
