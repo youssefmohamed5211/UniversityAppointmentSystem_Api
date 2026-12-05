@@ -1,7 +1,7 @@
 import { requireRole } from "../auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { createCrudPage } from "../components/crud.js";
-import { getCourses, createCourse, updateCourse, deleteCourse } from "../api/courses.js";
+import { getCourses, createCourse, updateCourse, deleteCourse, toggleCourse, canEditCourses } from "../api/courses.js";
 import { getDepartments } from "../api/departments.js";
 import { escapeHtml } from "../utils.js";
 
@@ -26,8 +26,15 @@ createCrudPage({
 
   load: getCourses,
   create: createCourse,
-  update: updateCourse,
+  update: canEditCourses ? updateCourse : undefined, // hides the edit button
   remove: deleteCourse,
+  action: {
+    label: (c) => (c.isActive ? "Deactivate" : "Activate"),
+    run: async (c) => {
+      c.isActive = await toggleCourse(c.id);
+      return `${c.code} is now ${c.isActive ? "active" : "inactive"}`;
+    },
+  },
 
   searchText: (c) => `${c.name} ${c.code} ${deptName(c)} ${c.level}`,
 
@@ -66,7 +73,6 @@ createCrudPage({
     { name: "level", label: "Level", type: "select", required: true, half: true, options: LEVELS.map((l) => ({ value: l, label: l })) },
     { name: "creditHours", label: "Credit hours", type: "number", required: true, half: true, min: 1, max: 6 },
     { name: "maxCapacity", label: "Max students", type: "number", required: true, half: true, min: 1 },
-    { name: "isActive", label: "Active (students can see it)", type: "checkbox", half: true },
   ],
 
   deleteText: (c) => `<strong>${escapeHtml(c.name)}</strong> (${escapeHtml(c.code)}) will be deleted.`,

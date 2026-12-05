@@ -1,0 +1,37 @@
+[
+  {
+    "Id": 1,
+    "Title": "Project Proposal",
+    "Description": "One-page proposal: problem, team members and chosen data structures.",
+    "DueDate": "2026-11-19T23:59:00",
+    "MeetingId": 1
+  },
+  {
+    "Id": 2,
+    "Title": "UML Diagrams",
+    "Description": "Class and sequence diagrams for the project.",
+    "DueDate": "2026-11-30T23:59:00",
+    "MeetingId": 1
+  },
+  {
+    "Id": 3,
+    "Title": "ERD Design",
+    "Description": "ERD for the project database, normalized to 3NF.",
+    "DueDate": "2026-11-29T23:59:00",
+    "MeetingId": 3
+  },
+  {
+    "Id": 4,
+    "Title": "Paper Summary",
+    "Description": "Two-page summary of the paper with your own critique.",
+    "DueDate": "2026-12-02T23:59:00",
+    "MeetingId": 4
+  },
+  {
+    "Id": 5,
+    "Title": "Lab Setup Report",
+    "Description": "Screenshots of your first Packet Tracer topology.",
+    "DueDate": "2026-11-19T23:59:00",
+    "MeetingId": 5
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "Id": 1,
+    "Name": "Introduction to Programming",
+    "Code": "CS101",
+    "Credit_hours": 3,
+    "Level": "Level 1",
+    "Max_Capacity": 120,
+    "Is_Active": true,
+    "DepartmentId": 1
+  },
+  {
+    "Id": 2,
+    "Name": "Data Structures",
+    "Code": "CS201",
+    "Credit_hours": 3,
+    "Level": "Level 2",
+    "Max_Capacity": 100,
+    "Is_Active": true,
+    "DepartmentId": 1
+  },
+  {
+    "Id": 3,
+    "Name": "Algorithms",
+    "Code": "CS301",
+    "Credit_hours": 3,
+    "Level": "Level 3",
+    "Max_Capacity": 80,
+    "Is_Active": true,
+    "DepartmentId": 1
+  },
+  {
+    "Id": 4,
+    "Name": "Database Systems",
+    "Code": "IS211",
+    "Credit_hours": 3,
+    "Level": "Level 2",
+    "Max_Capacity": 100,
+    "Is_Active": true,
+    "DepartmentId": 2
+  },
+  {
+    "Id": 5,
+    "Name": "Systems Analysis and Design",
+    "Code": "IS312",
+    "Credit_hours": 3,
+    "Level": "Level 3",
+    "Max_Capacity": 80,
+    "Is_Active": true,
+    "DepartmentId": 2
+  },
+  {
+    "Id": 6,
+    "Name": "Computer Networks",
+    "Code": "IT221",
+    "Credit_hours": 3,
+    "Level": "Level 2",
+    "Max_Capacity": 90,
+    "Is_Active": true,
+    "DepartmentId": 3
+  },
+  {
+    "Id": 7,
+    "Name": "Machine Learning",
+    "Code": "AI301",
+    "Credit_hours": 3,
+    "Level": "Level 3",
+    "Max_Capacity": 70,
+    "Is_Active": true,
+    "DepartmentId": 4
+  },
+  {
+    "Id": 8,
+    "Name": "Deep Learning",
+    "Code": "AI401",
+    "Credit_hours": 3,
+    "Level": "Level 4",
+    "Max_Capacity": 50,
+    "Is_Active": false,
+    "DepartmentId": 4
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "Id": 1,
+    "Title": "CS201 Project Kickoff",
+    "Description": "Project teams, timeline and grading criteria.",
+    "StartTime": "2026-11-16T12:00:00",
+    "EndTime": "2026-11-16T13:00:00",
+    "Status": 2,
+    "OnlineLink": null,
+    "CreatedAt": "2026-11-10T09:00:00",
+    "StaffId": 3,
+    "OfficeId": 1,
+    "CourseId": 2
+  },
+  {
+    "Id": 2,
+    "Title": "Data Structures Lab Review",
+    "Description": "Online review session before the lab exam.",
+    "StartTime": "2026-11-23T18:00:00",
+    "EndTime": "2026-11-23T19:00:00",
+    "Status": 0,
+    "OnlineLink": "https://meet.google.com/abc-defg-hij",
+    "CreatedAt": "2026-11-18T10:00:00",
+    "StaffId": 4,
+    "OfficeId": null,
+    "CourseId": 2
+  },
+  {
+    "Id": 3,
+    "Title": "Database Project Discussion",
+    "Description": "Discussing the ERD and normalization for team projects.",
+    "StartTime": "2026-11-15T13:00:00",
+    "EndTime": "2026-11-15T14:00:00",
+    "Status": 2,
+    "OnlineLink": null,
+    "CreatedAt": "2026-11-09T11:00:00",
+    "StaffId": 6,
+    "OfficeId": 3,
+    "CourseId": 4
+  },
+  {
+    "Id": 4,
+    "Title": "ML Paper Reading Group",
+    "Description": "Reading and discussing 'Attention Is All You Need'.",
+    "StartTime": "2026-11-18T17:00:00",
+    "EndTime": "2026-11-18T18:30:00",
+    "Status": 2,
+    "OnlineLink": "https://zoom.us/j/1234567890",
+    "CreatedAt": "2026-11-11T12:00:00",
+    "StaffId": 8,
+    "OfficeId": null,
+    "CourseId": 7
+  },
+  {
+    "Id": 5,
+    "Title": "Networks Lab Orientation",
+    "Description": "Introduction to Packet Tracer and lab rules.",
+    "StartTime": "2026-11-17T10:00:00",
+    "EndTime": "2026-11-17T11:00:00",
+    "Status": 2,
+    "OnlineLink": null,
+    "CreatedAt": "2026-11-12T08:30:00",
+    "StaffId": 7,
+    "OfficeId": 4,
+    "CourseId": 6
+  },
+  {
+    "Id": 6,
+    "Title": "Algorithms Office Session",
+    "Description": "General Q&A about dynamic programming.",
+    "StartTime": "2026-11-25T12:00:00",
+    "EndTime": "2026-11-25T13:00:00",
+    "Status": 0,
+    "OnlineLink": null,
+    "CreatedAt": "2026-11-19T14:00:00",
+    "StaffId": 3,
+    "OfficeId": 1,
+    "CourseId": 3
+  }
+]

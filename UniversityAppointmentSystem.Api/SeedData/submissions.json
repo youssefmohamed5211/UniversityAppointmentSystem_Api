@@ -1,0 +1,82 @@
+[
+  {
+    "Id": 1,
+    "StudentId": 9,
+    "RequirementId": 1,
+    "SubmissionDate": "2026-11-18T21:15:00",
+    "FilePath": "uploads/submissions/req1_student9.pdf",
+    "Status": 5,
+    "Grade": 9.5,
+    "Feedback": "Clear scope and good choice of structures."
+  },
+  {
+    "Id": 2,
+    "StudentId": 10,
+    "RequirementId": 1,
+    "SubmissionDate": "2026-11-19T23:40:00",
+    "FilePath": "uploads/submissions/req1_student10.pdf",
+    "Status": 5,
+    "Grade": 8.0,
+    "Feedback": "Good, but explain why you chose a hash table."
+  },
+  {
+    "Id": 3,
+    "StudentId": 11,
+    "RequirementId": 1,
+    "SubmissionDate": null,
+    "FilePath": null,
+    "Status": 7,
+    "Grade": null,
+    "Feedback": null
+  },
+  {
+    "Id": 4,
+    "StudentId": 9,
+    "RequirementId": 2,
+    "SubmissionDate": "2026-11-19T18:00:00",
+    "FilePath": "uploads/submissions/req2_student9.pdf",
+    "Status": 2,
+    "Grade": null,
+    "Feedback": null
+  },
+  {
+    "Id": 5,
+    "StudentId": 12,
+    "RequirementId": 3,
+    "SubmissionDate": "2026-11-19T16:30:00",
+    "FilePath": "uploads/submissions/req3_student12.pdf",
+    "Status": 2,
+    "Grade": null,
+    "Feedback": null
+  },
+  {
+    "Id": 6,
+    "StudentId": 13,
+    "RequirementId": 4,
+    "SubmissionDate": "2026-11-19T22:10:00",
+    "FilePath": "uploads/submissions/req4_student13.pdf",
+    "Status": 2,
+    "Grade": null,
+    "Feedback": null
+  },
+  {
+    "Id": 7,
+    "StudentId": 15,
+    "RequirementId": 5,
+    "SubmissionDate": "2026-11-18T14:00:00",
+    "FilePath": "uploads/submissions/req5_student15.zip",
+    "Status": 5,
+    "Grade": 10.0,
+    "Feedback": "Excellent work."
+  },
+  {
+    "Id": 8,
+    "StudentId": 16,
+    "RequirementId": 5,
+    "SubmissionDate": "2026-11-19T20:45:00",
+    "FilePath": "uploads/submissions/req5_student16.zip",
+    "Status": 5,
+    "Grade": 7.0,
+    "Feedback": "Topology is missing the router configuration."
+  }
+]

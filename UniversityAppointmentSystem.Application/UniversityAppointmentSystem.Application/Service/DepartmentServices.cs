@@ -10,20 +10,19 @@ using UniversityAppointmentSystem.Application.Contracts;
 using UniversityAppointmentSystem.Application.DTOs;
 using UniversityAppointmentSystem.Domain.Contracts;
 using UniversityAppointmentSystem.Domain.Entities;
-using UniversityAppointmentSystem.infrastructure.Data.Contexts;
+
 
 namespace UniversityAppointmentSystem.Application.Service
 {
     public class DepartmentServices : IDepartmentService
     {
-        private readonly UniversityAppointmentDbContext _dbcontext;
+
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper mapper;
 
 
-        public DepartmentServices(UniversityAppointmentDbContext dbcontext, IUnitOfWork unitOfWork, IMapper mapper)
+        public DepartmentServices( IUnitOfWork unitOfWork, IMapper mapper)
         {
-            _dbcontext = dbcontext;
             _unitOfWork = unitOfWork;
             this.mapper = mapper;
         }

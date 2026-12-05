@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using UniversityAppointmentSystem.Domain.Entities;
+using UniversityAppointmentSystem.infrastructure.Identity;
 
 namespace UniversityAppointmentSystem.infrastructure.Data.Configurations
 {
@@ -13,24 +14,22 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Configurations
     {
         public void Configure(EntityTypeBuilder<User> builder)
         {
-            builder.ToTable("Users");
-            builder.HasKey(u => u.Id);
+            builder.ToTable("Users");   // اسم الجدول يفضل Users رغم إن الـ DbSet اسمه UserProfiles
 
-            // Column that tells EF which subclass each row is
-            builder.HasDiscriminator<string>("UserType")
-                   .HasValue<Student>("Student")
-                   .HasValue<Staff>("Staff")
-                   .HasValue<Adminstrator>("Administrator");
+            builder.HasOne<ApplicationUser>()
+                   .WithOne()
+                   .HasForeignKey<User>(u => u.IdentityUserId)
+                   .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property<string>("UserType").HasMaxLength(20);
+            builder.HasIndex(u => u.IdentityUserId).IsUnique();
+
+            builder.HasDiscriminator<string>("UserType")   // اسم العمود: UserType، ونوعه string
+            .HasValue<Student>("Student")           // لو الصف Student اكتب "Student"
+            .HasValue<Staff>("Staff")               // لو Staff اكتب "Staff"
+            .HasValue<Adminstrator>("Admin");       // لو Adminstrator اكتب "Admin"
 
             builder.Property(u => u.FirstName).HasMaxLength(50);
             builder.Property(u => u.LastName).HasMaxLength(50);
-
-            builder.Property(u => u.Email).IsRequired().HasMaxLength(150);
-            builder.HasIndex(u => u.Email).IsUnique();
-
-            builder.Property(u => u.PasswordHash).HasMaxLength(500);
             builder.Property(u => u.Photo).HasMaxLength(500);
         }
     }

@@ -1,0 +1,56 @@
+[
+  {
+    "Id": 1,
+    "Number": "B1-101",
+    "Location": "Building 1, Floor 1",
+    "Capacity": 4,
+    "Description": "Dr. Mohamed Ali's office",
+    "IsActive": true,
+    "DepartmentId": 1
+  },
+  {
+    "Id": 2,
+    "Number": "B1-102",
+    "Location": "Building 1, Floor 1",
+    "Capacity": 6,
+    "Description": "Shared CS faculty office",
+    "IsActive": true,
+    "DepartmentId": 1
+  },
+  {
+    "Id": 3,
+    "Number": "B2-201",
+    "Location": "Building 2, Floor 2",
+    "Capacity": 4,
+    "Description": "IS faculty office",
+    "IsActive": true,
+    "DepartmentId": 2
+  },
+  {
+    "Id": 4,
+    "Number": "B2-205",
+    "Location": "Building 2, Floor 2",
+    "Capacity": 3,
+    "Description": "IT faculty office",
+    "IsActive": true,
+    "DepartmentId": 3
+  },
+  {
+    "Id": 5,
+    "Number": "B3-301",
+    "Location": "Building 3, Floor 3",
+    "Capacity": 5,
+    "Description": "AI faculty office",
+    "IsActive": true,
+    "DepartmentId": 4
+  },
+  {
+    "Id": 6,
+    "Number": "B3-310",
+    "Location": "Building 3, Floor 3",
+    "Capacity": 8,
+    "Description": "AI meeting room (under renovation)",
+    "IsActive": false,
+    "DepartmentId": 4
+  }
+]

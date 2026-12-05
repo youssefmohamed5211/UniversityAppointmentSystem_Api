@@ -12,7 +12,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\UniversityAppointmentSystem.Domain\UniversityAppointmentSystem.Domain.csproj" />
-    <ProjectReference Include="..\..\UniversityAppointmentSystem.infrastructure\UniversityAppointmentSystem.infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

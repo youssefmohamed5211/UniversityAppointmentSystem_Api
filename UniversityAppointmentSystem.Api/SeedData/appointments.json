@@ -1,0 +1,101 @@
+[
+  {
+    "Id": 1,
+    "AppointmentDate": "2026-11-15T10:00:00",
+    "Status": 1,
+    "Feedback": "Discussed the CS201 project idea and scope.",
+    "StudentId": 9,
+    "StaffId": 3,
+    "TimeSlotId": 1
+  },
+  {
+    "Id": 2,
+    "AppointmentDate": "2026-11-15T10:00:00",
+    "Status": 1,
+    "Feedback": "Reviewed midterm mistakes.",
+    "StudentId": 10,
+    "StaffId": 3,
+    "TimeSlotId": 1
+  },
+  {
+    "Id": 3,
+    "AppointmentDate": "2026-11-16T09:00:00",
+    "Status": 1,
+    "Feedback": "Explained AVL tree rotations.",
+    "StudentId": 11,
+    "StaffId": 4,
+    "TimeSlotId": 3
+  },
+  {
+    "Id": 4,
+    "AppointmentDate": "2026-11-15T13:00:00",
+    "Status": 2,
+    "Feedback": null,
+    "StudentId": 12,
+    "StaffId": 6,
+    "TimeSlotId": 6
+  },
+  {
+    "Id": 5,
+    "AppointmentDate": "2026-11-17T09:00:00",
+    "Status": 1,
+    "Feedback": "Talked about choosing a graduation project topic.",
+    "StudentId": 13,
+    "StaffId": 8,
+    "TimeSlotId": 8
+  },
+  {
+    "Id": 6,
+    "AppointmentDate": "2026-11-24T12:00:00",
+    "Status": 0,
+    "Feedback": null,
+    "StudentId": 9,
+    "StaffId": 3,
+    "TimeSlotId": 2
+  },
+  {
+    "Id": 7,
+    "AppointmentDate": "2026-11-25T11:00:00",
+    "Status": 0,
+    "Feedback": null,
+    "StudentId": 14,
+    "StaffId": 4,
+    "TimeSlotId": 4
+  },
+  {
+    "Id": 8,
+    "AppointmentDate": "2026-11-26T10:00:00",
+    "Status": 1,
+    "Feedback": null,
+    "StudentId": 15,
+    "StaffId": 5,
+    "TimeSlotId": 5
+  },
+  {
+    "Id": 9,
+    "AppointmentDate": "2026-11-23T10:00:00",
+    "Status": 0,
+    "Feedback": null,
+    "StudentId": 16,
+    "StaffId": 7,
+    "TimeSlotId": 7
+  },
+  {
+    "Id": 10,
+    "AppointmentDate": "2026-11-24T09:00:00",
+    "Status": 1,
+    "Feedback": null,
+    "StudentId": 17,
+    "StaffId": 8,
+    "TimeSlotId": 8
+  },
+  {
+    "Id": 11,
+    "AppointmentDate": "2026-11-16T10:00:00",
+    "Status": 1,
+    "Feedback": "Went over subnetting and the lab topology.",
+    "StudentId": 15,
+    "StaffId": 7,
+    "TimeSlotId": 7
+  }
+]

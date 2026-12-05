@@ -1,0 +1,82 @@
+[
+  {
+    "Id": 1,
+    "MeetingId": 1,
+    "StudentId": 9
+  },
+  {
+    "Id": 2,
+    "MeetingId": 1,
+    "StudentId": 10
+  },
+  {
+    "Id": 3,
+    "MeetingId": 1,
+    "StudentId": 11
+  },
+  {
+    "Id": 4,
+    "MeetingId": 2,
+    "StudentId": 9
+  },
+  {
+    "Id": 5,
+    "MeetingId": 2,
+    "StudentId": 10
+  },
+  {
+    "Id": 6,
+    "MeetingId": 2,
+    "StudentId": 11
+  },
+  {
+    "Id": 7,
+    "MeetingId": 2,
+    "StudentId": 14
+  },
+  {
+    "Id": 8,
+    "MeetingId": 3,
+    "StudentId": 12
+  },
+  {
+    "Id": 9,
+    "MeetingId": 3,
+    "StudentId": 16
+  },
+  {
+    "Id": 10,
+    "MeetingId": 4,
+    "StudentId": 13
+  },
+  {
+    "Id": 11,
+    "MeetingId": 4,
+    "StudentId": 17
+  },
+  {
+    "Id": 12,
+    "MeetingId": 4,
+    "StudentId": 18
+  },
+  {
+    "Id": 13,
+    "MeetingId": 5,
+    "StudentId": 15
+  },
+  {
+    "Id": 14,
+    "MeetingId": 5,
+    "StudentId": 16
+  },
+  {
+    "Id": 15,
+    "MeetingId": 6,
+    "StudentId": 17
+  },
+  {
+    "Id": 16,
+    "MeetingId": 6,
+    "StudentId": 18
+  }
+]

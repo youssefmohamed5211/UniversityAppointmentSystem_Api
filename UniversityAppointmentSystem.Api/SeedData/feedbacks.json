@@ -1,0 +1,42 @@
+[
+  {
+    "Id": 1,
+    "Rating": 5,
+    "Comments": "Very helpful, explained everything clearly.",
+    "CreatedAt": "2026-11-15T13:00:00",
+    "StudentId": 9,
+    "StaffId": 3
+  },
+  {
+    "Id": 2,
+    "Rating": 4,
+    "Comments": "Good session, a bit rushed at the end.",
+    "CreatedAt": "2026-11-15T14:00:00",
+    "StudentId": 10,
+    "StaffId": 3
+  },
+  {
+    "Id": 3,
+    "Rating": 5,
+    "Comments": "Finally understood AVL trees!",
+    "CreatedAt": "2026-11-16T12:00:00",
+    "StudentId": 11,
+    "StaffId": 4
+  },
+  {
+    "Id": 4,
+    "Rating": 3,
+    "Comments": "Helpful, but the session started late.",
+    "CreatedAt": "2026-11-17T12:30:00",
+    "StudentId": 13,
+    "StaffId": 8
+  },
+  {
+    "Id": 5,
+    "Rating": 4,
+    "Comments": null,
+    "CreatedAt": "2026-11-17T12:00:00",
+    "StudentId": 15,
+    "StaffId": 7
+  }
+]

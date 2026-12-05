@@ -1,0 +1,5 @@
+{
+  // The website lives in the frontend folder, so the Live Server must serve that folder
+  "go-live.root": "./frontend",
+  "liveServe.root": "frontend"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "Id": 1,
+    "Email": "admin@university.edu",
+    "FirstName": "Ahmed",
+    "LastName": "Hassan",
+    "IsActive": true,
+    "Photo": null,
+    "CreatedAt": "2026-08-15T08:00:00",
+    "LastLoginAt": "2026-11-19T09:30:00"
+  },
+  {
+    "Id": 2,
+    "Email": "mona.adel@university.edu",
+    "FirstName": "Mona",
+    "LastName": "Adel",
+    "IsActive": true,
+    "Photo": null,
+    "CreatedAt": "2026-08-15T08:00:00",
+    "LastLoginAt": null
+  }
+]
