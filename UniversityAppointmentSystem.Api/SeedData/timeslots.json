@@ -1,0 +1,101 @@
+[
+  {
+    "Id": 1,
+    "Day": 0,
+    "StartTime": "10:00:00",
+    "EndTime": "12:00:00",
+    "IsActive": true,
+    "MaxCapacity": 4,
+    "CreatedAt": "2026-09-10T08:00:00",
+    "OfficeId": 1,
+    "StaffId": 3
+  },
+  {
+    "Id": 2,
+    "Day": 2,
+    "StartTime": "12:00:00",
+    "EndTime": "14:00:00",
+    "IsActive": true,
+    "MaxCapacity": 4,
+    "CreatedAt": "2026-09-10T08:00:00",
+    "OfficeId": 1,
+    "StaffId": 3
+  },
+  {
+    "Id": 3,
+    "Day": 1,
+    "StartTime": "09:00:00",
+    "EndTime": "11:00:00",
+    "IsActive": true,
+    "MaxCapacity": 3,
+    "CreatedAt": "2026-09-10T08:00:00",
+    "OfficeId": 2,
+    "StaffId": 4
+  },
+  {
+    "Id": 4,
+    "Day": 3,
+    "StartTime": "11:00:00",
+    "EndTime": "13:00:00",
+    "IsActive": true,
+    "MaxCapacity": 3,
+    "CreatedAt": "2026-09-10T08:00:00",
+    "OfficeId": 2,
+    "StaffId": 4
+  },
+  {
+    "Id": 5,
+    "Day": 4,
+    "StartTime": "10:00:00",
+    "EndTime": "12:00:00",
+    "IsActive": true,
+    "MaxCapacity": 5,
+    "CreatedAt": "2026-09-10T08:00:00",
+    "OfficeId": 2,
+    "StaffId": 5
+  },
+  {
+    "Id": 6,
+    "Day": 0,
+    "StartTime": "13:00:00",
+    "EndTime": "15:00:00",
+    "IsActive": true,
+    "MaxCapacity": 4,
+    "CreatedAt": "2026-09-10T08:00:00",
+    "OfficeId": 3,
+    "StaffId": 6
+  },
+  {
+    "Id": 7,
+    "Day": 1,
+    "StartTime": "10:00:00",
+    "EndTime": "12:00:00",
+    "IsActive": true,
+    "MaxCapacity": 2,
+    "CreatedAt": "2026-09-10T08:00:00",
+    "OfficeId": 4,
+    "StaffId": 7
+  },
+  {
+    "Id": 8,
+    "Day": 2,
+    "StartTime": "09:00:00",
+    "EndTime": "11:00:00",
+    "IsActive": true,
+    "MaxCapacity": 4,
+    "CreatedAt": "2026-09-10T08:00:00",
+    "OfficeId": 5,
+    "StaffId": 8
+  },
+  {
+    "Id": 9,
+    "Day": 4,
+    "StartTime": "12:00:00",
+    "EndTime": "14:00:00",
+    "IsActive": false,
+    "MaxCapacity": 4,
+    "CreatedAt": "2026-09-10T08:00:00",
+    "OfficeId": 5,
+    "StaffId": 8
+  }
+]

@@ -25,13 +25,8 @@ export async function api(path, { method = "GET", body } = {}) {
   }
 
   if (res.status === 401) {
-    // Signed in with the temporary login: the backend can't accept that token,
-    // so explain instead of logging out.
-    if (token === "temp-token") {
-      throw new Error(`The backend rejected ${path} (401). It needs a real login, which isn't connected yet.`);
-    }
-    logout(); // real token expired → back to login
-    return;
+    logout(); // token missing, expired or refused → back to login
+    throw new Error("Your session has ended. Please sign in again.");
   }
 
   if (res.status === 403) throw new Error("You don't have permission to do that.");
@@ -60,7 +55,8 @@ async function toError(res, method, path) {
   else if (res.status >= 500) message = "The server hit an error. Check the backend console.";
   else message = readError(text) || `Request failed (${res.status})`;
 
-  return new Error(message);
+  // status and code let a js/api file react to a particular error
+  return Object.assign(new Error(message), { status: res.status, code: list?.[0].code });
 }
 
 // ASP.NET returns errors as plain text or as { title, errors: { Field: ["msg"] } }

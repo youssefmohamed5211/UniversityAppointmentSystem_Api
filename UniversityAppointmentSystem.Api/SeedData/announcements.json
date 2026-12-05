@@ -1,0 +1,68 @@
+[
+  {
+    "Id": 1,
+    "Title": "Midterm Exam Schedule Published",
+    "Content": "The midterm schedule for all CS courses is now available on the faculty board.",
+    "PublishedAt": "2026-11-10T09:00:00",
+    "ExpiredAt": "2026-12-10T23:59:00",
+    "CreatedAt": "2026-11-09T15:00:00",
+    "PublisherId": 1,
+    "DepartmentId": 1,
+    "OfficeId": null
+  },
+  {
+    "Id": 2,
+    "Title": "Office Hours Change",
+    "Content": "My Tuesday office hours are now 12:00 to 14:00 in B1-101.",
+    "PublishedAt": "2026-11-12T10:00:00",
+    "ExpiredAt": "2026-12-31T23:59:00",
+    "CreatedAt": "2026-11-12T09:45:00",
+    "PublisherId": 3,
+    "DepartmentId": 1,
+    "OfficeId": 1
+  },
+  {
+    "Id": 3,
+    "Title": "Database Project Deadline Extended",
+    "Content": "The ERD deadline has been extended to November 29.",
+    "PublishedAt": "2026-11-16T08:00:00",
+    "ExpiredAt": "2026-11-30T23:59:00",
+    "CreatedAt": "2026-11-16T07:50:00",
+    "PublisherId": 6,
+    "DepartmentId": 2,
+    "OfficeId": null
+  },
+  {
+    "Id": 4,
+    "Title": "ML Reading Group Every Wednesday",
+    "Content": "Join the weekly paper reading group. Links are shared before each session.",
+    "PublishedAt": "2026-11-11T12:00:00",
+    "ExpiredAt": null,
+    "CreatedAt": "2026-11-11T11:30:00",
+    "PublisherId": 8,
+    "DepartmentId": 4,
+    "OfficeId": 5
+  },
+  {
+    "Id": 5,
+    "Title": "Networks Lab Maintenance",
+    "Content": "Lab B2 will be closed for maintenance on November 11.",
+    "PublishedAt": "2026-11-05T09:00:00",
+    "ExpiredAt": "2026-11-12T00:00:00",
+    "CreatedAt": "2026-11-05T08:30:00",
+    "PublisherId": 2,
+    "DepartmentId": 3,
+    "OfficeId": null
+  },
+  {
+    "Id": 6,
+    "Title": "Final Exam Guidelines (Draft)",
+    "Content": "Draft guidelines, not yet published.",
+    "PublishedAt": null,
+    "ExpiredAt": null,
+    "CreatedAt": "2026-11-19T16:00:00",
+    "PublisherId": 1,
+    "DepartmentId": 1,
+    "OfficeId": null
+  }
+]

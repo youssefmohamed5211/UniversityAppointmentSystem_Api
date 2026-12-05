@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/UniversityAppointmentSystem.Application/">
+    <Project Path="UniversityAppointmentSystem.Application/UniversityAppointmentSystem.Application/UniversityAppointmentSystem.Application.csproj" />
+  </Folder>
+  <Project Path="UniversityAppointmentSystem.Api/UniversityAppointmentSystem.Api.csproj" />
+  <Project Path="UniversityAppointmentSystem.Domain/UniversityAppointmentSystem.Domain.csproj" />
+  <Project Path="UniversityAppointmentSystem.infrastructure/UniversityAppointmentSystem.infrastructure.csproj" />
+</Solution>

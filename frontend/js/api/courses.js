@@ -1,41 +1,47 @@
 import { api } from "./client.js";
 
+const PATH = "/course"; // backend route: api/Course
+
+// Set to true when the backend gets PUT /course/{id}; the edit button then appears
+export const canEditCourses = false;
+
 // backend → page
-// (The Courses entity uses Credit_hours / Max_Capacity / Is_Active, which become
-//  credit_hours / max_Capacity / is_Active in JSON, so both spellings are accepted.)
 export const toCourse = (c) => ({
   id: c.id,
   name: c.name,
   code: c.code,
-  creditHours: c.creditHours ?? c.credit_hours ?? c.credit_Hours ?? 0,
+  creditHours: c.creditHours ?? 0,
   level: c.level ?? "",
-  maxCapacity: c.maxCapacity ?? c.max_Capacity ?? 0,
-  isActive: c.isActive ?? c.is_Active ?? true,
+  maxCapacity: c.maxCapacity ?? 0,
+  isActive: c.isActive ?? true,
   departmentId: c.departmentId,
-  departmentName: c.departmentName ?? c.department?.deptName ?? "",
+  departmentName: c.departmentName ?? "",
 });
 
-// page → backend
+// page → backend (body of POST / PUT). A new course always starts active.
 const fromCourse = (v) => ({
   name: v.name,
   code: v.code,
   creditHours: v.creditHours,
   level: v.level,
   maxCapacity: v.maxCapacity,
-  isActive: v.isActive,
   departmentId: v.departmentId,
 });
 
-export const getCourses = async () => (await api("/courses")).map(toCourse);
+export const getCourses = async () => (await api(PATH)).map(toCourse);
 
 export async function createCourse(values) {
-  const saved = await api("/courses", { method: "POST", body: fromCourse(values) });
-  return saved ? toCourse(saved) : null;
+  await api(PATH, { method: "POST", body: fromCourse(values) });
+  // The backend answers just "true", so read the list again to get the saved course
+  return (await getCourses()).find((c) => c.code === values.code) ?? null;
 }
 
 export async function updateCourse(id, values) {
-  const saved = await api(`/courses/${id}`, { method: "PUT", body: { id, ...fromCourse(values) } });
-  return saved ? toCourse(saved) : null;
+  await api(`${PATH}/${id}`, { method: "PUT", body: { id, ...fromCourse(values) } });
+  return (await getCourses()).find((c) => c.id === id) ?? null;
 }
 
-export const deleteCourse = (id) => api(`/courses/${id}`, { method: "DELETE" });
+export const deleteCourse = (id) => api(`${PATH}/${id}`, { method: "DELETE" });
+
+// Switches active / inactive and returns the new state
+export const toggleCourse = (id) => api(`${PATH}/${id}/status`, { method: "PATCH" });

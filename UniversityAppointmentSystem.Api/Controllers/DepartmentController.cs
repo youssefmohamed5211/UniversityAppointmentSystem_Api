@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UniversityAppointmentSystem.Application.Common;
 using UniversityAppointmentSystem.Application.Contracts;
@@ -29,6 +30,8 @@ namespace UniversityAppointmentSystem.Api.Controllers
             return NotFound(result.Errors);
            
         }
+
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult> CreateDepartment(CreateDepartmentDto dto)
         {
@@ -38,6 +41,7 @@ namespace UniversityAppointmentSystem.Api.Controllers
             return Failed(result.Errors);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteDepartment(int id)
         {
@@ -45,7 +49,6 @@ namespace UniversityAppointmentSystem.Api.Controllers
             if (result.IsSuccess)
                 return Ok(result);
             return Failed(result.Errors);
-
         }
 
         // Picks the HTTP status that matches the kind of error
@@ -55,8 +58,5 @@ namespace UniversityAppointmentSystem.Api.Controllers
             ErrorType.Conflict => Conflict(errors),
             _ => BadRequest(errors)
         };
-
-
-
     }
 }

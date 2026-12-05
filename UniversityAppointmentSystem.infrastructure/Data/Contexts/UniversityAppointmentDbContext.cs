@@ -4,12 +4,14 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using UniversityAppointmentSystem.Domain.Entities;
+using UniversityAppointmentSystem.infrastructure.Identity;
 
 namespace UniversityAppointmentSystem.infrastructure.Data.Contexts
 {
-    public class UniversityAppointmentDbContext:DbContext
+    public class UniversityAppointmentDbContext:IdentityDbContext<ApplicationUser>
     {
         public UniversityAppointmentDbContext(DbContextOptions<UniversityAppointmentDbContext> options): base(options)
         {
@@ -20,7 +22,7 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Contexts
             base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
-        public DbSet<User> Users { get; set; }
+        public DbSet<User> UserProfiles { get; set; }
         public DbSet<Student> Students { get; set; }
         public DbSet<Staff> Staff { get; set; }
         public DbSet<Adminstrator> Administrators { get; set; }

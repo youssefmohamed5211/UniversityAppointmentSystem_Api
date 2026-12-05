@@ -1,9 +1,11 @@
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 using UniversityAppointmentSystem.Application.Extenstions;
 using UniversityAppointmentSystem.Domain.Contracts;
 using UniversityAppointmentSystem.infrastructure.Data.Contexts;
 using UniversityAppointmentSystem.infrastructure.Extentions;
+using UniversityAppointmentSystem.infrastructure.Services;
 
 namespace UniversityAppointmentSystem.Api
 {
@@ -18,7 +20,23 @@ namespace UniversityAppointmentSystem.Api
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            builder.Services.AddSwaggerGen(o =>
+            {
+                // Adds the "Authorize" button: paste the token returned by login
+                o.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                {
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT"
+                });
+                o.AddSecurityRequirement(new OpenApiSecurityRequirement
+                {
+                    [new OpenApiSecurityScheme
+                    {
+                        Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
+                    }] = Array.Empty<string>()
+                });
+            });
 
             // Allow the frontend (VS Code Live Server) to call the API
             builder.Services.AddCors(o => o.AddPolicy("Frontend", p =>
@@ -27,6 +45,7 @@ namespace UniversityAppointmentSystem.Api
                  .AllowAnyMethod()));
 
             builder.Services.AddApplicationServices();
+            builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
             builder.Services.AddInfrastructure(builder.Configuration);
 
             var app = builder.Build();
@@ -48,6 +67,7 @@ namespace UniversityAppointmentSystem.Api
 
             app.UseCors("Frontend");
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 

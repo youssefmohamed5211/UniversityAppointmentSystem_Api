@@ -1,0 +1,26 @@
+[
+  {
+    "Id": 1,
+    "DeptName": "Computer Science",
+    "Code": "CS",
+    "Description": "Programming, algorithms, software engineering and theory of computation."
+  },
+  {
+    "Id": 2,
+    "DeptName": "Information Systems",
+    "Code": "IS",
+    "Description": "Databases, systems analysis and enterprise information systems."
+  },
+  {
+    "Id": 3,
+    "DeptName": "Information Technology",
+    "Code": "IT",
+    "Description": "Computer networks, infrastructure and cyber security."
+  },
+  {
+    "Id": 4,
+    "DeptName": "Artificial Intelligence",
+    "Code": "AI",
+    "Description": "Machine learning, deep learning and intelligent systems."
+  }
+]

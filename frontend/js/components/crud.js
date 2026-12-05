@@ -13,6 +13,7 @@
 //     searchText: (item) => "text to search in",
 //     tabs: [{ key: "all", label: "All", filter: () => true }],  // optional
 //     defaults: () => ({ isActive: true }),                      // optional
+//     action: { label: (item) => "text", run: async (item) => "message" },  // optional row button
 //   });
 
 import { openModal } from "./modal.js";
@@ -42,6 +43,7 @@ export async function createCrudPage(opts) {
     toFormValues = (item) => item,
     defaults = () => ({}), // starting values when adding
     onChange = () => {},
+    action = null, // extra button on every row
   } = opts;
 
   let items = [];
@@ -66,7 +68,7 @@ export async function createCrudPage(opts) {
         <thead>
           <tr>
             ${columns.map((c) => `<th>${escapeHtml(c.label)}</th>`).join("")}
-            ${update || remove ? `<th class="table__actions-col"><span class="sr-only">Actions</span></th>` : ""}
+            ${update || remove || action ? `<th class="table__actions-col"><span class="sr-only">Actions</span></th>` : ""}
           </tr>
         </thead>
         <tbody data-body>
@@ -95,8 +97,9 @@ export async function createCrudPage(opts) {
         (item) => `
         <tr data-id="${item.id}">
           ${columns.map((c) => `<td data-label="${escapeHtml(c.label)}">${c.render(item)}</td>`).join("")}
-          ${update || remove
+          ${update || remove || action
             ? `<td class="table__actions">
+                 ${action ? `<button class="btn btn--secondary btn--sm" data-action="${item.id}">${escapeHtml(action.label(item))}</button>` : ""}
                  ${update ? `<button class="icon-btn" data-edit="${item.id}" title="Edit" aria-label="Edit">${ICON_EDIT}</button>` : ""}
                  ${remove ? `<button class="icon-btn icon-btn--danger" data-delete="${item.id}" title="Delete" aria-label="Delete">${ICON_DELETE}</button>` : ""}
                </td>`
@@ -144,9 +147,23 @@ export async function createCrudPage(opts) {
   root.addEventListener("click", (e) => {
     const edit = e.target.closest("[data-edit]");
     const del = e.target.closest("[data-delete]");
+    const extra = e.target.closest("[data-action]");
+    if (extra) runAction(extra, items.find((x) => x.id === Number(extra.dataset.action)));
     if (edit) openEditor(items.find((x) => x.id === Number(edit.dataset.edit)));
     if (del) confirmDelete(items.find((x) => x.id === Number(del.dataset.delete)));
   });
+
+  async function runAction(button, item) {
+    button.disabled = true;
+    try {
+      showToast(await action.run(item));
+      render();
+      onChange(items);
+    } catch (err) {
+      showToast(err.message, "error");
+      button.disabled = false;
+    }
+  }
 
   function openEditor(item) {
     openFormModal({

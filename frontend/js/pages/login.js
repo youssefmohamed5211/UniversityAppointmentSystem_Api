@@ -1,7 +1,6 @@
 // Login page logic: validation, calling the backend, saving the login, redirecting.
 
-import { api } from "../api/client.js";
-import { AUTH_READY } from "../config.js";
+import { login } from "../api/auth.js";
 import { saveLogin, isLoggedIn, getRole, homePageFor } from "../auth.js";
 import { showToast } from "../components/toast.js";
 
@@ -25,21 +24,6 @@ document.querySelector("#toggle-password").addEventListener("click", (e) => {
   passwordField.type = showing ? "password" : "text";
   e.currentTarget.setAttribute("aria-label", showing ? "Show password" : "Hide password");
   e.currentTarget.textContent = showing ? "👁" : "🙈";
-});
-
-// ---------- Demo role buttons (only shown while there is no real login) ----------
-if (AUTH_READY) {
-  document.querySelectorAll("[data-demo], .divider").forEach((el) => el.remove());
-  document.querySelector(".roles")?.remove();
-}
-
-document.querySelectorAll("[data-demo]").forEach((chip) => {
-  chip.addEventListener("click", () => {
-    emailField.value = chip.dataset.demo;
-    passwordField.value = "password123";
-    clearErrors();
-    form.requestSubmit();
-  });
 });
 
 // ---------- Validation helpers ----------
@@ -87,17 +71,6 @@ function shakeCard() {
   card.classList.add("shake");
 }
 
-// ---------- Temporary sign-in until the backend has POST /auth/login ----------
-function temporaryLogin(email) {
-  const role = email.includes("admin")
-    ? "Administrator"
-    : email.includes("staff") || email.startsWith("dr")
-    ? "Staff"
-    : "Student";
-
-  return { token: "temp-token", role, name: email.split("@")[0] };
-}
-
 // ---------- Submit ----------
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -115,9 +88,7 @@ form.addEventListener("submit", async (e) => {
     const email = emailField.value.trim();
     const password = passwordField.value;
 
-    const data = AUTH_READY
-      ? await api("/auth/login", { method: "POST", body: { email, password } })
-      : temporaryLogin(email);
+    const data = await login(email, password);
 
     saveLogin(data);
     showToast(`Welcome back, ${data.name}!`);

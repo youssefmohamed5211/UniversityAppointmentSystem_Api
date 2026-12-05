@@ -11,7 +11,15 @@ export const getToken = () => localStorage.getItem("token");
 export const getRole  = () => localStorage.getItem("role");
 export const getName  = () => localStorage.getItem("name");
 
-export const isLoggedIn = () => !!getToken();
+// Signed in = we hold a token from the backend that hasn't expired yet
+export function isLoggedIn() {
+  try {
+    const payload = getToken().split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(atob(payload)).exp * 1000 > Date.now();
+  } catch {
+    return false; // no token, or not a real one
+  }
+}
 
 // After the user edits their name on the profile page
 export const updateName = (name) => localStorage.setItem("name", name);

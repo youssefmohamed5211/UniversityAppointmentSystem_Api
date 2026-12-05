@@ -19,7 +19,10 @@ returns different property names, that's fine: fix the mapper in the matching
 
 | Method | Endpoint | Body | Returns |
 |---|---|---|---|
-| POST | `/auth/login` | `{ email, password }` | `{ token, role, name }`, where `role` = `"Student"` / `"Staff"` / `"Administrator"` |
+| POST | `/Authentication/login` | `{ email, password }` | `{ userId, email, userName, role: ["Admin"], token }` |
+
+`js/api/auth.js` turns the role `Admin` into `Administrator` (`Staff` and `Student` stay the same).
+A refused login answers 400 with `[{ code, message, errorType }]`, where the readable reason is in `code`.
 
 ---
 
@@ -33,7 +36,7 @@ returns different property names, that's fine: fix the mapper in the matching
 | PUT | `/department/{id}` | `{ id, deptName, code, description }` (**not in the backend yet**) |
 | DELETE | `/department/{id}` | |
 
-Item: `{ id, deptName, code, description }`, plus optional `coursesCount`, `officesCount` (not sent yet)
+Item: `{ id, deptName, code, description }`. The Departments page gets each department's offices and courses from `/office` and `/course` by `departmentId`.
 
 How the real backend answers today (differs from the general rules above):
 - GET returns `{ isSuccess, errors, value, data }` with the list in `data`.
@@ -56,10 +59,11 @@ Item: `{ id, number, location, capacity, description, isActive, departmentId, de
 ### Courses · `js/api/courses.js`
 | Method | Endpoint | Body |
 |---|---|---|
-| GET | `/courses` | |
-| POST | `/courses` | `{ name, code, creditHours, level, maxCapacity, isActive, departmentId }` |
-| PUT | `/courses/{id}` | same + `id` |
-| DELETE | `/courses/{id}` | |
+| GET | `/course` | optional query: `departmentId`, `isActive`, `level`, `search` |
+| POST | `/course` | `{ name, code, creditHours, level, maxCapacity, departmentId }` (starts active) |
+| PATCH | `/course/{id}/status` | none; switches active / inactive and returns the new state |
+| PUT | `/course/{id}` | same as POST + `id` (**not in the backend yet**) |
+| DELETE | `/course/{id}` | |
 
 Item: `{ id, name, code, creditHours, level, maxCapacity, isActive, departmentId, departmentName }`
 
