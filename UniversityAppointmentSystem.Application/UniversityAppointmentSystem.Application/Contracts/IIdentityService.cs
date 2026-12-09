@@ -13,6 +13,7 @@ namespace UniversityAppointmentSystem.Application.Contracts
         Task<Result<bool>>CheckPasswordAsync(string email, string password);
         Task<Result<IReadOnlyList<string>>>GetUserRoles(string email);
         Task<Result<ApplicationUserDto>>GetUserByEmail(string email);
-
+        Task<Result<string>> CreateUserAsync(string email, string password, string role);  // بترجّع الـ Identity Id
+        Task<Result<bool>> DeleteUserAsync(string identityUserId);
     }
 }

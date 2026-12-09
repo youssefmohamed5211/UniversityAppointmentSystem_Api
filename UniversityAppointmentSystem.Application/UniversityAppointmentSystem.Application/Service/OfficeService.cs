@@ -26,7 +26,7 @@ namespace UniversityAppointmentSystem.Application.Service
 
         public async Task<Result<bool>> CreateOfficeAsync(CreateOfficeDto model)
         {
-            var department = await _unitOfWork.GetRepository<Department, int>().GetById(model.DepartmentId);
+            var department = await _unitOfWork.GetRepository<Department, int>().GetByIdAsync(model.DepartmentId);
             if (department is null)
                 return Result<bool>.Fail(Error.NotFound("Department.NotFound", $"Department {model.DepartmentId} not found"));
             var isDuplicate = await  _unitOfWork.GetRepository<Office, int>().AnyAsync(x => x.Number == model.Number);
@@ -53,7 +53,7 @@ namespace UniversityAppointmentSystem.Application.Service
 
         public async Task<Result<bool>> DeleteOfficeAsync(int id)
         {
-            var office = await _unitOfWork.GetRepository<Office, int>().GetById(id);
+            var office = await _unitOfWork.GetRepository<Office, int>().GetByIdAsync(id);
             if (office is null)
                 return Result<bool>.Fail(Error.NotFound("Office.NotFound", $"Office with id {id} not found"));
 
@@ -75,11 +75,11 @@ namespace UniversityAppointmentSystem.Application.Service
         public async Task<Result<bool>> UpdateOfficeAsync(int id, UpdateOfficeDto model)
         {
    
-            var office = await _unitOfWork.GetRepository<Office, int>().GetById(id);
+            var office = await _unitOfWork.GetRepository<Office, int>().GetByIdAsync(id);
             if (office is null)
                 return Result<bool>.Fail(Error.NotFound("Office.NotFound", $"Office with id {id} not found"));
 
-            var department = await _unitOfWork.GetRepository<Department, int>().GetById(model.DepartmentId);
+            var department = await _unitOfWork.GetRepository<Department, int>().GetByIdAsync(model.DepartmentId);
             if (department is null)
                 return Result<bool>.Fail(Error.NotFound("Department.NotFound", $"Department {model.DepartmentId} not found"));
 
@@ -97,7 +97,7 @@ namespace UniversityAppointmentSystem.Application.Service
 
         public async Task<Result<bool>> UpdateOfficeStatusAsync(int id )
         {
-            var office =await _unitOfWork.GetRepository<Office, int>().GetById(id);
+            var office =await _unitOfWork.GetRepository<Office, int>().GetByIdAsync(id);
             if (office is null)
                 return Result<bool>.Fail(Error.NotFound("Office.NotFound", $"Office with id {id} not found"));
             office.IsActive = !office.IsActive;   // اقلب الحالة

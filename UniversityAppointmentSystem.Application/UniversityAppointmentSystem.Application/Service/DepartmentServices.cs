@@ -42,7 +42,7 @@ namespace UniversityAppointmentSystem.Application.Service
 
         public async Task<Result> DeleteDepartmentAsync(int Departmentid)
         {
-            var department = await _unitOfWork.GetRepository<Department, int>().GetById(Departmentid);
+            var department = await _unitOfWork.GetRepository<Department, int>().GetByIdAsync(Departmentid);
             if(department == null)
             {
                 return Result.fail(Error.NotFound("NotFound.Failure","Department is not found"));

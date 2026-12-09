@@ -64,7 +64,7 @@ namespace UniversityAppointmentSystem.Application.Service
 
         public async Task<Result<bool>> DeleteCourseAsync(int id)
         {
-            var course =await _UnitOfWork.GetRepository<Courses, int>().GetById(id);
+            var course =await _UnitOfWork.GetRepository<Courses, int>().GetByIdAsync(id);
             if (course is null)
                 return Result<bool>.Fail(Error.NotFound("Course.NotFound", $"Course with id {id} not found"));
             var hasMeetings = await _UnitOfWork.GetRepository<Meeting, int>().AnyAsync(m => m.CourseId == id);
@@ -80,7 +80,7 @@ namespace UniversityAppointmentSystem.Application.Service
 
         public async Task<Result<bool>> ToggleCourseStatusAsync(int id)
         {
-            var course = await _UnitOfWork.GetRepository<Courses, int>().GetById(id);
+            var course = await _UnitOfWork.GetRepository<Courses, int>().GetByIdAsync(id);
             if (course is null)
                 return Result<bool>.Fail(Error.NotFound("Course.NotFound", $"Course with id {id} not found"));
 

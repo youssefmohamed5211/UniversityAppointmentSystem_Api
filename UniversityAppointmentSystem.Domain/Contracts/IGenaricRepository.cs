@@ -14,7 +14,7 @@ namespace UniversityAppointmentSystem.Domain.Contracts
         void udpate(TEntity entity);
         void delete(TEntity entity);
         Task<IReadOnlyList<TEntity>> GetAllAsync();
-        Task<TEntity?> GetById(TKey id);
+        Task<TEntity?> GetByIdAsync(TKey id);
         Task<bool> AnyAsync(Expression<Func<TEntity,bool>>predicate);
 
         Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecification<TEntity,TKey> spec);

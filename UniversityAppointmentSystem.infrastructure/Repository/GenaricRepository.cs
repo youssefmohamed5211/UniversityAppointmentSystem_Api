@@ -40,7 +40,7 @@ namespace UniversityAppointmentSystem.infrastructure.Repository
             return await _dbContext.Set<TEntity>().ToListAsync();
         }
 
-        public async Task<TEntity?> GetById(Tkey id)
+        public async Task<TEntity?> GetByIdAsync(Tkey id)
         {
             return await _dbContext.Set<TEntity>().FindAsync(id);
         }
@@ -60,13 +60,10 @@ namespace UniversityAppointmentSystem.infrastructure.Repository
             return await ApplySpecification(spec).FirstOrDefaultAsync();
         }
 
-
-
-
-
         private IQueryable<TEntity> ApplySpecification(ISpecification<TEntity, Tkey> spec)
         {
             return SpecificationEvaluator.CreateQuery<TEntity, Tkey>(_dbContext.Set<TEntity>(), spec);
         }
+
     }
 }
