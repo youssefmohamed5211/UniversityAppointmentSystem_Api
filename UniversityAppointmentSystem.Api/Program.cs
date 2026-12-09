@@ -1,6 +1,9 @@
 
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using UniversityAppointmentSystem.Api.Services;
+using UniversityAppointmentSystem.Application.Contracts;
 using UniversityAppointmentSystem.Application.Extenstions;
 using UniversityAppointmentSystem.Domain.Contracts;
 using UniversityAppointmentSystem.infrastructure.Data.Contexts;
@@ -47,7 +50,12 @@ namespace UniversityAppointmentSystem.Api
             builder.Services.AddApplicationServices();
             builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
             builder.Services.AddInfrastructure(builder.Configuration);
-
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+            builder.Services.AddControllers().AddJsonOptions(opt =>
+            {
+                opt.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+            });
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())

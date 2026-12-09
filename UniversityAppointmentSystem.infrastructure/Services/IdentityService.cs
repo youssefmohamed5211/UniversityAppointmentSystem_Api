@@ -45,6 +45,38 @@ namespace UniversityAppointmentSystem.infrastructure.Services
             return Result<bool>.Ok(true);
         }
 
+        public async Task<Result<string>> CreateUserAsync(string email, string password, string role)
+        {
+            var user = new ApplicationUser
+            {
+                Email = email,
+                UserName=email.Trim(),
+                EmailConfirmed = true
+            };
+            var result = await _userManager.CreateAsync(user, password);
+            if (!result.Succeeded)
+                return Result<string>.Fail(Error.Failure("Failed to create user"));
+
+            var roleResult = await _userManager.AddToRoleAsync(user, role);
+            if (!roleResult.Succeeded)
+            {
+                await _userManager.DeleteAsync(user);
+                return Result<string>.Fail(Error.Failure("Failed to assign role to user"));
+            }
+
+            return Result<string>.Ok(user.Id);
+        }
+
+        public async Task<Result<bool>> DeleteUserAsync(string identityUserId)
+        {
+            var user = await _userManager.FindByIdAsync(identityUserId);
+            if (user is null)
+                return Result<bool>.Ok(false);
+
+            var result = await _userManager.DeleteAsync(user);
+            return Result<bool>.Ok(result.Succeeded);
+        }
+
         public async Task<Result<ApplicationUserDto>> GetUserByEmail(string email)
         {
             var user = await _userManager.FindByEmailAsync(email.Trim());

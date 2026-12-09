@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using UniversityAppointmentSystem.Api.Services;
 using UniversityAppointmentSystem.Application.Contracts;
 using UniversityAppointmentSystem.Application.DTOs.IdentityDTOs;
 
@@ -36,5 +37,18 @@ namespace UniversityAppointmentSystem.Api.Controllers
             var result = await authenticationService.GetCurrentUserAsync(email);
             return result.IsSuccess ? Ok(result.data) : NotFound(result.Errors);
         }
+
+        [Authorize]
+        [HttpGet("whoami")]
+        public  IActionResult whoami(ICurrentUserService currentUserService)
+        {
+            return Ok(new
+            {
+                UserId= currentUserService.UserId,
+                Email=currentUserService.Email,
+                Role = currentUserService.Role
+            });
+        }
+
     }
 }
