@@ -1,5 +1,7 @@
 {
-  // The website lives in the frontend folder, so the Live Server must serve that folder
+  // The website lives in the frontend folder, so the Live Server must serve that folder on port 5500
   "go-live.root": "./frontend",
-  "liveServe.root": "frontend"
+  "liveServe.root": "frontend",
+  "liveServer.settings.root": "/frontend",
+  "liveServer.settings.port": 5500
 }
