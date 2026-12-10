@@ -25,6 +25,8 @@ const state = {
 };
 
 const ROLE_LABELS = {
+  Doctor: "Doctor",
+  TA: "Teaching Assistant",
   Professor: "Professor",
   TeachingAssistant: "Teaching Assistant",
   Advisor: "Academic Advisor",
@@ -157,7 +159,8 @@ function renderSlots() {
         <div class="slots">
           ${group
             .map((s) => {
-              const left = s.maxCapacity - s.booked;
+              // The backend doesn't say how many are booked yet, so without it every place counts as free
+              const left = s.maxCapacity - (s.booked ?? 0);
               return `
                 <button type="button" class="slot" data-id="${s.id}" ${left <= 0 ? "disabled" : ""}>
                   ${formatTime(s.startTime)} – ${formatTime(s.endTime)}

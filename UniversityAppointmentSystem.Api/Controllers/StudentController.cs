@@ -48,6 +48,15 @@ namespace UniversityAppointmentSystem.Api.Controllers
         }
 
 
+        // GET api/student/9
+        [Authorize(Roles = "Admin")]
+        [HttpGet("{id:int}")]
+        public async Task<ActionResult<StudentDto>> GetStudentById(int id)
+        {
+            var result = await _studentService.GetStudentByIdAsync(id);
+            return result.IsSuccess ? Ok(result.data) : NotFound(result.Errors);
+        }
+
         [Authorize(Roles = "Student")]
         [HttpGet("me")]
         public async Task<ActionResult<StudentDto>> GetMyProfile()

@@ -3,12 +3,14 @@ import { api } from "./client.js";
 // backend → page
 export const toStaffMember = (s) => ({
   id: s.id,
-  name: s.name ?? `${s.firstName ?? ""} ${s.lastName ?? ""}`.trim(),
-  role: s.role ?? s.staffRole ?? "", // "Professor" | "TeachingAssistant" | "Advisor" | "Employee"
-  departmentName: s.departmentName ?? s.office?.department?.deptName ?? "",
-  officeNumber: s.officeNumber ?? s.office?.number ?? "",
+  name: s.fullName ?? "",
+  role: s.position ?? "", // "Doctor" | "TA"
+  departmentName: s.departmentName ?? "",
+  officeNumber: s.officeNumber ?? "",
   bio: s.bio ?? "",
+  isActive: s.isActive ?? true,
 });
 
-// All staff members a student can book with
-export const getStaffList = async () => (await api("/staff")).map(toStaffMember);
+// Staff members (backend route: api/Staff/all). Students only see active ones.
+export const getStaffList = async ({ activeOnly = true } = {}) =>
+  (await api(`/staff/all${activeOnly ? "?isActive=true" : ""}`)).map(toStaffMember);

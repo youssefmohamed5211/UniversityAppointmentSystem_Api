@@ -13,7 +13,8 @@ namespace UniversityAppointmentSystem.Application.Profiles
     {
         public StudentProfile()
         {
-            CreateMap<Student, StudentListDto>();
+            CreateMap<Student, StudentListDto>()
+                .ForMember(d => d.FullName, o => o.MapFrom(s => $"{s.FirstName} {s.LastName}".Trim()));
             CreateMap<CreateStudentDto, Student>();
             CreateMap<Student, StudentDto>();
             CreateMap<UpdateStudentDto, Student>();

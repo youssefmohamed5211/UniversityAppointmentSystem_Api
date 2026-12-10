@@ -1,32 +1,30 @@
 import { api } from "./client.js";
 
-// backend → page (the logged-in user, whatever their role)
-export const toProfile = (p) => ({
-  id: p.id,
-  firstName: p.firstName ?? "",
-  lastName: p.lastName ?? "",
-  email: p.email,
-  photo: p.photo ?? null,
-  createdAt: p.createdAt,
-  // Student
-  academicLevel: p.academicLevel ?? "",
-  nationality: p.nationality ?? "",
-  gpa: p.gpa ?? null,
-  dateOfBirth: p.dateOfBirth ?? null,
-  // Staff
-  phone: p.phone ?? "",
-  bio: p.bio ?? "",
-  officeNumber: p.officeNumber ?? null,
-  departmentName: p.departmentName ?? null,
-});
-
-export const getProfile = async () => toProfile(await api("/profile"));
-
-// { firstName, lastName, phone?, bio? }
-export async function updateProfile(values) {
-  const saved = await api("/profile", { method: "PUT", body: values });
-  return saved ? toProfile(saved) : null;
+// The signed-in user. Staff and students have their own "me" routes;
+// the email comes from api/Authentication/Me, which works for every role.
+export async function getProfile(role) {
+  const route = { Staff: "/staff/me", Student: "/student/me" }[role];
+  const [account, p = {}] = await Promise.all([api("/authentication/me"), route ? api(route) : undefined]);
+  return {
+    firstName: p.firstName ?? "",
+    lastName: p.lastName ?? "",
+    email: account.email,
+    photo: p.photo ?? null,
+    createdAt: p.createdAt ?? null,
+    // Student
+    academicLevel: p.academicLevel ?? "",
+    nationality: p.nationality ?? "",
+    gpa: p.gpa ?? null,
+    dateOfBirth: p.dateOfBirth ?? null,
+    // Staff
+    position: p.position ?? "",
+    phone: p.phone ?? "",
+    bio: p.bio ?? "",
+    hiredDate: p.hiredDate ?? null,
+    officeNumber: p.officeNumber ?? null,
+    departmentName: p.departmentName ?? null,
+  };
 }
 
-// { currentPassword, newPassword }
-export const changePassword = (data) => api("/profile/password", { method: "PUT", body: data });
+// Staff only: { phone, bio }. The backend has no route to change names or passwords yet.
+export const updateMyStaffProfile = (values) => api("/staff/me", { method: "PUT", body: values });

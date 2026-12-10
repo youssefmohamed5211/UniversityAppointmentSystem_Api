@@ -50,7 +50,8 @@ async function toError(res, method, path) {
   } catch {}
 
   let message;
-  if (list) message = list.map((e) => e.message).join(" ");
+  // Error.Failure("text") puts the text in code and "Failure Occurred" in message
+  if (list) message = list.map((e) => (e.message === "Failure Occurred" && e.code ? e.code : e.message)).join(" ");
   else if (res.status === 404 || res.status === 405) message = `Not available yet: the backend has no ${method} ${path}.`;
   else if (res.status >= 500) message = "The server hit an error. Check the backend console.";
   else message = readError(text) || `Request failed (${res.status})`;
