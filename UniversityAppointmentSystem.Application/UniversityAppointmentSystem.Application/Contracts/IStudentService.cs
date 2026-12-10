@@ -10,7 +10,7 @@ namespace UniversityAppointmentSystem.Application.Contracts
 {
     public interface IStudentService
     {
-         Task<Result<StudentListDto>> GetStudentByIdAsync(int studentId);
+         Task<Result<StudentDto>> GetStudentByIdAsync(int studentId);
          Task<Result<IReadOnlyList<StudentListDto>>> GetAllAsync(StudentQueryParam param);
          Task<Result<bool>> CreateStudentAsync(CreateStudentDto studentDto);
         Task<Result<bool>> UpdateStudentAsync(int studentId, UpdateStudentDto dto);

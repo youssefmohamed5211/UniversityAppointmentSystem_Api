@@ -1,49 +1,53 @@
 import { api } from "./client.js";
 
+const PATH = "/timeslots"; // backend route: api/TimeSlots
+
 // backend → page
 export const toTimeSlot = (s) => ({
   id: s.id,
   staffId: s.staffId,
+  staffName: s.staffName ?? "",
   day: s.day, // "Sunday" ... "Saturday"
   startTime: s.startTime, // "10:00:00"
   endTime: s.endTime,
   officeId: s.officeId,
-  officeNumber: s.officeNumber ?? s.office?.number ?? "",
+  officeNumber: s.officeNumber ?? "",
   maxCapacity: s.maxCapacity ?? 1,
-  booked: s.booked ?? 0,
   isActive: s.isActive ?? true,
 });
 
-// page → backend ("10:00" from the time input → "10:00:00")
+// page → backend ("10:00" from the time input → "10:00:00").
+// The office isn't sent: the backend uses the staff member's own office.
 const withSeconds = (t) => (t && t.length === 5 ? `${t}:00` : t);
 const fromTimeSlot = (v) => ({
   day: v.day,
   startTime: withSeconds(v.startTime),
   endTime: withSeconds(v.endTime),
   maxCapacity: v.maxCapacity,
-  officeId: v.officeId,
-  isActive: v.isActive,
 });
 
 // ---------- Student: slots of one staff member ----------
-export async function getStaffTimeSlots(staffId) {
-  const slots = (await api(`/timeslots?staffId=${staffId}`)).map(toTimeSlot);
-  // The fake data holds every staff member's slots, so filter here.
-  // With the real backend this changes nothing.
-  return slots.filter((s) => s.staffId === Number(staffId));
-}
+export const getStaffTimeSlots = async (staffId) =>
+  (await api(`${PATH}?staffId=${staffId}`)).map(toTimeSlot);
+
+// ---------- Admin: every staff member's slots ----------
+export const getAllTimeSlots = async () => (await api(PATH)).map(toTimeSlot);
 
 // ---------- Staff: my own slots ----------
-export const getMyTimeSlots = async () => (await api("/timeslots/my")).map(toTimeSlot);
+export const getMyTimeSlots = async () => (await api(`${PATH}/my`)).map(toTimeSlot);
 
+// The backend answers add / edit with just "true", so read my slots again to get the saved one
 export async function createTimeSlot(values) {
-  const saved = await api("/timeslots", { method: "POST", body: fromTimeSlot(values) });
-  return saved ? toTimeSlot(saved) : null;
+  await api(PATH, { method: "POST", body: fromTimeSlot(values) });
+  const start = withSeconds(values.startTime);
+  return (await getMyTimeSlots()).find((s) => s.day === values.day && s.startTime === start && s.isActive) ?? null;
 }
 
-export async function updateTimeSlot(id, values) {
-  const saved = await api(`/timeslots/${id}`, { method: "PUT", body: { id, ...fromTimeSlot(values) } });
-  return saved ? toTimeSlot(saved) : null;
+// Staff and admins. refresh: false skips reading "my" slots again (an admin has none).
+export async function updateTimeSlot(id, values, { refresh = true } = {}) {
+  await api(`${PATH}/${id}`, { method: "PUT", body: { ...fromTimeSlot(values), isActive: values.isActive } });
+  return refresh ? (await getMyTimeSlots()).find((s) => s.id === id) ?? null : null;
 }
 
-export const deleteTimeSlot = (id) => api(`/timeslots/${id}`, { method: "DELETE" });
+// The backend doesn't remove the slot: it turns it off (isActive = false)
+export const deleteTimeSlot = (id) => api(`${PATH}/${id}`, { method: "DELETE" });

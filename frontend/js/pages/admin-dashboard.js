@@ -67,16 +67,16 @@ if (users) {
     requestAnimationFrame(() => $("roles").querySelectorAll(".bar__fill").forEach((b) => (b.style.width = b.dataset.width + "%")))
   );
 
-  const recent = [...users].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5);
+  const recent = [...users].sort((a, b) => b.id - a.id).slice(0, 5); // newest have the highest id
   $("recent-users").innerHTML = recent
     .map((u) => {
-      const name = `${u.firstName} ${u.lastName}`.trim() || u.email;
+      const name = u.name;
       return `
         <div class="list-item list-item--compact" data-reveal>
           <span class="avatar ${avatarColor(name)}">${escapeHtml(initials(name))}</span>
           <div class="list-item__main">
             <div class="list-item__title">${escapeHtml(name)}</div>
-            <div class="list-item__meta"><span>${escapeHtml(u.role)}</span><span>Joined ${shortDate(u.createdAt)}</span></div>
+            <div class="list-item__meta"><span>${escapeHtml(u.role)}</span><span>${escapeHtml(u.role === "Staff" ? u.departmentName : u.academicLevel)}</span></div>
           </div>
         </div>`;
     })

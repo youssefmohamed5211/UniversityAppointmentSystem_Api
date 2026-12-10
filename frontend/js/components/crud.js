@@ -40,7 +40,7 @@ export async function createCrudPage(opts) {
     tabs = null,
     emptyIcon = "📂",
     deleteText = (item) => `This ${singular} will be permanently deleted.`,
-    toFormValues = (item) => item,
+    toFormValues = (item) => item, // may be async (e.g. load full details from the API)
     defaults = () => ({}), // starting values when adding
     onChange = () => {},
     action = null, // extra button on every row
@@ -149,7 +149,7 @@ export async function createCrudPage(opts) {
     const del = e.target.closest("[data-delete]");
     const extra = e.target.closest("[data-action]");
     if (extra) runAction(extra, items.find((x) => x.id === Number(extra.dataset.action)));
-    if (edit) openEditor(items.find((x) => x.id === Number(edit.dataset.edit)));
+    if (edit) openEditor(items.find((x) => x.id === Number(edit.dataset.edit))).catch((err) => showToast(err.message, "error"));
     if (del) confirmDelete(items.find((x) => x.id === Number(del.dataset.delete)));
   });
 
@@ -165,12 +165,13 @@ export async function createCrudPage(opts) {
     }
   }
 
-  function openEditor(item) {
-    openFormModal({
+  async function openEditor(item) {
+    const values = item ? await toFormValues(item) : defaults();
+    await openFormModal({
       title: item ? `Edit ${singular}` : `Add ${singular}`,
       submitText: item ? "Save changes" : `Add ${singular}`,
       fields: fields(item),
-      values: item ? toFormValues(item) : defaults(),
+      values,
       onSubmit: async (values) => {
         try {
           if (item) {

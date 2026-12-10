@@ -26,6 +26,7 @@ const LINKS = {
     { text: "Departments", href: "/pages/admin/departments.html" },
     { text: "Courses", href: "/pages/admin/courses.html" },
     { text: "Offices", href: "/pages/admin/offices.html" },
+    { text: "Time Slots", href: "/pages/admin/time-slots.html" },
     { text: "Announcements", href: "/pages/admin/announcements.html" },
   ],
 };

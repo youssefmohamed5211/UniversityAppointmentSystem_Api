@@ -4,7 +4,6 @@ import { openModal } from "../components/modal.js";
 import { openFormModal } from "../components/form-modal.js";
 import { showToast } from "../components/toast.js";
 import { getMyTimeSlots, createTimeSlot, updateTimeSlot, deleteTimeSlot } from "../api/timeslots.js";
-import { getOffices } from "../api/offices.js";
 import { escapeHtml, formatTime, toInputTime, errorState } from "../utils.js";
 
 requireRole("Staff");
@@ -15,30 +14,17 @@ const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 const today = DAYS[new Date().getDay()];
 
 let slots = [];
-let offices = [];
 
 $("week").innerHTML = DAYS.map(() => `<div class="week__day"><div class="skeleton" style="height: 60px"></div></div>`).join("");
 
-const [slotRes, officeRes] = await Promise.allSettled([getMyTimeSlots(), getOffices()]);
-offices = officeRes.status === "fulfilled" ? officeRes.value : [];
-
-if (slotRes.status === "fulfilled") {
-  slots = slotRes.value;
+try {
+  slots = await getMyTimeSlots();
   render();
-} else {
-  $("week").outerHTML = `<div id="week">${errorState(slotRes.reason.message)}</div>`;
+} catch (err) {
+  $("week").outerHTML = `<div id="week">${errorState(err.message)}</div>`;
 }
 
-function officeNumber(s) {
-  return s.officeNumber || offices.find((o) => o.id === s.officeId)?.number || "-";
-}
-
-// The office used most often becomes the default for new slots
-function usualOfficeId() {
-  const counts = {};
-  slots.forEach((s) => (counts[s.officeId] = (counts[s.officeId] ?? 0) + 1));
-  return Number(Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0]) || null;
-}
+// Slots always use the staff member's own office (the backend sets it)
 
 // ---------- Week board ----------
 function render() {
@@ -49,12 +35,11 @@ function render() {
         <div class="week__name">${day.slice(0, 3)}<span class="week__count">${list.length || ""}</span></div>
         ${list
           .map((s) => {
-            const full = s.booked >= s.maxCapacity;
-            const cls = !s.isActive ? "slot-card--inactive" : full ? "slot-card--full" : "";
+            const cls = s.isActive ? "" : "slot-card--inactive";
             return `
               <button class="slot-card ${cls}" data-slot="${s.id}">
                 <div class="slot-card__time">${formatTime(s.startTime)} – ${formatTime(s.endTime)}</div>
-                <div class="slot-card__meta">📍 ${escapeHtml(officeNumber(s))} · ${s.booked}/${s.maxCapacity} booked</div>
+                <div class="slot-card__meta">📍 ${escapeHtml(s.officeNumber || "-")} · up to ${s.maxCapacity}${s.isActive ? "" : " · off"}</div>
               </button>`;
           })
           .join("")}
@@ -76,15 +61,15 @@ $("week").addEventListener("click", (e) => {
 function openEditor(slot, day) {
   const values = slot
     ? { ...slot, startTime: toInputTime(slot.startTime), endTime: toInputTime(slot.endTime) }
-    : { day, startTime: "10:00", endTime: "10:30", maxCapacity: 3, officeId: usualOfficeId(), isActive: true };
+    : { day, startTime: "10:00", endTime: "10:30", maxCapacity: 3, isActive: true };
 
   openFormModal({
     title: slot ? "Edit time slot" : "Add time slot",
     submitText: slot ? "Save changes" : "Add slot",
     intro: slot
       ? `<div class="note" style="margin: 0 0 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
-           <span>${slot.booked} of ${slot.maxCapacity} places booked for the next session.</span>
-           <button type="button" class="btn btn--danger-ghost btn--sm" data-delete-slot="${slot.id}">Delete slot</button>
+           <span>Office ${escapeHtml(slot.officeNumber || "-")}. Turned-off slots stay on your board so you can turn them back on.</span>
+           ${slot.isActive ? `<button type="button" class="btn btn--danger-ghost btn--sm" data-delete-slot="${slot.id}">Turn off</button>` : ""}
          </div>`
       : "",
     values,
@@ -96,36 +81,25 @@ function openEditor(slot, day) {
         validate: (v, all) => {
           if (all.startTime && v <= all.startTime) return "Must be after the start time";
           const clash = slots.find(
-            (s) => s.id !== slot?.id && s.day === all.day &&
+            (s) => s.id !== slot?.id && s.isActive && s.day === all.day &&
               all.startTime < toInputTime(s.endTime) && v > toInputTime(s.startTime)
           );
           return clash ? `Overlaps with ${formatTime(clash.startTime)} – ${formatTime(clash.endTime)}` : "";
         },
       },
-      { name: "maxCapacity", label: "Students per slot", type: "number", required: true, half: true, min: 1, max: 50 },
-      {
-        name: "officeId", label: "Office", type: "select", numeric: true, required: true, half: true,
-        options: offices.filter((o) => o.isActive).map((o) => ({ value: o.id, label: o.number })),
-      },
-      { name: "isActive", label: "Students can book this slot", type: "checkbox" },
+      { name: "maxCapacity", label: "Students per slot", type: "number", required: true, half: true, min: 1, max: 100 },
+      // A new slot always starts on; the backend can only turn a slot back on when editing
+      ...(slot ? [{ name: "isActive", label: "Students can book this slot", type: "checkbox" }] : []),
     ],
     onSubmit: async (v) => {
       try {
         if (slot) {
           const saved = await updateTimeSlot(slot.id, v);
-          Object.assign(slot, v, saved ?? {}, { id: slot.id, startTime: `${v.startTime}:00`, endTime: `${v.endTime}:00` });
-          slot.officeNumber = offices.find((o) => o.id === slot.officeId)?.number ?? slot.officeNumber;
+          Object.assign(slot, saved ?? { ...v, startTime: `${v.startTime}:00`, endTime: `${v.endTime}:00` });
           showToast("Time slot updated");
         } else {
           const saved = await createTimeSlot(v);
-          slots.push({
-            booked: 0,
-            ...v,
-            ...(saved ?? {}),
-            startTime: `${v.startTime}:00`,
-            endTime: `${v.endTime}:00`,
-            officeNumber: offices.find((o) => o.id === v.officeId)?.number,
-          });
+          slots = saved ? [...slots, saved] : await getMyTimeSlots();
           showToast(`Added ${v.day} ${formatTime(v.startTime)}`);
         }
         render();
@@ -147,17 +121,17 @@ document.addEventListener("click", (e) => {
   btn.closest(".modal-backdrop").querySelector("[data-close]").click();
 
   openModal({
-    title: "Delete this time slot?",
-    body: `<p>${escapeHtml(slot.day)} ${formatTime(slot.startTime)} – ${formatTime(slot.endTime)} will be removed.
-           ${slot.booked ? `<strong>${slot.booked} student(s)</strong> already booked it. Consider turning it off instead.` : ""}</p>`,
-    confirmText: "Delete",
+    title: "Turn off this time slot?",
+    body: `<p>Students won't be able to book ${escapeHtml(slot.day)} ${formatTime(slot.startTime)} – ${formatTime(slot.endTime)}.
+           You can turn it back on by editing it.</p>`,
+    confirmText: "Turn off",
     danger: true,
     onConfirm: async () => {
       try {
         await deleteTimeSlot(slot.id);
-        slots = slots.filter((s) => s.id !== slot.id);
+        slot.isActive = false;
         render();
-        showToast("Time slot deleted");
+        showToast("Time slot turned off");
       } catch (err) {
         showToast(err.message, "error");
         return false;

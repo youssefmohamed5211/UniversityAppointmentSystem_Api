@@ -38,15 +38,15 @@ namespace UniversityAppointmentSystem.Application.Service
             return Result<IReadOnlyList<StudentListDto>>.Ok(mappedresult);
         }
 
-        public async Task<Result<StudentListDto>> GetStudentByIdAsync(int studentId)
+        public async Task<Result<StudentDto>> GetStudentByIdAsync(int studentId)
         {
             var result = await _unitOfWork.GetRepository<Student, int>().GetByIdAsync(studentId);
             if (result == null)
             {
-               return Result<StudentListDto>.Fail(Error.NotFound("Student.NotFound", $"Student with id {studentId} not found"));
+               return Result<StudentDto>.Fail(Error.NotFound("Student.NotFound", $"Student with id {studentId} not found"));
             }
-            var mappedResult = _mapper.Map<StudentListDto>(result);
-            return Result<StudentListDto>.Ok(mappedResult);
+            var mappedResult = _mapper.Map<StudentDto>(result);
+            return Result<StudentDto>.Ok(mappedResult);
         }
         public async Task<Result<bool>> CreateStudentAsync(CreateStudentDto studentDto)
         {
@@ -80,6 +80,14 @@ namespace UniversityAppointmentSystem.Application.Service
                 return Result<bool>.Fail(Error.NotFound("Student.NotFound", $"Student with id {studentId} not found"));
             }
 
+            var hasRecords =
+                await _unitOfWork.GetRepository<StaffStudentAppointment, int>().AnyAsync(a => a.StudentId == studentId) ||
+                await _unitOfWork.GetRepository<StudentSubmission, int>().AnyAsync(s => s.StudentId == studentId) ||
+                await _unitOfWork.GetRepository<FeedBack, int>().AnyAsync(f => f.StudentId == studentId) ||
+                await _unitOfWork.GetRepository<MeetingAttendee, int>().AnyAsync(m => m.StudentId == studentId);
+            if (hasRecords)
+                return Result<bool>.Fail(Error.Conflict("Student.InUse",
+                    "This student has appointments, submissions, feedback or meetings, so they can't be deleted"));
             var identityUserId = student.IdentityUserId;   
 
             _unitOfWork.GetRepository<Student, int>().delete(student);
