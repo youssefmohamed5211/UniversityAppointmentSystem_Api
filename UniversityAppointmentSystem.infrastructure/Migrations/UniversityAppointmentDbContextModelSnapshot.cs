@@ -415,27 +415,56 @@ namespace UniversityAppointmentSystem.infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<bool>("IsRead")
-                        .HasColumnType("bit");
-
                     b.Property<string>("Message")
                         .IsRequired()
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int?>("SenderId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<int>("UserId")
+                    b.HasKey("Id");
+
+                    b.HasIndex("SenderId");
+
+                    b.ToTable("Notifications", (string)null);
+                });
+
+            modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.NotificationRecipient", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsRead")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<int>("NotificationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ReadAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ReceiverId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId", "IsRead");
+                    b.HasIndex("NotificationId", "ReceiverId")
+                        .IsUnique();
 
-                    b.ToTable("Notifications", (string)null);
+                    b.HasIndex("ReceiverId", "IsRead");
+
+                    b.ToTable("NotificationRecipients", (string)null);
                 });
 
             modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.Office", b =>
@@ -977,13 +1006,31 @@ namespace UniversityAppointmentSystem.infrastructure.Migrations
 
             modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.Notification", b =>
                 {
-                    b.HasOne("UniversityAppointmentSystem.Domain.Entities.User", "User")
-                        .WithMany("Notifications")
-                        .HasForeignKey("UserId")
+                    b.HasOne("UniversityAppointmentSystem.Domain.Entities.User", "Sender")
+                        .WithMany("SentNotifications")
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.NotificationRecipient", b =>
+                {
+                    b.HasOne("UniversityAppointmentSystem.Domain.Entities.Notification", "Notification")
+                        .WithMany("Recipients")
+                        .HasForeignKey("NotificationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("User");
+                    b.HasOne("UniversityAppointmentSystem.Domain.Entities.User", "Receiver")
+                        .WithMany("ReceivedNotifications")
+                        .HasForeignKey("ReceiverId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Notification");
+
+                    b.Navigation("Receiver");
                 });
 
             modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.Office", b =>
@@ -1114,6 +1161,11 @@ namespace UniversityAppointmentSystem.infrastructure.Migrations
                     b.Navigation("Requirements");
                 });
 
+            modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.Notification", b =>
+                {
+                    b.Navigation("Recipients");
+                });
+
             modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.Office", b =>
                 {
                     b.Navigation("Announcements");
@@ -1139,7 +1191,9 @@ namespace UniversityAppointmentSystem.infrastructure.Migrations
                 {
                     b.Navigation("Announcements");
 
-                    b.Navigation("Notifications");
+                    b.Navigation("ReceivedNotifications");
+
+                    b.Navigation("SentNotifications");
                 });
 
             modelBuilder.Entity("UniversityAppointmentSystem.Domain.Entities.Staff", b =>

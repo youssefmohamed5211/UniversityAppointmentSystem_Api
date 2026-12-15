@@ -37,7 +37,6 @@ namespace UniversityAppointmentSystem.infrastructure.DataSeeder
             // 2. Identity: Roles + Admin/Staff/Students
             await _identitySeeder.SeedAsync(seedRoot);
 
-            // 3. الباقي (معتمد على اللي فوق)
             await SeedIfEmpty<Courses, int>(seedRoot, "courses.json");
             await SeedIfEmpty<TimeSlots, int>(seedRoot, "timeslots.json");
             await SeedIfEmpty<Meeting, int>(seedRoot, "meetings.json");
@@ -48,6 +47,7 @@ namespace UniversityAppointmentSystem.infrastructure.DataSeeder
             await SeedIfEmpty<FeedBack, int>(seedRoot, "feedbacks.json");
             await SeedIfEmpty<Announcement, int>(seedRoot, "announcements.json");
             await SeedIfEmpty<Notification, int>(seedRoot, "notifications.json");
+            await SeedIfEmpty<NotificationRecipient, int>(seedRoot, "notificationRecipients.json");
         }
 
         private async Task SeedIfEmpty<T, TKey>(string rootPath, string fileName) where T : BaseEntity<TKey>
