@@ -1,6 +1,7 @@
 import { getName, getRole, logout } from "../auth.js";
 import { escapeHtml, initials, avatarColor } from "../utils.js";
 import { getMyNotifications } from "../api/notifications.js";
+import { toggleTheme } from "../theme.js";
 
 // Links shown in the navbar for each role
 const LINKS = {
@@ -70,6 +71,16 @@ export function renderNavbar() {
     </ul>
 
     <div class="navbar__user">
+      <button id="theme-btn" class="navbar__icon theme-toggle" title="Switch light / dark mode" aria-label="Switch light / dark mode">
+        <svg class="theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+        <svg class="theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+        </svg>
+      </button>
+
       <a href="/pages/shared/notifications.html" class="navbar__icon" title="Notifications" aria-label="Notifications">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
@@ -98,6 +109,7 @@ export function renderNavbar() {
   document.body.prepend(nav);
 
   nav.querySelector("#logout-btn").addEventListener("click", logout);
+  nav.querySelector("#theme-btn").addEventListener("click", toggleTheme);
 
   // Mobile menu
   const toggle = nav.querySelector("#nav-toggle");

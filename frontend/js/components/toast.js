@@ -1,6 +1,4 @@
-// Small pop-up messages in the top-right corner.
-//   showToast("Saved!")
-//   showToast("Something went wrong", "error")
+
 
 export function showToast(message, type = "success", duration = 3000) {
   let container = document.querySelector(".toast-container");

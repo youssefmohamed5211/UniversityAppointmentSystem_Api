@@ -19,14 +19,16 @@ namespace UniversityAppointmentSystem.infrastructure.Data.Configurations
             builder.Property(n => n.Title).IsRequired().HasMaxLength(200);
             builder.Property(n => n.Message).IsRequired().HasMaxLength(1000);
 
-            // Fast lookup of "my unread notifications"
-            builder.HasIndex(n => new { n.UserId, n.IsRead });
+            builder.HasMany(n => n.Recipients)
+               .WithOne(r => r.Notification)
+               .HasForeignKey(r => r.NotificationId)
+               .OnDelete(DeleteBehavior.Cascade);
 
-            // Notification -> User: deleting a user deletes their notifications
-            builder.HasOne(n => n.User)
-                   .WithMany(u => u.Notifications)
-                   .HasForeignKey(n => n.UserId)
-                   .OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(n => n.Sender)
+                .WithMany(u => u.SentNotifications)
+                .HasForeignKey(n => n.SenderId)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
