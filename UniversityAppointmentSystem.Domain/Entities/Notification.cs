@@ -13,11 +13,11 @@ namespace UniversityAppointmentSystem.Domain.Entities
         public string Title { get; set; } = default!;
 
         public string Message { get; set; } = default!;
-
-        public bool IsRead { get; set; } = false;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        public User User { get; set; } = default!;
-        public int UserId { get; set; }//Fk
+        public User? Sender { get; set; } = default!;
+        public int? SenderId { get; set; }//Fk
+
+        public ICollection<NotificationRecipient> Recipients { get; set; } = new HashSet<NotificationRecipient>();
     }
 }

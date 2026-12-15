@@ -17,7 +17,8 @@ namespace UniversityAppointmentSystem.Domain.Entities
         public string? Photo { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+        public ICollection<Notification> SentNotifications { get; set; } = new List<Notification>();
         public ICollection<Announcement> Announcements { get; set; } = new List<Announcement>();
+        public ICollection<NotificationRecipient> ReceivedNotifications { get; set; } = new List<NotificationRecipient>();
     }
 }
