@@ -106,7 +106,7 @@ $("list").addEventListener("click", (e) => {
     intro: `<p style="margin-bottom: 14px"><strong>${escapeHtml(s.requirementTitle)}</strong>${s.filePath ? ` · <a href="${escapeHtml(s.filePath)}" target="_blank" rel="noopener">open file ↗</a>` : ""}</p>`,
     values: {
       grade: s.grade,
-      status: s.grade != null ? s.status : isLate(s) ? "Late" : "Approved",
+      status: s.status === "Rejected" ? "Rejected" : "Accepted",
       feedback: s.feedback,
     },
     fields: [
@@ -114,8 +114,7 @@ $("list").addEventListener("click", (e) => {
       {
         name: "status", label: "Decision", type: "select", required: true, half: true,
         options: [
-          { value: "Approved", label: "Approved" },
-          { value: "Late", label: "Accepted (late)" },
+          { value: "Accepted", label: "Accepted" },
           { value: "Rejected", label: "Rejected" },
         ],
       },

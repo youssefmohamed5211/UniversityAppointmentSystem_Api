@@ -194,7 +194,7 @@ function confirmCancel(m) {
     onConfirm: async () => {
       try {
         await cancelMeeting(m.id);
-        m.status = "Cancelled";
+        meetings = meetings.filter((x) => x.id !== m.id);
         render();
         showToast("Meeting cancelled");
       } catch (err) {
@@ -227,7 +227,7 @@ function openRequirements(m) {
           <input class="input" id="req-due" type="datetime-local" />
         </div>
         <div class="form-group form-group--full">
-          <label class="label" for="req-desc">Description</label>
+          <label class="label" for="req-desc">Description <span class="req">*</span></label>
           <textarea class="textarea" id="req-desc" style="min-height: 80px" placeholder="What exactly should students submit?"></textarea>
         </div>
         <div class="form-group form-group--full">
@@ -276,7 +276,8 @@ function openRequirements(m) {
 
     title.classList.toggle("is-invalid", !title.value.trim());
     due.classList.toggle("is-invalid", !due.value);
-    if (!title.value.trim() || !due.value) return showToast("Title and due date are required", "error");
+    desc.classList.toggle("is-invalid", !desc.value.trim());
+    if (!title.value.trim() || !due.value || !desc.value.trim()) return showToast("Title, due date and description are required", "error");
 
     const btn = element.querySelector("[data-req-add]");
     btn.classList.add("is-loading");

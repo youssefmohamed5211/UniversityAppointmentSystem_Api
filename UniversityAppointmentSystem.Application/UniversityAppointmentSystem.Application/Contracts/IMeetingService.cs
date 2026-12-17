@@ -22,6 +22,8 @@ namespace UniversityAppointmentSystem.Application.Contracts
         Task<Result<bool>> CreateMeetingAsync(CreateMeetingDto dto);
         //Task<Result<bool>> UpdateMeetingAsync(int meetingId, UpdateMeetingDto dto);
         Task<Result<bool>> DeleteMeetingAsync(int meetingId);
+        Task<Result<bool>> UpdateMeetingAsync(int meetingId, CreateMeetingDto dto);
+        Task<Result<IReadOnlyList<MeetingStudentDto>>> GetInvitableStudentsAsync();
 
         // الحضور
         Task<Result<bool>> AddAttendeesAsync(int meetingId, AddAttendeeDto dto);

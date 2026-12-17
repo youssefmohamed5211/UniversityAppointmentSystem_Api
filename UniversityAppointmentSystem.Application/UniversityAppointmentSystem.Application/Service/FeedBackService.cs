@@ -37,7 +37,6 @@ namespace UniversityAppointmentSystem.Application.Service
             if (!staffExists)
                 return Result<bool>.Fail(Error.NotFound("Staff.NotFound", "Staff member not found"));
 
-            // 2. الطالب قابل الدكتور ده فعلاً؟ (ميعاد اتوافق عليه وعدّى)
             var now = DateTime.Now;
             var approved = StaffStudentAppointmentstatus.Approved;
             var hadAppointment = await _unitOfWork.GetRepository<StaffStudentAppointment, int>().AnyAsync(a =>

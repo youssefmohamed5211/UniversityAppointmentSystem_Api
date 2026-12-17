@@ -353,3 +353,7 @@
   20%, 60% { transform: translateX(-8px); }
   40%, 80% { transform: translateX(8px); }
 }
+
+/* Submission statuses */
+.badge--accepted  { background: var(--success-50); color: var(--success); }
+.badge--submitted { background: var(--primary-50); color: var(--primary); }

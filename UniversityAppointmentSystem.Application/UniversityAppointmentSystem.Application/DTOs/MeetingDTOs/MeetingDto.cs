@@ -26,6 +26,7 @@ namespace UniversityAppointmentSystem.Application.DTOs.MeetingDTOs
         public string? CourseName { get; set; }
 
         public int AttendeesCount { get; set; }
+        public int RequirementsCount { get; set; }
         public List<MeetingAttendeeDto> Attendees { get; set; } = new();
     }
 }

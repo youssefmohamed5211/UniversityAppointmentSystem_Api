@@ -81,10 +81,5 @@ export async function updateUser(id, v) {
 
 export const deleteUser = (id) => api(`${routeOf[roleById.get(id)]}/${id}`, { method: "DELETE" });
 
-// Students a staff member can invite to a meeting (not in the backend yet)
-export const getStudents = async () =>
-  (await api("/students")).map((s) => ({
-    id: s.id,
-    name: s.name ?? `${s.firstName ?? ""} ${s.lastName ?? ""}`.trim(),
-    academicLevel: s.academicLevel ?? "",
-  }));
+// Students a staff member can invite to a meeting
+export const getStudents = () => api("/meeting/students");

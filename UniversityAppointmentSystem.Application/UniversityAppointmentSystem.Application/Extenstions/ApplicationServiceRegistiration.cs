@@ -28,6 +28,11 @@ namespace UniversityAppointmentSystem.Application.Extenstions
             services.AddScoped<IAnnouncementService, AnnouncmentService>();
             services.AddScoped<IAppointmentService, AppointmentService>();
             services.AddScoped<IFeedbackService, FeedBackService>();
+            services.AddScoped<IMeetingService, MeetingService>();
+            services.AddScoped<IRequirementService, RequirementService>();
+            services.AddScoped<ISubmissionService, SubmissionService>();
+            
+
             return services;
         }
     }

@@ -1,23 +1,30 @@
 import { api } from "./client.js";
+import { getRequirementsWithMeeting } from "./requirements.js";
 
-// backend → page: a student's submission, as the staff member sees it
-export const toSubmission = (s) => ({
-  id: s.id,
-  studentId: s.studentId,
-  studentName: s.studentName ?? (s.student ? `${s.student.firstName} ${s.student.lastName}` : ""),
-  requirementId: s.requirementId,
-  requirementTitle: s.requirementTitle ?? s.requirement?.title ?? "",
-  courseName: s.courseName ?? "",
-  dueDate: s.dueDate ?? s.requirement?.dueDate,
-  submissionDate: s.submissionDate,
-  filePath: s.filePath,
-  status: s.status, // "Pending" | "Submitted" | "Approved" | "Rejected" | "Late"
-  grade: s.grade ?? null,
-  feedback: s.feedback ?? null,
-});
-
-// Submissions for the logged-in staff member's requirements
-export const getStaffSubmissions = async () => (await api("/submissions/staff")).map(toSubmission);
+// Submissions for the logged-in staff member's requirements.
+// The API lists them one requirement at a time.
+export async function getStaffSubmissions() {
+  const requirements = await getRequirementsWithMeeting();
+  const lists = await Promise.all(
+    requirements.map(async (r) =>
+      (await api(`/submission/requirement/${r.id}`)).map((s) => ({
+        id: s.id,
+        studentId: s.studentId,
+        studentName: s.studentName ?? "",
+        requirementId: s.requirementId,
+        requirementTitle: s.requirementTitle ?? r.title,
+        courseName: r.courseName,
+        dueDate: s.dueDate ?? r.dueDate,
+        submissionDate: s.submissionDate,
+        filePath: s.filePath,
+        status: s.status, // "Submitted" | "Accepted" | "Rejected" | ...
+        grade: s.grade ?? null,
+        feedback: s.feedback ?? null,
+      }))
+    )
+  );
+  return lists.flat().filter((s) => s.submissionDate);
+}
 
 // { grade, status, feedback }
-export const gradeSubmission = (id, data) => api(`/submissions/${id}/grade`, { method: "PUT", body: data });
+export const gradeSubmission = (id, data) => api(`/submission/${id}/grade`, { method: "PUT", body: data });

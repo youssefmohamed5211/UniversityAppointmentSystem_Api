@@ -19,7 +19,7 @@ export const toMeeting = (m) => ({
 });
 
 // page → backend (the backend sets StaffId from the logged-in user
-// and creates one MeetingAttendee row per id in attendeeIds)
+// and creates one MeetingAttendee row per invited student)
 const fromMeeting = (v) => ({
   title: v.title,
   description: v.description ?? "",
@@ -28,23 +28,26 @@ const fromMeeting = (v) => ({
   onlineLink: v.onlineLink ?? null,
   officeId: v.officeId ?? null,
   courseId: v.courseId ?? null,
-  attendeeIds: v.attendeeIds ?? [],
+  studentIds: v.attendeeIds ?? [],
 });
 
-// ---------- Student ----------
-export const getMyMeetings = async () => (await api("/meetings/my")).map(toMeeting);
+// The controller is called "Meeting" in the API. "my" = organised by me (staff) or inviting me (student).
+const PATH = "/meeting";
 
-// ---------- Staff ----------
-export const getStaffMeetings = async () => (await api("/meetings/staff")).map(toMeeting);
+export const getMyMeetings = async () => (await api(`${PATH}/my`)).map(toMeeting);
+export const getStaffMeetings = getMyMeetings;
 
+// The API answers create / update with true, so read the saved meeting back
 export async function createMeeting(values) {
-  const saved = await api("/meetings", { method: "POST", body: fromMeeting(values) });
-  return saved ? toMeeting(saved) : null;
+  await api(PATH, { method: "POST", body: fromMeeting(values) });
+  const list = await getMyMeetings();
+  return list.reduce((newest, m) => (!newest || m.id > newest.id ? m : newest), null);
 }
 
 export async function updateMeeting(id, values) {
-  const saved = await api(`/meetings/${id}`, { method: "PUT", body: { id, ...fromMeeting(values) } });
-  return saved ? toMeeting(saved) : null;
+  await api(`${PATH}/${id}`, { method: "PUT", body: fromMeeting(values) });
+  return (await getMyMeetings()).find((m) => m.id === id) ?? null;
 }
 
-export const cancelMeeting = (id) => api(`/meetings/${id}/cancel`, { method: "PUT" });
+// Cancelling removes the meeting (the API refuses while it still has requirements)
+export const cancelMeeting = (id) => api(`${PATH}/${id}`, { method: "DELETE" });
