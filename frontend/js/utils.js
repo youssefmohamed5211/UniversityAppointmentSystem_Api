@@ -93,6 +93,12 @@ export function toLocalIso(date) {
   return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}T${p(date.getHours())}:${p(date.getMinutes())}:00`;
 }
 
+// The API stores some times in UTC but sends them without the "Z": turn them into local time
+export function fromUtc(value) {
+  if (!value) return null;
+  return toLocalIso(new Date(/Z|[+-]\d\d:\d\d$/.test(value) ? value : `${value}Z`));
+}
+
 export function skeleton(count = 3, cls = "") {
   return Array.from({ length: count }, () => `<div class="skeleton ${cls}"></div>`).join("");
 }

@@ -1,14 +1,15 @@
-import { requireRole } from "../auth.js";
+import { requireRole, getRole } from "../auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { openModal } from "../components/modal.js";
 import { showToast } from "../components/toast.js";
-import { getStaffAppointments, approveAppointment, cancelAppointment } from "../api/appointments.js";
+import { getStaffAppointments, getAllAppointments, approveAppointment, rejectAppointment, cancelAppointment } from "../api/appointments.js";
 import {
   escapeHtml, formatDate, formatTime, dateChip, statusBadge, initials, avatarColor,
   skeleton, emptyState, errorState, setupTabs,
 } from "../utils.js";
 
-requireRole("Staff");
+requireRole("Staff", "Administrator");
+const isAdmin = getRole() === "Administrator";
 renderNavbar();
 
 const $ = (id) => document.getElementById(id);
@@ -25,7 +26,7 @@ function tabOf(a) {
 $("list").innerHTML = skeleton(4);
 
 try {
-  appointments = await getStaffAppointments();
+  appointments = await (isAdmin ? getAllAppointments() : getStaffAppointments());
   render();
 } catch (err) {
   $("list").innerHTML = errorState(err.message);
@@ -45,7 +46,7 @@ function render() {
   const text = $("search").value.trim().toLowerCase();
   const list = appointments
     .filter((a) => tabOf(a) === currentTab)
-    .filter((a) => !text || a.studentName.toLowerCase().includes(text))
+    .filter((a) => !text || a.studentName.toLowerCase().includes(text) || (isAdmin && a.staffName.toLowerCase().includes(text)))
     .sort((a, b) =>
       currentTab === "past" || currentTab === "cancelled"
         ? new Date(b.appointmentDate) - new Date(a.appointmentDate)
@@ -88,6 +89,7 @@ function row(a) {
         <div class="list-item__meta">
           <span>📅 ${formatDate(a.appointmentDate, { weekday: "long" })}</span>
           <span>🕒 ${formatTime(a.startTime)} – ${formatTime(a.endTime)}</span>
+          ${isAdmin ? `<span>👤 with ${escapeHtml(a.staffName)}</span>` : ""}
           ${a.officeNumber ? `<span>📍 ${escapeHtml(a.officeNumber)}</span>` : ""}
           ${a.academicLevel ? `<span>🎓 ${escapeHtml(a.academicLevel)}</span>` : ""}
         </div>
@@ -129,7 +131,7 @@ $("list").addEventListener("click", async (e) => {
       danger: true,
       onConfirm: async () => {
         try {
-          await cancelAppointment(a.id);
+          await (isRequest ? rejectAppointment : cancelAppointment)(a.id);
           a.status = "Cancelled";
           render();
           showToast(isRequest ? "Request declined" : "Appointment cancelled");

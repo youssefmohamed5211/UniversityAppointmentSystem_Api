@@ -32,6 +32,15 @@ namespace UniversityAppointmentSystem.Api.Controllers
             var result = await notificationService.GetAllNotifications(param);
             return result.IsSuccess ? Ok(result.data) : BadRequest(result.Errors);
         }
+        [Authorize]
+        [HttpPut("read-all")]
+        public async Task<ActionResult<bool>> MarkAllAsRead()
+        {
+            var result = await notificationService.MarkAllAsReadAsync();
+            return result.IsSuccess ? Ok(result.data) : BadRequest(result.Errors);
+        }
+
+        [Authorize]
         [HttpPut("{notificationId:int}/read")]
         public async Task<ActionResult<bool>> MarkAsRead(int notificationId)
         {

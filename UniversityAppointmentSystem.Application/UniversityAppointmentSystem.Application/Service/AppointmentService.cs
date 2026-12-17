@@ -22,11 +22,12 @@ namespace UniversityAppointmentSystem.Application.Service
 
         private readonly IMapper mapper;
         private readonly ICurrentUserService currentUserService;
-        public AppointmentService(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
+        public AppointmentService(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService, INotificationRecipientService notificationService)
         {
             _unitOfWork = unitOfWork;
             this.mapper = mapper;
             this.currentUserService = currentUserService;
+            this.notificationService = notificationService;
         }
         public async Task<Result<bool>> BookAppointmentAsync(BookAppointmentDto dto)
         {

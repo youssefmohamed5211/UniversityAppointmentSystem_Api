@@ -1,12 +1,12 @@
 import { requireRole } from "../auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { createCrudPage } from "../components/crud.js";
-import { getAnnouncements, createAnnouncement, updateAnnouncement, deleteAnnouncement } from "../api/announcements.js";
+import { getManagedAnnouncements, createAnnouncement, updateAnnouncement, deleteAnnouncement } from "../api/announcements.js";
 import { getDepartments } from "../api/departments.js";
 import { getOffices } from "../api/offices.js";
 import { escapeHtml, shortDate, formatTime, toInputDateTime, toLocalIso } from "../utils.js";
 
-requireRole("Administrator");
+requireRole("Administrator", "Staff");
 renderNavbar();
 
 const [deptRes, officeRes] = await Promise.allSettled([getDepartments(), getOffices()]);
@@ -29,7 +29,7 @@ createCrudPage({
   singular: "announcement",
   emptyIcon: "📣",
 
-  load: async () => (await getAnnouncements()).sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)),
+  load: async () => (await getManagedAnnouncements()).sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)),
   create: createAnnouncement,
   update: updateAnnouncement,
   remove: deleteAnnouncement,

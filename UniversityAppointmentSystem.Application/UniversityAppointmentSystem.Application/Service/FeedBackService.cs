@@ -18,10 +18,12 @@ namespace UniversityAppointmentSystem.Application.Service
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly INotificationRecipientService notificationService;
         private readonly ICurrentUserService currentUserService;
 
-        public FeedBackService(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService)
+        public FeedBackService(IUnitOfWork unitOfWork, IMapper mapper, ICurrentUserService currentUserService, INotificationRecipientService notificationService)
         {
+            this.notificationService = notificationService;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             this.currentUserService = currentUserService;
@@ -60,9 +62,16 @@ namespace UniversityAppointmentSystem.Application.Service
             _unitOfWork.GetRepository<FeedBack, int>().add(feedback);
             var rows = await _unitOfWork.SaveChangesAsync();
 
-            return rows > 0
-                ? Result<bool>.Ok(true)
-                : Result<bool>.Fail(Error.Failure("Failed to add feedback"));
+            if (rows <= 0)
+                return Result<bool>.Fail(Error.Failure("Failed to add feedback"));
+
+            await notificationService.SendAsync(
+                new[] { dto.StaffId },
+                "New Feedback",
+                $"A student rated you {dto.Rating} out of 5.",
+                studentId);
+
+            return Result<bool>.Ok(true);
 
         }
 

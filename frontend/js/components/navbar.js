@@ -12,6 +12,7 @@ const LINKS = {
     { text: "Meetings", href: "/pages/student/meetings.html" },
     { text: "Submissions", href: "/pages/student/submissions.html" },
     { text: "Feedback", href: "/pages/student/feedback.html" },
+    { text: "Announcements", href: "/pages/shared/announcements.html" },
   ],
   Staff: [
     { text: "Dashboard", href: "/pages/staff/dashboard.html" },
@@ -19,7 +20,8 @@ const LINKS = {
     { text: "Appointments", href: "/pages/staff/appointments.html" },
     { text: "Meetings", href: "/pages/staff/meetings.html" },
     { text: "Submissions", href: "/pages/staff/review-submissions.html" },
-    { text: "Announcements", href: "/pages/shared/announcements.html" },
+    { text: "Feedback", href: "/pages/staff/feedback.html" },
+    { text: "Announcements", href: "/pages/staff/announcements.html" },
   ],
   Administrator: [
     { text: "Dashboard", href: "/pages/admin/dashboard.html" },
@@ -28,6 +30,8 @@ const LINKS = {
     { text: "Courses", href: "/pages/admin/courses.html" },
     { text: "Offices", href: "/pages/admin/offices.html" },
     { text: "Time Slots", href: "/pages/admin/time-slots.html" },
+    { text: "Appointments", href: "/pages/admin/appointments.html" },
+    { text: "Feedback", href: "/pages/admin/feedback.html" },
     { text: "Announcements", href: "/pages/admin/announcements.html" },
   ],
 };

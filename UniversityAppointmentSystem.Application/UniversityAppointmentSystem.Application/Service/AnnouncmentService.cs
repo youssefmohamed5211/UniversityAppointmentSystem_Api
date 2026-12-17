@@ -18,9 +18,11 @@ namespace UniversityAppointmentSystem.Application.Service
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUserService currentUserService;
         private readonly IMapper _mapper;
+        private readonly INotificationRecipientService notificationService;
 
-        public AnnouncmentService(ICurrentUserService currentUserService, IUnitOfWork unitOfWork, IMapper mapper)
+        public AnnouncmentService(ICurrentUserService currentUserService, IUnitOfWork unitOfWork, IMapper mapper, INotificationRecipientService notificationService)
         {
+            this.notificationService = notificationService;
             this.currentUserService = currentUserService;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
@@ -112,9 +114,24 @@ namespace UniversityAppointmentSystem.Application.Service
             _unitOfWork.GetRepository<Announcement, int>().add(announcement);
             int rows = await _unitOfWork.SaveChangesAsync();
 
-            return rows > 0
-                ? Result<bool>.Ok(true)
-                : Result<bool>.Fail(Error.Failure("Failed to create announcement"));
+            if (rows <= 0)
+                return Result<bool>.Fail(Error.Failure("Failed to create announcement"));
+
+            // Tell every other active user. Announcements scheduled for later are not announced yet.
+            var isLive = announcement.PublishedAt != null && announcement.PublishedAt <= DateTime.UtcNow
+                && (announcement.ExpiredAt == null || announcement.ExpiredAt > DateTime.UtcNow);
+            if (isLive)
+            {
+                // "User" is abstract, so read the three kinds of user one by one
+                var users = new List<User>();
+                users.AddRange(await _unitOfWork.GetRepository<Student, int>().GetAllAsync());
+                users.AddRange(await _unitOfWork.GetRepository<Staff, int>().GetAllAsync());
+                users.AddRange(await _unitOfWork.GetRepository<Adminstrator, int>().GetAllAsync());
+                var receivers = users.Where(u => u.IsActive && u.Id != announcement.PublisherId).Select(u => u.Id);
+                await notificationService.SendAsync(receivers, "New Announcement", announcement.Title, announcement.PublisherId);
+            }
+
+            return Result<bool>.Ok(true);
         }
 
 

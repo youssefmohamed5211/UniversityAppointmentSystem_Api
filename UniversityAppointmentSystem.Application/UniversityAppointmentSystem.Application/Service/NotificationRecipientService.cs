@@ -117,6 +117,30 @@ namespace UniversityAppointmentSystem.Application.Service
         }
 
 
+        public async Task<Result<bool>> MarkAllAsReadAsync()
+        {
+            var param = new NotificationQueryParamter { User_Id = currentUserService.UserId };
+            var repository = unitOfWork.GetRepository<NotificationRecipient, int>();
+            var mine = await repository.GetAllAsync(new NotificationRecipientWithUserSpecification(param));
+
+            var unread = mine.Where(r => !r.IsRead).ToList();
+            if (unread.Count == 0)
+                return Result<bool>.Ok(true);
+
+            var now = DateTime.UtcNow;
+            foreach (var recipient in unread)
+            {
+                recipient.IsRead = true;
+                recipient.ReadAt = now;
+                repository.udpate(recipient);
+            }
+
+            var rows = await unitOfWork.SaveChangesAsync();
+            return rows > 0
+                ? Result<bool>.Ok(true)
+                : Result<bool>.Fail(Error.Failure("Failed to mark notifications as read"));
+        }
+
         public async Task<Result<bool>> SendAsync(IEnumerable<int> receiverIds, string title, string message, int? senderId = null)
         {
             // 1. شيل التكرار، واتأكد إن فيه مستقبلين

@@ -46,6 +46,7 @@ namespace UniversityAppointmentSystem.Api.Controllers
         }
 
         // GET api/appointments/5
+        [Authorize]
         [HttpGet("{id:int}")]
         public async Task<ActionResult<AppointmentDto>> GetAppointmentById(int id)
         {
@@ -72,6 +73,7 @@ namespace UniversityAppointmentSystem.Api.Controllers
         }
 
         // PUT api/appointments/5/cancel
+        [Authorize]
         [HttpPut("{id:int}/cancel")]
         public async Task<ActionResult<bool>> CancelAppointment(int id)
         {

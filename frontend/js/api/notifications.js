@@ -1,4 +1,5 @@
 import { api } from "./client.js";
+import { fromUtc } from "../utils.js";
 
 // backend → page
 export const toNotification = (n) => ({
@@ -6,10 +7,10 @@ export const toNotification = (n) => ({
   title: n.title,
   message: n.message ?? "",
   isRead: n.isRead ?? false,
-  createdAt: n.createdAt,
+  createdAt: fromUtc(n.createdAt),
 });
 
-export const getMyNotifications = async () => (await api("/notifications/my")).map(toNotification);
+export const getMyNotifications = async () => (await api("/notifications")).map(toNotification);
 
 export const markNotificationRead = (id) => api(`/notifications/${id}/read`, { method: "PUT" });
 

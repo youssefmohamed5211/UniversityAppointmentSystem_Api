@@ -1,4 +1,5 @@
 import { api } from "./client.js";
+import { fromUtc } from "../utils.js";
 
 // backend → page
 export const toFeedback = (f) => ({
@@ -8,7 +9,7 @@ export const toFeedback = (f) => ({
   studentName: f.studentName ?? "",
   rating: f.rating,
   comments: f.comments ?? "",
-  createdAt: f.createdAt,
+  createdAt: fromUtc(f.createdAt),
 });
 
 // ---------- Student ----------
@@ -18,4 +19,9 @@ export const getMyFeedback = async () => (await api("/feedback/my")).map(toFeedb
 export const sendFeedback = (data) => api("/feedback", { method: "POST", body: data });
 
 // ---------- Staff: feedback students gave me ----------
-export const getStaffFeedback = async () => (await api("/feedback/staff")).map(toFeedback);
+export const getStaffFeedback = async () => (await api("/feedback/my")).map(toFeedback);
+
+// ---------- Admin ----------
+export const getFeedbackForStaff = async (staffId) => (await api(`/feedback/staff/${staffId}`)).feedbacks.map(toFeedback);
+
+export const deleteFeedback = (id) => api(`/feedback/${id}`, { method: "DELETE" });

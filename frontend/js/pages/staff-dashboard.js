@@ -2,7 +2,7 @@ import { requireRole, getName } from "../auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { showToast } from "../components/toast.js";
 import { openModal } from "../components/modal.js";
-import { getStaffAppointments, approveAppointment, cancelAppointment } from "../api/appointments.js";
+import { getStaffAppointments, approveAppointment, rejectAppointment } from "../api/appointments.js";
 import { getStaffMeetings } from "../api/meetings.js";
 import { getStaffSubmissions } from "../api/submissions.js";
 import { getStaffFeedback } from "../api/feedback.js";
@@ -102,7 +102,7 @@ $("pending-list").addEventListener("click", async (e) => {
       danger: true,
       onConfirm: async () => {
         try {
-          await cancelAppointment(a.id);
+          await rejectAppointment(a.id);
           a.status = "Cancelled";
           showToast("Request declined");
           renderAppointments();

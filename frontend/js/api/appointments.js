@@ -20,14 +20,20 @@ export const toAppointment = (a) => ({
 });
 
 // ---------- Student ----------
-export const getMyAppointments = async () => (await api("/appointments/my")).map(toAppointment);
+export const getMyAppointments = async () => (await api("/appointment/my")).map(toAppointment);
 
-// { staffId, timeSlotId, appointmentDate: "2026-11-30T10:00:00" }
-export const bookAppointment = (data) => api("/appointments", { method: "POST", body: data });
+// { timeSlotId, appointmentDate: "2026-11-30T10:00:00" }
+export const bookAppointment = (data) => api("/appointment", { method: "POST", body: data });
 
-export const cancelAppointment = (id) => api(`/appointments/${id}/cancel`, { method: "PUT" });
+export const cancelAppointment = (id) => api(`/appointment/${id}/cancel`, { method: "PUT" });
+
+// ---------- Admin ----------
+export const getAllAppointments = async () => (await api("/appointment")).map(toAppointment);
 
 // ---------- Staff ----------
-export const getStaffAppointments = async () => (await api("/appointments/staff")).map(toAppointment);
+export const getStaffAppointments = async () => (await api("/appointment/my")).map(toAppointment);
 
-export const approveAppointment = (id) => api(`/appointments/${id}/approve`, { method: "PUT" });
+// Declines a request that is still pending
+export const rejectAppointment = (id) => api(`/appointment/${id}/reject`, { method: "PUT" });
+
+export const approveAppointment = (id) => api(`/appointment/${id}/approve`, { method: "PUT" });

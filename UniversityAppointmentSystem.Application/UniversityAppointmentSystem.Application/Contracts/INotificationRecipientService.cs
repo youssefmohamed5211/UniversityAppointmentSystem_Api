@@ -13,6 +13,7 @@ namespace UniversityAppointmentSystem.Application.Contracts
         Task<Result<IReadOnlyList<NotificationRecipientDto>>> GetAllNotificationsRecivedOfcurrentUserAsync(NotificationQueryParamter param);
         Task<Result<IReadOnlyList<AdminNotificationDto>>> GetAllNotifications(NotificationQueryParamter param);
         Task<Result<bool>> MarkAsRead(int notificationid);
+        Task<Result<bool>> MarkAllAsReadAsync();
         Task<Result<bool>> CreateNotificationAsync(Createnotificationdto dto);
         Task<Result<bool>> SendAsync(IEnumerable<int> receiverIds, string title, string message, int? senderId = null);
     }

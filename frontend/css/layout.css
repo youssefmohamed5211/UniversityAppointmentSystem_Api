@@ -1718,3 +1718,9 @@ select.input {
     grid-template-columns: 1fr;
   }
 }
+
+/* The admin menu has many links: keep it inside the bar on medium-width screens */
+@media (min-width: 1101px) {
+  .navbar__links { min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+  .navbar__link { padding: 8px 10px; }
+}
