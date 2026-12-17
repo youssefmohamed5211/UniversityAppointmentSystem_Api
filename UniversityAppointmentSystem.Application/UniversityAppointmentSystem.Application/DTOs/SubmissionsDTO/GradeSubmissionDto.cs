@@ -10,7 +10,7 @@ namespace UniversityAppointmentSystem.Application.DTOs.SubmissionsDTO
 {
     public class GradeSubmissionDto
     {
-        [Range(0, 100)]
+        [Range(typeof(decimal), "0", "100", ParseLimitsInInvariantCulture = true)]
         public decimal Grade { get; set; }
 
         [MaxLength(1000)]

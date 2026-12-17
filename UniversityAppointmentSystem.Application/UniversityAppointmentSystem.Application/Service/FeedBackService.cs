@@ -122,6 +122,16 @@ namespace UniversityAppointmentSystem.Application.Service
                 Feedbacks = _mapper.Map<List<FeedbackDto>>(feedbacks)
             };
 
+            // Other users see ratings and comments without knowing who wrote them
+            if (currentUserService.Role != "Admin" && currentUserService.UserId != staffId)
+            {
+                foreach (var item in summary.Feedbacks.Where(f => f.StudentId != currentUserService.UserId))
+                {
+                    item.StudentId = 0;
+                    item.StudentName = "Student";
+                }
+            }
+
             return Result<StaffFeedbackSummaryDto>.Ok(summary);
         }
     }

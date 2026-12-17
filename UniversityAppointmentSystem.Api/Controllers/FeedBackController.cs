@@ -27,6 +27,7 @@ namespace UniversityAppointmentSystem.Api.Controllers
         }
 
         // GET api/feedbacks/staff/3
+        [Authorize]
         [HttpGet("staff/{staffId:int}")]
         public async Task<ActionResult<StaffFeedbackSummaryDto>> GetStaffFeedbacks(int staffId)
         {

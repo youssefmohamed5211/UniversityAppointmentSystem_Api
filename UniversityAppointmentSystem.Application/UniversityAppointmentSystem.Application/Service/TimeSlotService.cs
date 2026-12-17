@@ -42,7 +42,7 @@ namespace UniversityAppointmentSystem.Application.Service
                 return Result<bool>.Fail(Error.Failure("Your are not active Staff To create a time slot"));
             }
             var staffoffice = staff.OfficeId; 
-            if (dto.StartTime > dto.EndTime)
+            if (dto.StartTime >= dto.EndTime)
                 return Result<bool>.Fail(Error.Failure("Start time should be less than EndTime"));
             if (dto.MaxCapacity <= 0)
                 return Result<bool>.Fail(Error.Failure("Capacity should be in range [1,100] students"));
@@ -54,6 +54,22 @@ namespace UniversityAppointmentSystem.Application.Service
                 dto.EndTime > x.StartTime);
             if (overlap)
                 return Result<bool>.Fail(Error.Failure("This time overlaps with another time slot you already have on this day"));
+            // A deleted slot at the same day and start time is switched on again
+            var deleted = (await _unitofwork.GetRepository<TimeSlots, int>()
+                    .GetAllAsync(new TimeSlotSpecification(currentStaff, dto.Day, dto.StartTime)))
+                .FirstOrDefault();
+            if (deleted != null)
+            {
+                deleted.EndTime = dto.EndTime;
+                deleted.MaxCapacity = dto.MaxCapacity;
+                deleted.OfficeId = staffoffice;
+                deleted.IsActive = true;
+                _unitofwork.GetRepository<TimeSlots, int>().udpate(deleted);
+                return await _unitofwork.SaveChangesAsync() > 0
+                    ? Result<bool>.Ok(true)
+                    : Result<bool>.Fail(Error.Failure("Failed to add time slot"));
+            }
+
             var mappedTimeSlot = _mapper.Map<TimeSlots>(dto);
             mappedTimeSlot.StaffId = currentStaff;
             mappedTimeSlot.OfficeId = staffoffice;
@@ -117,6 +133,14 @@ namespace UniversityAppointmentSystem.Application.Service
                 dto.EndTime > x.StartTime);
             if (overlap)
                 return Result<bool>.Fail(Error.Failure("This time overlaps with another time slot"));
+
+            var sameStart = await _unitofwork.GetRepository<TimeSlots, int>().AnyAsync(x =>
+                x.Id != TimeSlotId &&
+                x.StaffId == timeSlot.StaffId &&
+                x.Day == dto.Day &&
+                x.StartTime == dto.StartTime);
+            if (sameStart)
+                return Result<bool>.Fail(Error.Failure("A deleted slot already uses this day and start time. Create a new slot to restore it."));
 
             _mapper.Map(dto, timeSlot);
             _unitofwork.GetRepository<TimeSlots, int>().udpate(timeSlot);

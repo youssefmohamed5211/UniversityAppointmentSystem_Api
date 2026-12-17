@@ -12,7 +12,7 @@ namespace UniversityAppointmentSystem.Application.DTOs.StudentDTOs
         [Required, EmailAddress]
         public string Email { get; set; } = default!;
 
-        [Required, MinLength(6)]
+        [Required, MinLength(8)]
         public string Password { get; set; } = default!;
 
         [Required, MaxLength(50)]
@@ -24,7 +24,7 @@ namespace UniversityAppointmentSystem.Application.DTOs.StudentDTOs
         [Required]
         public string Nationality { get; set; } = default!;
 
-        [Range(0, 4)]
+        [Range(typeof(decimal), "0", "4", ParseLimitsInInvariantCulture = true)]
         public decimal GPA { get; set; }
 
         [Required]

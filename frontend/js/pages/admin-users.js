@@ -76,10 +76,10 @@ createCrudPage({
       { name: "email", label: "Email", type: "email", required: true, half: true, placeholder: "name@university.edu", showIf: () => adding },
       {
         name: "password", label: "Password", type: "password", required: true, half: true, showIf: () => adding,
-        hint: "At least 6 characters, with a capital letter, a small letter and a number",
+        hint: "At least 8 characters, with a capital letter, a small letter and a number",
         // The same rules as the backend's password settings
         validate: (v) =>
-          !v ? "" : v.length < 6 ? "At least 6 characters"
+          !v ? "" : v.length < 8 ? "At least 8 characters"
           : !/[A-Z]/.test(v) || !/[a-z]/.test(v) || !/\d/.test(v) ? "Needs a capital letter, a small letter and a number" : "",
       },
       {

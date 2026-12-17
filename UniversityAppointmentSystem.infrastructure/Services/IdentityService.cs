@@ -39,7 +39,14 @@ namespace UniversityAppointmentSystem.infrastructure.Services
             var user =await _userManager.FindByEmailAsync(email);
             if (user == null)
                 return Result<bool>.Fail(Error.Failure("Email Is Not Found "));
+            if (await _userManager.IsLockedOutAsync(user))
+                return Result<bool>.Fail(Error.Failure("Too many wrong passwords. Try again in 15 minutes."));
+
             var chekpass = await _userManager.CheckPasswordAsync(user, password);
+            if (chekpass)
+                await _userManager.ResetAccessFailedCountAsync(user);
+            else
+                await _userManager.AccessFailedAsync(user);
             if (!chekpass)
                 return Result<bool>.Fail(Error.Failure("Password is not correct"));
             return Result<bool>.Ok(true);

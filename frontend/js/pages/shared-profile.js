@@ -41,7 +41,7 @@ $("password-form").addEventListener("submit", async (e) => {
 
   const ok = [
     check(current, current.value ? "" : "Required"),
-    check(next, /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/.test(next.value) ? "" : "At least 6 characters, with an upper case letter, a lower case letter and a number"),
+    check(next, /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(next.value) ? "" : "At least 8 characters, with an upper case letter, a lower case letter and a number"),
     check(confirm, confirm.value === next.value ? "" : "The passwords don't match"),
   ].every(Boolean);
   if (!ok) return;

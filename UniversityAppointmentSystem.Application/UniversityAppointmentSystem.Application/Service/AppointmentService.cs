@@ -54,39 +54,52 @@ namespace UniversityAppointmentSystem.Application.Service
                 return Result<bool>.Fail(Error.Failure("Cannot book an appointment in the past"));
 
             var appointmentRepo = _unitOfWork.GetRepository<StaffStudentAppointment, int>();
-            var cancelled = StaffStudentAppointmentstatus.Cancelled;
 
-            var alreadyBooked = await appointmentRepo.AnyAsync(a =>
-                a.StudentId == studentId &&
-                a.TimeSlotId == slot.Id &&
-                a.AppointmentDate.Date == date &&
-                a.Status != cancelled);
-            if (alreadyBooked)
-                return Result<bool>.Fail(Error.Failure("You already booked this time slot on this date"));
+            // One booking at a time per student and per slot, so the checks below stay true until the save
+            var error = await _unitOfWork.ExecuteLockedAsync(
+                new[] { $"booking-student-{studentId}", $"booking-slot-{slot.Id}" },
+                async () =>
+                {
+                    var sameDay = (await appointmentRepo.GetAllAsync(new AppointmentSpecification(
+                            new AppointmentQueryParam { StudentId = studentId, FromDate = date, ToDate = date })))
+                        .ToList();
+                    var active = sameDay.Where(a => a.Status != StaffStudentAppointmentstatus.Cancelled).ToList();
 
-            // 6. فيه مكان؟ هات الحجوزات الفعالة في اليوم ده وعدّها
-            var spec = new AppointmentSpecification(slot.Id, date);
-            var bookings = await appointmentRepo.GetAllAsync(spec);
-            var bookedCount = bookings.Count();
+                    if (active.Any(a => a.TimeSlotId == slot.Id))
+                        return "You already booked this time slot on this date";
 
-            if (bookedCount >= slot.MaxCapacity)
-                return Result<bool>.Fail(Error.Failure("This time slot is fully booked on this date"));
+                    if (active.Any(a => a.TimeSlot.StartTime < slot.EndTime && a.TimeSlot.EndTime > slot.StartTime))
+                        return "You already have another appointment at this time";
 
-            // 7. اعمل الميعاد
-            var appointment = new StaffStudentAppointment
-            {
-                StudentId = studentId,
-                StaffId = slot.StaffId,
-                TimeSlotId = slot.Id,
-                AppointmentDate = appointmentStart,
-                Status = StaffStudentAppointmentstatus.Pending
-            };
-            appointmentRepo.add(appointment);
-            var rows = await _unitOfWork.SaveChangesAsync();
-            if (rows <= 0)
-                return Result<bool>.Fail(Error.Failure("Failed to book the appointment"));
+                    var bookings = await appointmentRepo.GetAllAsync(new AppointmentSpecification(slot.Id, date));
+                    if (bookings.Count() >= slot.MaxCapacity)
+                        return "This time slot is fully booked on this date";
 
-            // 8. إشعار للدكتور
+                    // A cancelled booking of the same occurrence is reused (the index allows only one row)
+                    var previous = sameDay.FirstOrDefault(a => a.TimeSlotId == slot.Id && a.AppointmentDate == appointmentStart);
+                    if (previous != null)
+                    {
+                        previous.Status = StaffStudentAppointmentstatus.Pending;
+                        previous.StaffId = slot.StaffId;
+                    }
+                    else
+                    {
+                        appointmentRepo.add(new StaffStudentAppointment
+                        {
+                            StudentId = studentId,
+                            StaffId = slot.StaffId,
+                            TimeSlotId = slot.Id,
+                            AppointmentDate = appointmentStart,
+                            Status = StaffStudentAppointmentstatus.Pending
+                        });
+                    }
+
+                    return await _unitOfWork.SaveChangesAsync() > 0 ? null : "Failed to book the appointment";
+                });
+
+            if (error != null)
+                return Result<bool>.Fail(Error.Failure(error));
+
             await notificationService.SendAsync(
                 new[] { slot.StaffId },
                 "New Appointment Request",

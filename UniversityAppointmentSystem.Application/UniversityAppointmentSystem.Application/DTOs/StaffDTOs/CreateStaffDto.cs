@@ -13,7 +13,7 @@ namespace UniversityAppointmentSystem.Application.DTOs.StaffDTOs
         [Required, EmailAddress]
         public string Email { get; set; } = default!;
 
-        [Required, MinLength(6)]
+        [Required, MinLength(8)]
         public string Password { get; set; } = default!;
 
         [Required, MaxLength(50)]

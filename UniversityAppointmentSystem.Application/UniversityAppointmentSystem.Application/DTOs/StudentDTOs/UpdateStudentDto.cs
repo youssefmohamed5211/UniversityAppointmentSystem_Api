@@ -18,7 +18,7 @@ namespace UniversityAppointmentSystem.Application.DTOs.StudentDTOs
         [Required]
         public string Nationality { get; set; } = default!;
 
-        [Range(0, 4)]
+        [Range(typeof(decimal), "0", "4", ParseLimitsInInvariantCulture = true)]
         public decimal GPA { get; set; }
 
         [Required]

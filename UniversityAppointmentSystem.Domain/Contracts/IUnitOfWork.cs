@@ -11,5 +11,8 @@ namespace UniversityAppointmentSystem.Domain.Contracts
     {
         public IGenaricRepository<TEntity,TKey> GetRepository<TEntity,TKey>() where TEntity: BaseEntity<TKey>, new();
         Task<int> SaveChangesAsync();
+
+        // Runs the work in one transaction; callers using the same resource name wait for each other
+        Task<T> ExecuteLockedAsync<T>(IReadOnlyList<string> resources, Func<Task<T>> work);
     }
 }
