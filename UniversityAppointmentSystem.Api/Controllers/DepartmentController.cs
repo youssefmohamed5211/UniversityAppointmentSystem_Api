@@ -51,6 +51,14 @@ namespace UniversityAppointmentSystem.Api.Controllers
             return Failed(result.Errors);
         }
 
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult> UpdateDepartment(int id, CreateDepartmentDto dto)
+        {
+            var result = await departmentService.UpdateDepartmentAsync(id, dto);
+            return result.IsSuccess ? Ok(result) : Failed(result.Errors);
+        }
+
         // Picks the HTTP status that matches the kind of error
         private ActionResult Failed(IReadOnlyList<Error> errors) => errors[0].ErrorType switch
         {

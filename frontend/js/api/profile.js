@@ -26,5 +26,8 @@ export async function getProfile(role) {
   };
 }
 
-// Staff only: { phone, bio }. The backend has no route to change names or passwords yet.
+// Staff only: { phone, bio }. Names are changed by an administrator.
 export const updateMyStaffProfile = (values) => api("/staff/me", { method: "PUT", body: values });
+
+export const changePassword = (currentPassword, newPassword) =>
+  api("/authentication/password", { method: "PUT", body: { currentPassword, newPassword } });

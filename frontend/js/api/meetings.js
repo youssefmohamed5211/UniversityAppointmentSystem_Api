@@ -51,3 +51,6 @@ export async function updateMeeting(id, values) {
 
 // Cancelling removes the meeting (the API refuses while it still has requirements)
 export const cancelMeeting = (id) => api(`${PATH}/${id}`, { method: "DELETE" });
+
+// ---------- Admin ----------
+export const getAllMeetings = async () => (await api(PATH)).map(toMeeting);

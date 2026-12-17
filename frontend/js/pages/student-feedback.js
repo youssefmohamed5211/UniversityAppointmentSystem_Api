@@ -1,11 +1,12 @@
 import { requireRole } from "../auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { showToast } from "../components/toast.js";
+import { openModal } from "../components/modal.js";
 import { getMyAppointments } from "../api/appointments.js";
-import { getMyFeedback, sendFeedback } from "../api/feedback.js";
+import { getMyFeedback, sendFeedback, deleteFeedback } from "../api/feedback.js";
 import {
   escapeHtml, formatDate, starsHtml, initials, avatarColor,
-  skeleton, emptyState, errorState, toLocalIso,
+  skeleton, emptyState, errorState,
 } from "../utils.js";
 
 requireRole("Student");
@@ -100,14 +101,7 @@ $("feedback-form").addEventListener("submit", async (e) => {
     const comments = $("comments").value.trim();
     await sendFeedback({ staffId, rating, comments });
 
-    history.unshift({
-      id: Date.now(),
-      staffId,
-      staffName: $("staff").selectedOptions[0].textContent,
-      rating,
-      comments,
-      createdAt: toLocalIso(new Date()),
-    });
+    history = (await getMyFeedback()).sort((x, y) => new Date(y.createdAt) - new Date(x.createdAt));
     renderHistory();
 
     // Reset the form
@@ -157,9 +151,35 @@ function renderHistory() {
           </div>
           ${f.comments ? `<p class="info-card__desc" style="margin-top: 6px">${escapeHtml(f.comments)}</p>` : ""}
         </div>
+        <div class="list-item__actions"><button class="btn btn--danger-ghost btn--sm" data-delete="${f.id}">Delete</button></div>
       </div>`
     )
     .join("");
 
   window.reveal($("history"));
 }
+
+// Delete one of my ratings (the staff member can then be rated again)
+$("history").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-delete]");
+  if (!btn) return;
+  const id = Number(btn.dataset.delete);
+
+  openModal({
+    title: "Delete this feedback?",
+    body: "<p>It will be permanently removed.</p>",
+    confirmText: "Delete",
+    danger: true,
+    onConfirm: async () => {
+      try {
+        await deleteFeedback(id);
+        history = history.filter((f) => f.id !== id);
+        renderHistory();
+        showToast("Feedback deleted");
+      } catch (err) {
+        showToast(err.message, "error");
+        return false;
+      }
+    },
+  });
+});

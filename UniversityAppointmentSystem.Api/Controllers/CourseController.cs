@@ -56,6 +56,14 @@ namespace UniversityAppointmentSystem.Api.Controllers
             return Ok(result.data);
         }
 
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult<bool>> Update(int id, CreateCourseDto courseDto)
+        {
+            var result = await _courseService.UpdateCourseAsync(id, courseDto);
+            return result.IsSuccess ? Ok(result.data) : BadRequest(result.Errors);
+        }
+
         // PATCH api/Course/5/status
         [Authorize(Roles = "Admin")]
         [HttpPatch("{id:int}/status")]

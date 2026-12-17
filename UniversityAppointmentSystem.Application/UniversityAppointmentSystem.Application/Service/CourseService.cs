@@ -89,5 +89,23 @@ namespace UniversityAppointmentSystem.Application.Service
 
             return Result<bool>.Ok(course.Is_Active);   
         }
+
+        public async Task<Result<bool>> UpdateCourseAsync(int id, CreateCourseDto courseDto)
+        {
+            var repository = _UnitOfWork.GetRepository<Courses, int>();
+            var course = await repository.GetByIdAsync(id);
+            if (course is null)
+                return Result<bool>.Fail(Error.NotFound("Course.NotFound", $"Course with id {id} not found"));
+            if (!await _UnitOfWork.GetRepository<Department, int>().AnyAsync(d => d.Id == courseDto.DepartmentId))
+                return Result<bool>.Fail(Error.Failure("Department not found"));
+            if (await repository.AnyAsync(c => c.Code == courseDto.Code && c.Id != id))
+                return Result<bool>.Fail(Error.Failure($"Course code {courseDto.Code} already exists"));
+
+            _mapper.Map(courseDto, course);
+            repository.udpate(course);
+            return await _UnitOfWork.SaveChangesAsync() > 0
+                ? Result<bool>.Ok(true)
+                : Result<bool>.Fail(Error.Failure("Failed to update the course"));
+        }
     }
 }

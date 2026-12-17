@@ -32,6 +32,8 @@ const LINKS = {
     { text: "Time Slots", href: "/pages/admin/time-slots.html" },
     { text: "Appointments", href: "/pages/admin/appointments.html" },
     { text: "Feedback", href: "/pages/admin/feedback.html" },
+    { text: "Meetings", href: "/pages/admin/meetings.html" },
+    { text: "Send Notices", href: "/pages/admin/notifications.html" },
     { text: "Announcements", href: "/pages/admin/announcements.html" },
   ],
 };

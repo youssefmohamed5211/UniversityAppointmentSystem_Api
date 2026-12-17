@@ -28,6 +28,17 @@ namespace UniversityAppointmentSystem.Api.Controllers
         }
 
         [Authorize]
+        [HttpPut("password")]
+        public async Task<ActionResult> ChangePasswordAsync(Application.DTOs.IdentityDTOs.ChangePasswordDto dto)
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email);
+            if (string.IsNullOrEmpty(email))
+                return Unauthorized();
+            var result = await authenticationService.ChangePasswordAsync(email, dto.CurrentPassword, dto.NewPassword);
+            return result.IsSuccess ? Ok(result.data) : BadRequest(result.Errors);
+        }
+
+        [Authorize]
         [HttpGet("Me")]
         public async Task<ActionResult> GetCurrentUser()
         {

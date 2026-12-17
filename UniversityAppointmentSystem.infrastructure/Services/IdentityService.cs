@@ -109,5 +109,17 @@ namespace UniversityAppointmentSystem.infrastructure.Services
             var roles = await _userManager.GetRolesAsync(user);
             return Result<IReadOnlyList<string>>.Ok(roles.ToList());
         }
+
+        public async Task<Result<bool>> ChangePasswordAsync(string email, string currentPassword, string newPassword)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user is null)
+                return Result<bool>.Fail(Error.Failure("User not found"));
+
+            var result = await _userManager.ChangePasswordAsync(user, currentPassword, newPassword);
+            return result.Succeeded
+                ? Result<bool>.Ok(true)
+                : Result<bool>.Fail(Error.Failure(string.Join(" ", result.Errors.Select(e => e.Description))));
+        }
     }
 }

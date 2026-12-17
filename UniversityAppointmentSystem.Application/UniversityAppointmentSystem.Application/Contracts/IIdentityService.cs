@@ -15,5 +15,6 @@ namespace UniversityAppointmentSystem.Application.Contracts
         Task<Result<ApplicationUserDto>>GetUserByEmail(string email);
         Task<Result<string>> CreateUserAsync(string email, string password, string role);  // بترجّع الـ Identity Id
         Task<Result<bool>> DeleteUserAsync(string identityUserId);
+        Task<Result<bool>> ChangePasswordAsync(string email, string currentPassword, string newPassword);
     }
 }

@@ -14,5 +14,6 @@ namespace UniversityAppointmentSystem.Application.Contracts
         public Task<Result<IEnumerable<DepartmentDto>>> GetAllDepartmentsAsync();
         public Task<Result> CreateDepartmentAsync(CreateDepartmentDto model);
         public Task<Result> DeleteDepartmentAsync(int Departmentid);
+        public Task<Result> UpdateDepartmentAsync(int departmentId, CreateDepartmentDto model);
     }
 }

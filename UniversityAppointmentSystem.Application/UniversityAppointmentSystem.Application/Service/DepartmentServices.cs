@@ -66,5 +66,19 @@ namespace UniversityAppointmentSystem.Application.Service
             var MappedResult = mapper.Map<IEnumerable<DepartmentDto>>(departments);
             return Result<IEnumerable<DepartmentDto>>.Ok(MappedResult);
         }
+
+        public async Task<Result> UpdateDepartmentAsync(int departmentId, CreateDepartmentDto model)
+        {
+            var repository = _unitOfWork.GetRepository<Department, int>();
+            var department = await repository.GetByIdAsync(departmentId);
+            if (department == null)
+                return Result.fail(Error.NotFound("NotFound.Failure", "Department is not found"));
+            if (await repository.AnyAsync(d => d.Code == model.Code && d.Id != departmentId))
+                return Result.fail(Error.Conflict("Department.DuplicateCode", $"A department with the code '{model.Code}' already exists"));
+
+            mapper.Map(model, department);
+            repository.udpate(department);
+            return await _unitOfWork.SaveChangesAsync() > 0 ? Result.Ok() : Result.fail(Error.Failure("Failed to update the department"));
+        }
     }
 }

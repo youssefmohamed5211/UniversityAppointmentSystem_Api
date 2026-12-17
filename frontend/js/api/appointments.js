@@ -37,3 +37,6 @@ export const getStaffAppointments = async () => (await api("/appointment/my")).m
 export const rejectAppointment = (id) => api(`/appointment/${id}/reject`, { method: "PUT" });
 
 export const approveAppointment = (id) => api(`/appointment/${id}/approve`, { method: "PUT" });
+
+// Places already taken: [{ timeSlotId, date: "2026-12-20", count }]
+export const getBookedPlaces = (staffId) => api(`/appointment/booked?staffId=${staffId}`);

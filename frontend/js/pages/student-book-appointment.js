@@ -4,7 +4,8 @@ import { openModal } from "../components/modal.js";
 import { showToast } from "../components/toast.js";
 import { getStaffList } from "../api/staff.js";
 import { getStaffTimeSlots } from "../api/timeslots.js";
-import { bookAppointment } from "../api/appointments.js";
+import { bookAppointment, getBookedPlaces } from "../api/appointments.js";
+import { getRating } from "../api/feedback.js";
 import {
   escapeHtml, formatDate, formatTime, nextDateForSlot, toLocalIso,
   skeleton, emptyState, errorState, initials, avatarColor,
@@ -122,7 +123,14 @@ async function selectStaff(id) {
   $("slots-section").scrollIntoView({ behavior: "smooth", block: "start" });
 
   try {
-    state.slots = await getStaffTimeSlots(id);
+    const [slots, booked, rating] = await Promise.all([
+      getStaffTimeSlots(id),
+      getBookedPlaces(id),
+      getRating(id).catch(() => null), // the rating is only extra information
+    ]);
+    state.slots = slots;
+    state.booked = booked;
+    if (rating?.totalFeedbacks) $("slots-title").textContent += ` · ★ ${rating.averageRating} (${rating.totalFeedbacks})`;
     renderSlots();
   } catch (err) {
     $("slots").innerHTML = errorState(err.message);
@@ -159,8 +167,9 @@ function renderSlots() {
         <div class="slots">
           ${group
             .map((s) => {
-              // The backend doesn't say how many are booked yet, so without it every place counts as free
-              const left = s.maxCapacity - (s.booked ?? 0);
+              const day = toLocalIso(s.date).slice(0, 10);
+              const taken = state.booked?.find((b) => b.timeSlotId === s.id && b.date === day)?.count ?? 0;
+              const left = s.maxCapacity - taken;
               return `
                 <button type="button" class="slot" data-id="${s.id}" ${left <= 0 ? "disabled" : ""}>
                   ${formatTime(s.startTime)} – ${formatTime(s.endTime)}

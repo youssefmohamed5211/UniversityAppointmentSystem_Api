@@ -12,6 +12,7 @@ namespace UniversityAppointmentSystem.Application.Contracts
     {
         Task<Result<UserDto>> GetCurrentUserAsync(string email);
         Task<Result<UserDto>> LoginAsync(LoginDto loginDto);
-        Task<Result<bool>>CheckEmailexist(string email);    
+        Task<Result<bool>>CheckEmailexist(string email);
+        Task<Result<bool>> ChangePasswordAsync(string email, string currentPassword, string newPassword);    
     }
 }

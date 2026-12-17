@@ -15,3 +15,11 @@ export const getMyNotifications = async () => (await api("/notifications")).map(
 export const markNotificationRead = (id) => api(`/notifications/${id}/read`, { method: "PUT" });
 
 export const markAllNotificationsRead = () => api("/notifications/read-all", { method: "PUT" });
+
+// ---------- Admin ----------
+// One row per receiver
+export const getAllDeliveries = async () =>
+  (await api("/notifications/all")).map((n) => ({ ...n, createdAt: fromUtc(n.createdAt) }));
+
+// { title, message, recipientIds }
+export const sendNotification = (data) => api("/notifications", { method: "POST", body: data });

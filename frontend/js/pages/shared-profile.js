@@ -1,7 +1,7 @@
 import { requireRole, getRole, updateName } from "../auth.js";
 import { renderNavbar } from "../components/navbar.js";
 import { showToast } from "../components/toast.js";
-import { getProfile, updateMyStaffProfile } from "../api/profile.js";
+import { getProfile, updateMyStaffProfile, changePassword } from "../api/profile.js";
 import { escapeHtml, initials, avatarColor, shortDate, errorState } from "../utils.js";
 
 requireRole("Student", "Staff", "Administrator");
@@ -29,8 +29,37 @@ try {
   $("details-form").innerHTML = "";
 }
 
-// The backend has no route for changing passwords yet
-$("password-form").innerHTML = `<p class="hint">Changing your password isn't available yet. Ask an administrator for help.</p>`;
+// ---------- Change password ----------
+$("password-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const [current, next, confirm] = ["current-password", "new-password", "confirm-password"].map($);
+  const check = (field, message) => {
+    field.classList.toggle("is-invalid", !!message);
+    field.closest(".form-group").querySelector(".field-msg").textContent = message;
+    return !message;
+  };
+
+  const ok = [
+    check(current, current.value ? "" : "Required"),
+    check(next, /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/.test(next.value) ? "" : "At least 6 characters, with an upper case letter, a lower case letter and a number"),
+    check(confirm, confirm.value === next.value ? "" : "The passwords don't match"),
+  ].every(Boolean);
+  if (!ok) return;
+
+  const btn = $("password-btn");
+  btn.classList.add("is-loading");
+  btn.disabled = true;
+  try {
+    await changePassword(current.value, next.value);
+    $("password-form").reset();
+    showToast("Password changed");
+  } catch (err) {
+    showToast(err.message, "error");
+  } finally {
+    btn.classList.remove("is-loading");
+    btn.disabled = false;
+  }
+});
 
 // ---------- Left card ----------
 function renderCard() {

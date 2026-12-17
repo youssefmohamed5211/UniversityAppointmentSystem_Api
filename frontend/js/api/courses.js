@@ -3,7 +3,7 @@ import { api } from "./client.js";
 const PATH = "/course"; // backend route: api/Course
 
 // Set to true when the backend gets PUT /course/{id}; the edit button then appears
-export const canEditCourses = false;
+export const canEditCourses = true;
 
 // backend → page
 export const toCourse = (c) => ({

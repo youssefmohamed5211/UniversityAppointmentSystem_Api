@@ -80,14 +80,7 @@ namespace UniversityAppointmentSystem.Application.Service
             });
         }
 
-
-
-
-
-
-
-
-
-
+        public Task<Result<bool>> ChangePasswordAsync(string email, string currentPassword, string newPassword)
+            => identityService.ChangePasswordAsync(email, currentPassword, newPassword);
     }
 }

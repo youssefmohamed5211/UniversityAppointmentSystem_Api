@@ -25,3 +25,6 @@ export const getStaffFeedback = async () => (await api("/feedback/my")).map(toFe
 export const getFeedbackForStaff = async (staffId) => (await api(`/feedback/staff/${staffId}`)).feedbacks.map(toFeedback);
 
 export const deleteFeedback = (id) => api(`/feedback/${id}`, { method: "DELETE" });
+
+// { averageRating, totalFeedbacks } for one staff member
+export const getRating = (staffId) => api(`/feedback/staff/${staffId}`);

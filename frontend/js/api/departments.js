@@ -3,7 +3,7 @@ import { api } from "./client.js";
 const PATH = "/department"; // backend route: api/Department
 
 // Set to true when the backend gets PUT /department/{id}; the edit button then appears
-export const canEditDepartments = false;
+export const canEditDepartments = true;
 
 // ---------------------------------------------------------------------
 //  Mappers: the ONLY place that knows the backend's property names.
@@ -40,8 +40,8 @@ export async function createDepartment(values) {
 }
 
 export async function updateDepartment(id, values) {
-  const saved = await api(`${PATH}/${id}`, { method: "PUT", body: { id, ...fromDepartment(values) } });
-  return saved ? toDepartment(saved) : null;
+  await api(`${PATH}/${id}`, { method: "PUT", body: fromDepartment(values) });
+  return (await getDepartments()).find((d) => d.id === id) ?? null;
 }
 
 export const deleteDepartment = (id) => api(`${PATH}/${id}`, { method: "DELETE" });

@@ -45,6 +45,23 @@ namespace UniversityAppointmentSystem.Api.Controllers
             return result.IsSuccess ? Ok(result.data) : BadRequest(result.Errors);
         }
 
+        // GET api/appointment/booked?staffId=3  (how many places are taken, without names)
+        [Authorize]
+        [HttpGet("booked")]
+        public async Task<ActionResult> GetBooked([FromQuery] int staffId)
+        {
+            var result = await appointmentService.GetAllAppointmentsAsync(
+                new AppointmentQueryParam { StaffId = staffId, FromDate = DateTime.Today });
+            if (!result.IsSuccess)
+                return BadRequest(result.Errors);
+
+            var booked = result.data!
+                .Where(a => a.Status != "Cancelled")
+                .GroupBy(a => new { a.TimeSlotId, a.AppointmentDate.Date })
+                .Select(g => new { g.Key.TimeSlotId, Date = g.Key.Date.ToString("yyyy-MM-dd"), Count = g.Count() });
+            return Ok(booked);
+        }
+
         // GET api/appointments/5
         [Authorize]
         [HttpGet("{id:int}")]

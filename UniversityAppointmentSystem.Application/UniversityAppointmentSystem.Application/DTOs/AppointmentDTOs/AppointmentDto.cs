@@ -9,6 +9,7 @@ namespace UniversityAppointmentSystem.Application.DTOs.AppointmentDTOs
     public class AppointmentDto
     {
         public int Id { get; set; }
+        public int TimeSlotId { get; set; }
         public DateTime AppointmentDate { get; set; }
         public TimeSpan StartTime { get; set; }
         public TimeSpan EndTime { get; set; }

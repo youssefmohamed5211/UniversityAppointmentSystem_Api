@@ -16,6 +16,7 @@ namespace UniversityAppointmentSystem.Application.Contracts
 
         Task<Result<bool>>CreateCourseAsync(CreateCourseDto courseDto);
         Task<Result<bool>>DeleteCourseAsync(int id);
+        Task<Result<bool>> UpdateCourseAsync(int id, CreateCourseDto courseDto);
         Task<Result<bool>> ToggleCourseStatusAsync(int id);
     }
 }
