@@ -21,10 +21,11 @@ namespace UniversityAppointmentSystem.Application.DTOs.MeetingDTOs
         [Required]
         public DateTime EndTime { get; set; }
 
-        public string? OnlineLink { get; set; }   // لو أونلاين
-        public int? OfficeId { get; set; }        // لو في مكتب
-        public int? CourseId { get; set; }        // اختياري
+        public string? OnlineLink { get; set; }   
+        public int? OfficeId { get; set; }        
+        public int? CourseId { get; set; }       
 
         public List<int> StudentIds { get; set; } = new();
+
     }
 }
