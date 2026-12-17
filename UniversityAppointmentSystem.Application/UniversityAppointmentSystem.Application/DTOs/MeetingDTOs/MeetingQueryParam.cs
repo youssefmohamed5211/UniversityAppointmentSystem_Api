@@ -12,6 +12,5 @@ namespace UniversityAppointmentSystem.Application.DTOs.MeetingDTOs
         public int? StudentId { get; set; }
         public int? CourseId { get; set; }
         public DateTime? FromDate { get; set; }
-        public DateTime? ToDate { get; set; }
     }
 }

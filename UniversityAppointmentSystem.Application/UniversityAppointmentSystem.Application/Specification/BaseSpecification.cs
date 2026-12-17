@@ -19,7 +19,6 @@ namespace UniversityAppointmentSystem.Application.Specification
 
         public Expression<Func<TEntity, object>>? OrderByDesc { get; private set; }
 
-
         protected void AddCondition(Expression<Func<TEntity, bool>> cond)
         {
             Condition = cond;

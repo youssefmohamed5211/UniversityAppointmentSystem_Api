@@ -11,6 +11,7 @@ namespace UniversityAppointmentSystem.Domain.Contracts
     public interface ISpecification<TEntity,TKey>where TEntity:BaseEntity<TKey>,new()
     {
         ICollection<Expression<Func<TEntity, object>>>?IncludeExpressions{ get; }
+
         Expression<Func<TEntity, bool>>? Condition { get; }
         Expression<Func<TEntity, object>>? OrderBy { get; }
         Expression<Func<TEntity, object>>? OrderByDesc { get; }
